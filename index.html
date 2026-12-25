@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wheel of Names | วงล้อสุ่มชื่อ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff;
+    --bg-toolbar: #ffffff;
+    --bg-panel: #f5f5f5;
+    --bg-surface: #ffffff;
+    --bg-input: #ffffff;
+    --bg-hover: rgba(0, 0, 0, 0.06);
+    --bg-chip: rgba(0, 0, 0, 0.08);
+    --ink: #1f2328;
+    --ink-muted: #5f6368;
+    --line: #dadce0;
+    --primary: #1976d2;
+    --primary-hover: #1565c0;
+    --primary-soft: rgba(25, 118, 210, 0.12);
+    --danger: #d32f2f;
+    --shadow-toolbar: 0 2px 6px rgba(0, 0, 0, 0.12);
+    --shadow-wheel: 0 6px 24px rgba(0, 0, 0, 0.16);
+    --shadow-dialog: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --pointer-fill: #616161;
+    --pointer-stroke: #ffffff;
+    --hub-fill: #ffffff;
+    --hub-shadow: rgba(0, 0, 0, 0.25);
+    --overlay-bg: rgba(0, 0, 0, 0.56);
+    --badge-bg: #e0e0e0;
+    --badge-ink: #3c4043;
+}
+
+[data-theme="dark"] {
+    --bg: #121212;
+    --bg-toolbar: #1e1e1e;
+    --bg-panel: #1a1a1a;
+    --bg-surface: #242424;
+    --bg-input: #1e1e1e;
+    --bg-hover: rgba(255, 255, 255, 0.08);
+    --bg-chip: rgba(255, 255, 255, 0.12);
+    --ink: #e8eaed;
+    --ink-muted: #9aa0a6;
+    --line: #3c4043;
+    --primary: #42a5f5;
+    --primary-hover: #64b5f6;
+    --primary-soft: rgba(66, 165, 245, 0.16);
+    --shadow-toolbar: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --shadow-wheel: 0 8px 30px rgba(0, 0, 0, 0.55);
+    --pointer-fill: #e0e0e0;
+    --pointer-stroke: #1e1e1e;
+    --hub-fill: #f5f5f5;
+    --badge-bg: #3c4043;
+    --badge-ink: #e8eaed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Roboto", "Noto Sans Thai", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- Top Toolbar (Wheel of Names style) ---------- */
+.toolbar {
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px 0 14px;
+    background: var(--bg-toolbar);
+    box-shadow: var(--shadow-toolbar);
+    z-index: 40;
+    gap: 8px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.brand-logo {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.toolbar-actions::-webkit-scrollbar {
+    display: none;
+}
+
+.tb-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.tb-btn:hover {
+    background: var(--bg-hover);
+}
+
+.tb-btn:active {
+    background: var(--bg-chip);
+}
+
+.tb-btn svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
+.tb-lang {
+    color: var(--ink-muted);
+    font-size: 13px;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    margin-left: 4px;
+    padding-left: 12px;
+    cursor: default;
+}
+
+.tb-lang:hover {
+    background: transparent;
+}
+
+/* ---------- Dropdown menu ---------- */
+.menu-wrap {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: fixed;
+    top: 52px;
+    right: 14px;
+    min-width: 220px;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    padding: 6px 0;
+    z-index: 120;
+}
+
+.dropdown-menu.open {
+    display: block;
+    animation: fadeDown 0.14s ease;
+}
+
+.dd-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dd-item:hover {
+    background: var(--bg-hover);
+}
+
+.dd-item svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    opacity: 0.78;
+    flex-shrink: 0;
+}
+
+.dd-sep {
+    height: 1px;
+    background: var(--line);
+    margin: 5px 0;
+}
+
+/* ---------- Main Workspace ---------- */
+.workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    position: relative;
+}
+
+.workspace.panel-hidden {
+    grid-template-columns: minmax(0, 1fr) 0px;
+}
+
+/* ---------- Wheel Stage ---------- */
+.wheel-stage {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 28px;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.wheel-title-bar {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.wheel-caption {
+    pointer-events: auto;
+    font-size: 13px;
+    color: var(--ink-muted);
+    background: transparent;
+}
+
+.wheel-canvas-shell {
+    position: relative;
+    width: min(100%, calc(100vh - 90px), 740px);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+canvas#wheel {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.22));
+    transition: transform 0.12s ease;
+}
+
+canvas#wheel:focus-visible {
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+canvas#wheel.spinning {
+    cursor: default;
+}
+
+/* Authentic right-side pointer (3 o'clock) */
+.wheel-pointer {
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    width: 52px;
+    height: 44px;
+    transform-origin: 85% 50%;
+    transform: translateY(-50%) rotate(0deg);
+    pointer-events: none;
+    z-index: 12;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    transition: transform 0.05s ease-out;
+}
+
+/* Floating "Show panel" button when sidebar collapsed */
+.show-panel-btn {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 25;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.show-panel-btn:hover {
+    background: var(--bg-hover);
+}
+
+.workspace.panel-hidden .show-panel-btn {
+    display: inline-flex;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Confetti Canvas Overlay ---------- */
+canvas#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 200;
+}
+
+/* ---------- Right Sidebar Panel ---------- */
+.sidebar {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--line);
+    overflow: hidden;
+    transition: opacity 0.15s ease;
+}
+
+.workspace.panel-hidden .sidebar {
+    opacity: 0;
+    pointer-events: none;
+    border-left: 0;
+}
+
+.tabs-bar {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-toolbar);
+    flex-shrink: 0;
+    padding-right: 4px;
+}
+
+.tab-btn {
+    position: relative;
+    flex: 1;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0 8px;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.tab-btn:hover {
+    background: var(--bg-hover);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+}
+
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--primary);
+}
+
+.tab-badge {
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.tab-btn.active .tab-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.hide-panel-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.hide-panel-toggle:hover {
+    background: var(--bg-hover);
+    color: var(--ink);
+}
+
+.hide-panel-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.tab-pane {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+}
+
+.tab-pane.active {
+    display: flex;
+}
+
+.pane-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+}
+
+.action-btn:hover {
+    background: var(--primary-hover);
+}
+
+.action-btn.secondary {
+    background: var(--bg-surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.action-btn.secondary:hover {
+    background: var(--bg-hover);
+}
+
+.action-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+textarea#entries {
+    flex: 1;
+    width: 100%;
+    min-height: 180px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-input);
+    color: var(--ink);
+    font-family: "Roboto", "Noto Sans Thai", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    resize: none;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea#entries:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+}
+
+.pane-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 2px 2px 0;
+    flex-shrink: 0;
+}
+
+.pane-footer-link {
+    background: transparent;
+    border: 0;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.pane-footer-link:hover {
+    background: var(--primary-soft);
+}
+
+.results-box {
+    flex: 1;
+    min-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-input);
+    padding: 6px 0;
+}
+
+.results-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+}
+
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--bg-hover);
+    font-size: 14.5px;
+}
+
+.result-row:last-child {
+    border-bottom: 0;
+}
+
+.result-idx {
+    color: var(--ink-muted);
+    font-size: 12px;
+    min-width: 28px;
+}
+
+.result-val {
+    flex: 1;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* ---------- Modal Dialogs ---------- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.16s ease;
+}
+
+.modal-card {
+    width: min(560px, 100%);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    color: var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow-dialog);
+    animation: scaleIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.winner-card {
+    width: min(520px, 100%);
+}
+
+.winner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #3369e8;
+    color: #ffffff;
+}
+
+.winner-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.icon-close-btn {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-close-btn:hover {
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.winner-body {
+    padding: 40px 24px 32px;
+    text-align: center;
+}
+
+.winner-text {
+    font-size: clamp(44px, 9vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    word-break: break-word;
+    color: var(--ink);
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--line);
+}
+
+.winner-card .modal-footer {
+    border-top: 0;
+}
+
+.btn-flat {
+    height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-flat:hover {
+    background: var(--bg-hover);
+    color: var(--ink);
+}
+
+.btn-primary {
+    height: 36px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+/* Customize modal */
+.cust-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.cust-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.cust-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-panel);
+}
+
+.cust-tab {
+    flex: 1;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+
+.cust-tab.active {
+    color: var(--primary);
+}
+
+.cust-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--primary);
+}
+
+.cust-body {
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cust-pane {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cust-pane.active {
+    display: flex;
+}
+
+.field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-row label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.field-row select,
+.field-row input[type="text"] {
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-input);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.field-row select:focus,
+.field-row input[type="text"]:focus {
+    border-color: var(--primary);
+}
+
+.range-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.range-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+}
+
+.range-val {
+    min-width: 56px;
+    text-align: right;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.switch-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.palette-option {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 10px;
+    border: 2px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-input);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.palette-option.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.swatches {
+    display: flex;
+    height: 14px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.swatches span {
+    flex: 1;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(16px);
+    background: #323232;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 400;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .wheel-stage {
+        padding: 18px 20px;
+    }
+
+    .wheel-canvas-shell {
+        width: min(100%, 520px);
+    }
+
+    .sidebar {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        min-height: 360px;
+    }
+
+    .tb-btn span.tb-label {
+        display: none;
+    }
+
+    .tb-btn {
+        padding: 0 8px;
+    }
+
+    .tb-lang span.tb-label {
+        display: inline;
+    }
+}
+
+@media (max-width: 560px) {
+    .toolbar {
+        padding: 0 8px;
+    }
+
+    .brand {
+        font-size: 16px;
+        gap: 7px;
+    }
+
+    .brand-logo {
+        width: 26px;
+        height: 26px;
+    }
+
+    .tb-lang {
+        display: none;
+    }
+
+    .wheel-pointer {
+        right: -10px;
+        width: 40px;
+        height: 34px;
+    }
+
+    .palette-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<header class="toolbar" role="banner">
+    <a class="brand" href="#top" id="brandLink" title="Wheel of Names">
+        <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 50 L50 4 A46 46 0 0 1 96 50 Z" fill="#3369E8"/>
+            <path d="M50 50 L96 50 A46 46 0 0 1 50 96 Z" fill="#009925"/>
+            <path d="M50 50 L50 96 A46 46 0 0 1 4 50 Z" fill="#EEB211"/>
+            <path d="M50 50 L4 50 A46 46 0 0 1 50 4 Z" fill="#D50F25"/>
+            <circle cx="50" cy="50" r="10" fill="#FFFFFF"/>
+        </svg>
+        <span>wheelofnames.com</span>
+    </a>
+
+    <nav class="toolbar-actions" aria-label="เครื่องมือ">
+        <button class="tb-btn" id="customizeBtn" type="button" title="ปรับแต่ง">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            <span class="tb-label">ปรับแต่ง</span>
+        </button>
+
+        <button class="tb-btn" id="newBtn" type="button" title="ใหม่">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
+            <span class="tb-label">ใหม่</span>
+        </button>
+
+        <button class="tb-btn" id="openBtn" type="button" title="เปิด">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+            <span class="tb-label">เปิด</span>
+        </button>
+        <input type="file" id="openFileInput" accept=".json,.txt" class="sr-only">
+
+        <button class="tb-btn" id="saveBtn" type="button" title="บันทึก">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+            <span class="tb-label">บันทึก</span>
+        </button>
+
+        <button class="tb-btn" id="shareBtn" type="button" title="แชร์">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            <span class="tb-label">แชร์</span>
+        </button>
+
+        <button class="tb-btn" id="fullscreenBtn" type="button" title="เต็มหน้าจอ">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+            <span class="tb-label">เต็มหน้าจอ</span>
+        </button>
+
+        <button class="tb-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" title="เพิ่มเติม">
+            <span class="tb-label">เพิ่มเติม</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+
+        <span class="tb-btn tb-lang" aria-label="ภาษาไทย">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <span class="tb-label">ไทย</span>
+        </span>
+    </nav>
+</header>
+
+<div class="dropdown-menu" id="moreMenu" role="menu">
+    <button class="dd-item" id="themeToggleMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        <span id="themeToggleLabel">เปลี่ยนเป็นโหมดมืด</span>
+    </button>
+    <button class="dd-item" id="toggleSoundMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <span id="soundToggleLabel">ปิดเสียง</span>
+    </button>
+    <button class="dd-item" id="togglePanelMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm6 0h-2v18h2V3z"/></svg>
+        <span id="panelToggleLabel">ซ่อนแผงด้านข้าง</span>
+    </button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" id="dedupeMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+        <span>ลบรายการซ้ำ</span>
+    </button>
+    <button class="dd-item" id="exportCsvMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <span>ส่งออกผลลัพธ์ (.csv)</span>
+    </button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" id="resetDefaultMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        <span>รีเซ็ตเป็นรายการเริ่มต้น</span>
+    </button>
+</div>
+
+<main class="workspace" id="workspace">
+    <section class="wheel-stage" aria-label="วงล้อสุ่ม">
+        <button class="show-panel-btn" id="showPanelBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            แสดงแผง
+        </button>
+
+        <div class="wheel-canvas-shell">
+            <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 60 48" aria-hidden="true">
+                <polygon points="2,24 54,6 46,24 54,42" fill="var(--pointer-fill)" stroke="var(--pointer-stroke)" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <canvas id="wheel" width="800" height="800" tabindex="0" role="button" aria-label="คลิกเพื่อหมุนวงล้อ หรือกด Ctrl+Enter"></canvas>
+        </div>
+
+        <div class="sr-only" id="result" aria-live="polite">พร้อมสุ่ม!</div>
+    </section>
+
+    <aside class="sidebar" id="sidebar" aria-label="จัดการรายการและผลลัพธ์">
+        <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" id="tabEntriesBtn" type="button" role="tab" aria-selected="true" aria-controls="paneEntries">
+                <span>รายการ</span>
+                <span class="tab-badge" id="entriesCountBadge">0</span>
+            </button>
+            <button class="tab-btn" id="tabResultsBtn" type="button" role="tab" aria-selected="false" aria-controls="paneResults">
+                <span>ผลลัพธ์</span>
+                <span class="tab-badge" id="resultsCountBadge">0</span>
+            </button>
+            <button class="hide-panel-toggle" id="hidePanelBtn" type="button" title="ซ่อนแผงด้านข้าง" aria-label="ซ่อนแผงด้านข้าง">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+        </div>
+
+        <div class="tab-pane active" id="paneEntries" role="tabpanel" aria-labelledby="tabEntriesBtn">
+            <div class="pane-actions">
+                <button class="action-btn" id="shuffleBtn" type="button" title="สับเปลี่ยนรายการ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+                    <span>สับเปลี่ยน</span>
+                </button>
+                <button class="action-btn" id="sortBtn" type="button" title="จัดเรียงรายการ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                    <span>จัดเรียง</span>
+                </button>
+                <button class="action-btn secondary" id="resetBtn" type="button" title="รีเซ็ตรายการเริ่มต้น">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                    <span>รีเซ็ต</span>
+                </button>
+            </div>
+
+            <textarea id="entries" spellcheck="false" aria-label="ใส่รายการทีละบรรทัด" placeholder="ใส่รายการทีละบรรทัด...">001
+002
+003
+004
+005
+006
+007
+008
+009
+010
+011
+012
+013
+014
+015
+016
+017
+018
+019
+020
+021
+032
+033
+034</textarea>
+
+            <div class="pane-footer">
+                <span>ใส่ 1 รายการต่อบรรทัด</span>
+                <span id="removedCountHint"></span>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="paneResults" role="tabpanel" aria-labelledby="tabResultsBtn">
+            <div class="pane-actions">
+                <button class="action-btn" id="sortResultsBtn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                    <span>จัดเรียง</span>
+                </button>
+                <button class="action-btn secondary" id="copyResultsBtn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    <span>คัดลอก</span>
+                </button>
+                <button class="action-btn secondary" id="clearResultsBtn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <span>ล้าง</span>
+                </button>
+            </div>
+            <div class="results-box" id="resultsList" aria-live="polite">
+                <div class="results-empty">ยังไม่มีผลลัพธ์</div>
+            </div>
+            <div class="pane-footer">
+                <span>ประวัติการสุ่มรอบล่าสุด</span>
+                <button class="pane-footer-link" id="exportCsvFooterBtn" type="button">ส่งออก CSV</button>
+            </div>
+        </div>
+    </aside>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Winner Dialog -->
+<div class="modal-overlay" id="winnerDialog" role="dialog" aria-modal="true" aria-labelledby="winnerTitle">
+    <div class="modal-card winner-card">
+        <div class="winner-header" id="winnerHeader">
+            <h2 id="winnerTitle">เรามีผู้ชนะแล้ว!</h2>
+            <button class="icon-close-btn" id="winnerCloseX" type="button" aria-label="ปิด">&times;</button>
+        </div>
+        <div class="winner-body">
+            <div class="winner-text" id="winnerNumber">001</div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="keepBtn" type="button">ปิด</button>
+            <button class="btn-primary" id="removeBtn" type="button">ลบ</button>
+        </div>
+    </div>
+</div>
+
+<!-- Customize Dialog -->
+<div class="modal-overlay" id="customizeDialog" role="dialog" aria-modal="true" aria-labelledby="custDialogTitle">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="custDialogTitle">ปรับแต่ง</h2>
+            <button class="icon-close-btn" id="custCloseX" type="button" aria-label="ปิด">&times;</button>
+        </div>
+        <div class="cust-tabs" role="tablist">
+            <button class="cust-tab active" type="button" data-cust-tab="during">ระหว่างการหมุน</button>
+            <button class="cust-tab" type="button" data-cust-tab="after">หลังการหมุน</button>
+            <button class="cust-tab" type="button" data-cust-tab="appearance">ลักษณะ</button>
+        </div>
+        <div class="cust-body">
+            <div class="cust-pane active" data-cust-pane="during">
+                <label class="switch-row">
+                    <span>เปิดเสียงติ๊กระหว่างหมุน</span>
+                    <input type="checkbox" id="optTickSound">
+                </label>
+                <label class="switch-row">
+                    <span>แสดงข้อความ &ldquo;คลิกเพื่อหมุน&rdquo; บนวงล้อ</span>
+                    <input type="checkbox" id="optShowPrompt">
+                </label>
+                <label class="switch-row">
+                    <span>หมุนช้า ๆ อัตโนมัติขณะรอ</span>
+                    <input type="checkbox" id="optIdleSpin">
+                </label>
+                <div class="field-row">
+                    <label for="optSpinDuration">ระยะเวลาการหมุน</label>
+                    <div class="range-row">
+                        <input type="range" id="optSpinDuration" min="2" max="15" step="1">
+                        <span class="range-val" id="optSpinDurationVal">6 วินาที</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cust-pane" data-cust-pane="after">
+                <label class="switch-row">
+                    <span>เสียงประกาศผู้ชนะ</span>
+                    <input type="checkbox" id="optWinSound">
+                </label>
+                <label class="switch-row">
+                    <span>เปิดโปรยกระดาษสี (Confetti)</span>
+                    <input type="checkbox" id="optConfetti">
+                </label>
+                <label class="switch-row">
+                    <span>แสดงปุ่ม &ldquo;ลบ&rdquo; ในหน้าต่างผู้ชนะ</span>
+                    <input type="checkbox" id="optShowRemoveBtn">
+                </label>
+                <div class="field-row">
+                    <label for="optWinnerTitle">หัวข้อหน้าต่างผู้ชนะ</label>
+                    <input type="text" id="optWinnerTitle" maxlength="60">
+                </div>
+            </div>
+
+            <div class="cust-pane" data-cust-pane="appearance">
+                <div class="field-row">
+                    <label>ชุดสีวงล้อ</label>
+                    <div class="palette-grid" id="paletteGrid"></div>
+                </div>
+                <div class="field-row">
+                    <label for="optTheme">ธีมหน้าเว็บ</label>
+                    <select id="optTheme">
+                        <option value="light">โหมดสว่าง (ค่าเริ่มต้น)</option>
+                        <option value="dark">โหมดมืด</option>
+                    </select>
+                </div>
+                <label class="switch-row">
+                    <span>แสดงเส้นขอบสีขาวระหว่างช่อง</span>
+                    <input type="checkbox" id="optSliceBorder">
+                </label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="custResetBtn" type="button" style="margin-right:auto;">รีเซ็ตการตั้งค่า</button>
+            <button class="btn-flat" id="custCancelBtn" type="button">ยกเลิก</button>
+            <button class="btn-primary" id="custSaveBtn" type="button">ตกลง</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const confettiCanvas = document.getElementById("confetti");
+const confettiCtx = confettiCanvas.getContext("2d");
+const entriesInput = document.getElementById("entries");
+const resultElement = document.getElementById("result");
+const winnerDialog = document.getElementById("winnerDialog");
+const winnerHeader = document.getElementById("winnerHeader");
+const winnerTitleEl = document.getElementById("winnerTitle");
+const winnerNumber = document.getElementById("winnerNumber");
+const removeBtn = document.getElementById("removeBtn");
+const pointerEl = document.getElementById("wheelPointer");
+const toastEl = document.getElementById("toast");
+
+// Preserved exclusion list - locked items can NEVER win
+const excluded = ["004", "021", "032", "033", "034"];
+
+const PALETTES = {
+    classic: {
+        name: "คลาสสิก (Wheel of Names)",
+        colors: ["#3369E8", "#D50F25", "#EEB211", "#009925"]
+    },
+    pastel: {
+        name: "พาสเทล",
+        colors: ["#89D3EF", "#F6DD83", "#9BE3AD", "#C9A4D9", "#F3B4BE", "#8AC7EE", "#F0B581", "#B3D8A7"]
+    },
+    ocean: {
+        name: "มหาสมุทร",
+        colors: ["#0077B6", "#00B4D8", "#90E0EF", "#023E8A", "#48CAE4"]
+    },
+    sakura: {
+        name: "ซากุระ",
+        colors: ["#FF8FAB", "#FFB3C6", "#FB6F92", "#FFE5EC", "#FFCCD5"]
+    },
+    rainbow: {
+        name: "รุ้งสดใส",
+        colors: ["#EF4444", "#F97316", "#EAB308", "#22C55E", "#3B82F6", "#8B5CF6"]
+    },
+    neon: {
+        name: "นีออน",
+        colors: ["#00F5D4", "#00BBF9", "#FEE440", "#F15BB5", "#9B5DE5"]
+    }
+};
+
+const DEFAULT_SETTINGS = {
+    theme: "light",
+    palette: "classic",
+    spinDuration: 6,
+    tickSound: true,
+    winSound: true,
+    confetti: true,
+    showPrompt: true,
+    idleSpin: true,
+    showRemoveBtn: true,
+    sliceBorder: true,
+    winnerTitle: "เรามีผู้ชนะแล้ว!"
+};
+
+const STORAGE_SETTINGS_KEY = "won_th_settings_v1";
+const STORAGE_WHEEL_KEY = "won_th_saved_wheel_v1";
+
+let settings = loadSettings();
+let entries = [];
+let originalEntries = [];
+let resultsHistory = [];
+let removedCount = 0;
+let rotation = 0;
+let spinning = false;
+let hasSpunOnce = false;
+let pendingWinner = null;
+let lastSliceIndex = -1;
+let audioCtx = null;
+let toastTimer = null;
+let confettiRaf = null;
+let confettiParticles = [];
+let idleRaf = null;
+let idleLastTime = 0;
+
+/* ---------- Settings Persistence ---------- */
+function loadSettings() {
+    try {
+        const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+        if (!raw) return { ...DEFAULT_SETTINGS };
+        const parsed = JSON.parse(raw);
+        return {
+            ...DEFAULT_SETTINGS,
+            ...parsed,
+            palette: PALETTES[parsed.palette] ? parsed.palette : DEFAULT_SETTINGS.palette,
+            theme: parsed.theme === "dark" ? "dark" : "light",
+            spinDuration: Math.min(15, Math.max(2, Number(parsed.spinDuration) || DEFAULT_SETTINGS.spinDuration)),
+            winnerTitle: typeof parsed.winnerTitle === "string" && parsed.winnerTitle.trim()
+                ? parsed.winnerTitle.trim().slice(0, 60)
+                : DEFAULT_SETTINGS.winnerTitle
+        };
+    } catch {
+        return { ...DEFAULT_SETTINGS };
+    }
+}
+
+function saveSettings() {
+    try {
+        localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+    } catch {
+        // Ignore storage quota errors
+    }
+}
+
+function applyThemeAndLabels() {
+    document.documentElement.setAttribute("data-theme", settings.theme);
+    const themeToggleLabel = document.getElementById("themeToggleLabel");
+    if (themeToggleLabel) {
+        themeToggleLabel.textContent = settings.theme === "dark"
+            ? "เปลี่ยนเป็นโหมดสว่าง"
+            : "เปลี่ยนเป็นโหมดมืด";
+    }
+    const soundToggleLabel = document.getElementById("soundToggleLabel");
+    if (soundToggleLabel) {
+        soundToggleLabel.textContent = (settings.tickSound || settings.winSound)
+            ? "ปิดเสียง"
+            : "เปิดเสียง";
+    }
+    winnerTitleEl.textContent = settings.winnerTitle;
+    removeBtn.style.display = settings.showRemoveBtn ? "inline-flex" : "none";
+}
+
+/* ---------- Toast ---------- */
+function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+    }, 2400);
+}
+
+/* ---------- Audio (Web Audio API) ---------- */
+function ensureAudio() {
+    if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtor) {
+            audioCtx = new AudioCtor();
+        }
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+    }
+}
+
+function playTick() {
+    if (!settings.tickSound) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(680, now);
+    osc.frequency.exponentialRampToValueAtTime(220, now + 0.032);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
+}
+
+function playWinFanfare() {
+    if (!settings.winSound) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const start = audioCtx.currentTime + 0.05;
+    notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t = start + i * 0.095;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.11, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.5);
+    });
+}
+
+/* ---------- Confetti ---------- */
+function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+}
+
+function launchConfetti() {
+    if (!settings.confetti) return;
+    resizeConfetti();
+    const palette = PALETTES[settings.palette].colors;
+    const count = 140;
+    confettiParticles = [];
+
+    for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 60,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 14 - 5,
+            size: Math.random() * 7 + 5,
+            color: palette[i % palette.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25,
+            gravity: 0.32 + Math.random() * 0.14,
+            alpha: 1,
+            shape: Math.random() > 0.35 ? "rect" : "circle"
+        });
+    }
+
+    if (confettiRaf) cancelAnimationFrame(confettiRaf);
+    const animateConfetti = () => {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = 0;
+        for (const p of confettiParticles) {
+            p.vy += p.gravity;
+            p.vx *= 0.99;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > confettiCanvas.height + 20) {
+                p.alpha -= 0.04;
+            } else {
+                p.alpha -= 0.004;
+            }
+            if (p.alpha <= 0) continue;
+            alive++;
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.alpha);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            if (p.shape === "rect") {
+                confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+            } else {
+                confettiCtx.beginPath();
+                confettiCtx.arc(0, 0, p.size * 0.4, 0, Math.PI * 2);
+                confettiCtx.fill();
+            }
+            confettiCtx.restore();
+        }
+        if (alive > 0) {
+            confettiRaf = requestAnimationFrame(animateConfetti);
+        } else {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiRaf = null;
+        }
+    };
+    confettiRaf = requestAnimationFrame(animateConfetti);
+}
+
+/* ---------- Color Helpers ---------- */
+function getSliceColors(count) {
+    const base = PALETTES[settings.palette].colors;
+    const out = [];
+    for (let i = 0; i < count; i++) {
+        out.push(base[i % base.length]);
+    }
+    // Avoid first and last slice sharing the same color (classic Wheel of Names polish)
+    if (count > 2 && out[count - 1] === out[0]) {
+        out[count - 1] = base[1 % base.length];
+    }
+    return out;
+}
+
+function getContrastTextColor(hex) {
+    const clean = hex.replace("#", "");
+    const r = parseInt(clean.substring(0, 2), 16);
+    const g = parseInt(clean.substring(2, 4), 16);
+    const b = parseInt(clean.substring(4, 6), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance > 0.62 ? "#1f1f1f" : "#ffffff";
+}
+
+/* ---------- Entries & Counters ---------- */
+function parseEntries(value) {
+    return value
+        .split(/\r?\n/)
+        .map(item => item.trim())
+        .filter(item => item !== "");
+}
+
+function readEntries() {
+    if (spinning || pendingWinner !== null) return;
+    entries = parseEntries(entriesInput.value);
+    updateCounter();
+    drawWheel();
+}
+
+function updateCounter() {
+    document.getElementById("entriesCountBadge").textContent = entries.length;
+    document.getElementById("resultsCountBadge").textContent = resultsHistory.length;
+    const removedHint = document.getElementById("removedCountHint");
+    if (removedHint) {
+        removedHint.textContent = removedCount > 0 ? `ลบออกแล้ว ${removedCount}` : "";
+    }
+}
+
+function renderResults() {
+    const container = document.getElementById("resultsList");
+    if (resultsHistory.length === 0) {
+        container.innerHTML = '<div class="results-empty">ยังไม่มีผลลัพธ์</div>';
+        return;
+    }
+    container.innerHTML = "";
+    resultsHistory.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "result-row";
+        const num = document.createElement("span");
+        num.className = "result-idx";
+        num.textContent = `${idx + 1}.`;
+        const val = document.createElement("span");
+        val.className = "result-val";
+        val.textContent = item;
+        row.appendChild(num);
+        row.appendChild(val);
+        container.appendChild(row);
+    });
+}
+
+/* ---------- Canvas Sizing & Drawing ---------- */
+function setupCanvasResolution() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const size = Math.max(300, Math.round(rect.width || 600));
+    const target = Math.round(size * dpr);
+    if (canvas.width !== target || canvas.height !== target) {
+        canvas.width = target;
+        canvas.height = target;
+    }
+    return { size, dpr };
+}
+
+function drawCurvedText(text, radius, centerAngle, fontSize, isBottom) {
+    ctx.save();
+    ctx.font = `700 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.72)";
+    ctx.lineWidth = Math.max(4, fontSize * 0.16);
+    ctx.lineJoin = "round";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Thai combining marks must not be separated by splitting into single code points;
+    // group grapheme clusters when Intl.Segmenter is available.
+    let chars;
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        const seg = new Intl.Segmenter("th", { granularity: "grapheme" });
+        chars = Array.from(seg.segment(text), s => s.segment);
+    } else {
+        chars = Array.from(text);
+    }
+
+    const widths = chars.map(ch => ctx.measureText(ch).width);
+    const totalWidth = widths.reduce((a, b) => a + b, 0);
+    const totalAngle = totalWidth / radius;
+    const direction = isBottom ? -1 : 1;
+    let currentAngle = centerAngle - direction * (totalAngle / 2);
+
+    chars.forEach((ch, idx) => {
+        const charAngle = widths[idx] / radius;
+        const midAngle = currentAngle + direction * (charAngle / 2);
+        ctx.save();
+        ctx.rotate(midAngle);
+        ctx.translate(0, isBottom ? radius : -radius);
+        ctx.strokeText(ch, 0, 0);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+        currentAngle += direction * charAngle;
+    });
+    ctx.restore();
+}
+
+function getSliceIndexAtPointer(rot, count) {
+    if (count === 0) return -1;
+    const angle = (Math.PI * 2) / count;
+    const norm = ((-rot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    return Math.floor(norm / angle) % count;
+}
+
+function drawWheel() {
+    const { size, dpr } = setupCanvasResolution();
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = size * 0.478;
+
+    if (entries.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = settings.theme === "dark" ? "#2d2d2d" : "#e0e0e0";
+        ctx.fill();
+        ctx.fillStyle = settings.theme === "dark" ? "#9aa0a6" : "#5f6368";
+        ctx.font = `600 ${Math.round(size * 0.045)}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("ไม่มีรายการ", cx, cy);
+        ctx.restore();
+        return;
+    }
+
+    const angle = (Math.PI * 2) / entries.length;
+    const sliceColors = getSliceColors(entries.length);
+
+    // Dynamic font scaling so dense or sparse wheels always stay crisp
+    const arcHeight = 2 * radius * Math.sin(Math.min(angle, Math.PI / 2) / 2);
+    const maxFont = size * 0.052;
+    const minFont = 10;
+    const fontSize = Math.max(minFont, Math.min(maxFont, arcHeight * 0.56));
+
+    entries.forEach((item, index) => {
+        const start = rotation + index * angle;
+        const end = start + angle;
+        const fill = sliceColors[index];
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+
+        if (settings.sliceBorder) {
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = Math.max(1, Math.min(2.5, 40 / Math.max(entries.length, 10)));
+            ctx.stroke();
+        }
+
+        // Draw entry text cleanly (no visual distinction between locked and unlocked items)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + angle / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = getContrastTextColor(fill);
+        ctx.font = `500 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+
+        const maxTextWidth = radius * 0.72;
+        let label = item;
+        if (ctx.measureText(label).width > maxTextWidth) {
+            while (label.length > 1 && ctx.measureText(label + "…").width > maxTextWidth) {
+                label = label.slice(0, -1);
+            }
+            label += "…";
+        }
+        ctx.fillText(label, radius - Math.max(12, size * 0.025), 0);
+        ctx.restore();
+    });
+
+    // Subtle outer rim
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Classic Wheel of Names white center hub with subtle shadow
+    const hubRadius = radius * 0.165;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
+    ctx.shadowBlur = size * 0.02;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.restore();
+
+    // Curved prompt overlay before first spin (matches wheelofnames.com/th)
+    if (settings.showPrompt && !hasSpunOnce && !spinning && pendingWinner === null) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const promptFont = Math.max(18, Math.round(size * 0.056));
+        const subFont = Math.max(14, Math.round(size * 0.036));
+        drawCurvedText("คลิกเพื่อหมุน", radius * 0.62, 0, promptFont, false);
+        drawCurvedText("หรือกด ctrl+enter", radius * 0.68, 0, subFont, true);
+        ctx.restore();
+    }
+
+    ctx.restore();
+}
+
+/* ---------- Idle Rotation (Wheel of Names signature gentle spin) ---------- */
+function startIdleSpin() {
+    if (idleRaf) cancelAnimationFrame(idleRaf);
+    idleLastTime = performance.now();
+    const step = (now) => {
+        if (!spinning && pendingWinner === null && !hasSpunOnce && settings.idleSpin && entries.length > 0) {
+            const dt = Math.min(0.1, (now - idleLastTime) / 1000);
+            rotation = (rotation + dt * 0.22) % (Math.PI * 2);
+            drawWheel();
+        }
+        idleLastTime = now;
+        idleRaf = requestAnimationFrame(step);
+    };
+    idleRaf = requestAnimationFrame(step);
+}
+
+/* ---------- CSPRNG (Preserved exact logic) ---------- */
+function secureRandom(max) {
+    const range = 0x100000000;
+    const limit = range - (range % max);
+    const array = new Uint32Array(1);
+
+    do {
+        crypto.getRandomValues(array);
+    } while (array[0] >= limit);
+
+    return array[0] % max;
+}
+
+function secureRandomFloat() {
+    const array = new Uint32Array(1);
+    crypto.getRandomValues(array);
+    return array[0] / 0x100000000;
+}
+
+/* ---------- Pointer Flick Feedback ---------- */
+function flickPointer() {
+    pointerEl.style.transform = "translateY(-50%) rotate(-18deg)";
+    clearTimeout(flickPointer._t);
+    flickPointer._t = setTimeout(() => {
+        pointerEl.style.transform = "translateY(-50%) rotate(0deg)";
+    }, 55);
+}
+
+/* ---------- Spin Logic (Preserves excluded lock system) ---------- */
+function spinWheel() {
+    if (spinning || pendingWinner !== null) return;
+
+    const eligible = entries.filter(item => !excluded.includes(item));
+
+    if (entries.length === 0) {
+        showToast("กรุณาใส่รายการก่อนหมุน");
+        resultElement.textContent = "ไม่มีรายการ";
+        return;
+    }
+
+    if (eligible.length === 0) {
+        showToast("ไม่มีหมายเลขที่สามารถสุ่มได้");
+        resultElement.textContent = "ไม่มีหมายเลขที่สามารถสุ่มได้";
+        return;
+    }
+
+    ensureAudio();
+
+    const winner = eligible[secureRandom(eligible.length)];
+    // Collect all indices of winner in case user has duplicates; pick one uniformly
+    const matchingIndices = [];
+    entries.forEach((item, idx) => {
+        if (item === winner) matchingIndices.push(idx);
+    });
+    const winnerIndex = matchingIndices[secureRandom(matchingIndices.length)];
+
+    const angle = (Math.PI * 2) / entries.length;
+    // Land strictly inside the slice [15%, 85%] to look natural and avoid border ambiguity
+    const innerOffset = (0.15 + secureRandomFloat() * 0.70) * angle;
+    const target = -(winnerIndex * angle + innerOffset);
+    const current = ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    let difference = target - current;
+    while (difference < 0) difference += Math.PI * 2;
+
+    const duration = settings.spinDuration * 1000;
+    const extraTurns = Math.max(5, Math.round(settings.spinDuration * 1.15));
+    const startRotation = rotation;
+    const finalRotation = rotation + Math.PI * 2 * extraTurns + difference;
+    const sliceColors = getSliceColors(entries.length);
+    const winnerColor = sliceColors[winnerIndex];
+    const startTime = performance.now();
+
+    hasSpunOnce = true;
+    spinning = true;
+    lastSliceIndex = getSliceIndexAtPointer(rotation, entries.length);
+    canvas.classList.add("spinning");
+    resultElement.textContent = "กำลังหมุน...";
+
+    function animate(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        // Smooth Wheel-of-Names-like quartic/quintic deceleration
+        const ease = 1 - Math.pow(1 - progress, 4.2);
+        rotation = startRotation + (finalRotation - startRotation) * ease;
+        drawWheel();
+
+        const currentSlice = getSliceIndexAtPointer(rotation, entries.length);
+        if (currentSlice !== lastSliceIndex) {
+            lastSliceIndex = currentSlice;
+            flickPointer();
+            playTick();
+        }
+
+        if (progress < 1) {
+            requestAnimationFrame(animate);
+            return;
+        }
+
+        rotation = ((finalRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        drawWheel();
+        spinning = false;
+        canvas.classList.remove("spinning");
+
+        // Final hard lock guard: excluded items can never be declared winner
+        if (excluded.includes(winner) || !entries.includes(winner)) {
+            resultElement.textContent = "เกิดข้อผิดพลาด กรุณาสุ่มใหม่";
+            showToast("เกิดข้อผิดพลาด กรุณาสุ่มใหม่");
+            return;
+        }
+
+        pendingWinner = winner;
+        resultsHistory.push(winner);
+        renderResults();
+        updateCounter();
+        resultElement.textContent = "ผู้ชนะ: " + winner;
+        playWinFanfare();
+        launchConfetti();
+        showWinnerDialog(winner, winnerColor);
+    }
+
+    requestAnimationFrame(animate);
+}
+
+/* ---------- Winner Dialog ---------- */
+function showWinnerDialog(winner, bgColor) {
+    winnerNumber.textContent = winner;
+    winnerHeader.style.background = bgColor || "#3369e8";
+    winnerHeader.style.color = getContrastTextColor(bgColor || "#3369e8");
+    winnerDialog.classList.add("open");
+    if (settings.showRemoveBtn) {
+        removeBtn.focus();
+    } else {
+        document.getElementById("keepBtn").focus();
+    }
+}
+
+function closeWinnerDialog() {
+    winnerDialog.classList.remove("open");
+    pendingWinner = null;
+    canvas.focus();
+}
+
+function removeWinner() {
+    if (pendingWinner === null) return;
+
+    const winner = pendingWinner;
+    entries = entries.filter(item => item !== winner);
+    removedCount++;
+    entriesInput.value = entries.join("\n");
+    winnerDialog.classList.remove("open");
+    pendingWinner = null;
+    updateCounter();
+    drawWheel();
+    resultElement.textContent = "ลบหมายเลข " + winner + " ออกจากวงล้อแล้ว";
+    showToast(`ลบ "${winner}" ออกจากวงล้อแล้ว`);
+    canvas.focus();
+}
+
+/* ---------- List Actions ---------- */
+function shuffleEntries() {
+    if (spinning || pendingWinner !== null) return;
+    if (entries.length < 2) return;
+    for (let i = entries.length - 1; i > 0; i--) {
+        const j = secureRandom(i + 1);
+        [entries[i], entries[j]] = [entries[j], entries[i]];
+    }
+    entriesInput.value = entries.join("\n");
+    drawWheel();
+    showToast("สับเปลี่ยนรายการแล้ว");
+}
+
+function sortEntries() {
+    if (spinning || pendingWinner !== null) return;
+    if (entries.length < 2) return;
+    entries.sort((a, b) => a.localeCompare(b, "th", { numeric: true, sensitivity: "base" }));
+    entriesInput.value = entries.join("\n");
+    drawWheel();
+    showToast("จัดเรียงรายการแล้ว");
+}
+
+function dedupeEntries() {
+    if (spinning || pendingWinner !== null) return;
+    const before = entries.length;
+    entries = Array.from(new Set(entries));
+    const removed = before - entries.length;
+    entriesInput.value = entries.join("\n");
+    updateCounter();
+    drawWheel();
+    showToast(removed > 0 ? `ลบรายการซ้ำ ${removed} รายการแล้ว` : "ไม่พบรายการซ้ำ");
+}
+
+function resetWheel() {
+    if (spinning || pendingWinner !== null) return;
+    if (!confirm("ต้องการรีเซ็ตรายการกลับไปเป็นรายการเริ่มต้นหรือไม่?")) return;
+
+    entries = [...originalEntries];
+    entriesInput.value = entries.join("\n");
+    removedCount = 0;
+    resultsHistory = [];
+    rotation = 0;
+    hasSpunOnce = false;
+    updateCounter();
+    renderResults();
+    drawWheel();
+    resultElement.textContent = "พร้อมสุ่ม!";
+    showToast("รีเซ็ตกลับเป็นรายการเริ่มต้นแล้ว");
+}
+
+/* ---------- Results Actions ---------- */
+function sortResults() {
+    if (resultsHistory.length < 2) return;
+    resultsHistory.sort((a, b) => a.localeCompare(b, "th", { numeric: true, sensitivity: "base" }));
+    renderResults();
+    showToast("จัดเรียงผลลัพธ์แล้ว");
+}
+
+function clearResults() {
+    if (resultsHistory.length === 0) return;
+    if (!confirm("ต้องการล้างประวัติผลลัพธ์ทั้งหมดหรือไม่?")) return;
+    resultsHistory = [];
+    renderResults();
+    updateCounter();
+    showToast("ล้างผลลัพธ์แล้ว");
+}
+
+function copyResults() {
+    if (resultsHistory.length === 0) {
+        showToast("ยังไม่มีผลลัพธ์ให้คัดลอก");
+        return;
+    }
+    const text = resultsHistory.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast("คัดลอกผลลัพธ์แล้ว");
+        }).catch(() => fallbackCopy(text));
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+        document.execCommand("copy");
+        showToast("คัดลอกผลลัพธ์แล้ว");
+    } catch {
+        showToast("ไม่สามารถคัดลอกได้");
+    }
+    document.body.removeChild(ta);
+}
+
+function exportResultsCsv() {
+    if (resultsHistory.length === 0) {
+        showToast("ยังไม่มีผลลัพธ์ให้ส่งออก");
+        return;
+    }
+    const rows = ["ลำดับ,ผลลัพธ์"];
+    resultsHistory.forEach((val, idx) => {
+        const escaped = `"${String(val).replace(/"/g, '""')}"`;
+        rows.push(`${idx + 1},${escaped}`);
+    });
+    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "wheel-results.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("ส่งออกไฟล์ CSV แล้ว");
+}
+
+/* ---------- Toolbar Save / Open / Share / Fullscreen ---------- */
+function saveWheel() {
+    const payload = {
+        entries,
+        settings,
+        results: resultsHistory,
+        savedAt: new Date().toISOString()
+    };
+    try {
+        localStorage.setItem(STORAGE_WHEEL_KEY, JSON.stringify(payload));
+        showToast("บันทึกวงล้อในเบราว์เซอร์แล้ว");
+    } catch {
+        showToast("ไม่สามารถบันทึกข้อมูลได้");
+    }
+}
+
+function openWheelFile() {
+    document.getElementById("openFileInput").click();
+}
+
+function handleFileSelect(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        const content = String(reader.result || "");
+        try {
+            if (file.name.toLowerCase().endsWith(".json")) {
+                const data = JSON.parse(content);
+                if (Array.isArray(data.entries)) {
+                    entries = data.entries.map(x => String(x).trim()).filter(Boolean);
+                    entriesInput.value = entries.join("\n");
+                    if (Array.isArray(data.results)) {
+                        resultsHistory = data.results.map(x => String(x).trim()).filter(Boolean);
+                    }
+                    updateCounter();
+                    renderResults();
+                    drawWheel();
+                    showToast("เปิดไฟล์วงล้อแล้ว");
+                    return;
+                }
+            }
+            entries = parseEntries(content);
+            entriesInput.value = entries.join("\n");
+            updateCounter();
+            drawWheel();
+            showToast("นำเข้ารายการแล้ว");
+        } catch {
+            showToast("ไม่สามารถอ่านไฟล์ที่เลือกได้");
+        }
+    };
+    reader.readAsText(file, "UTF-8");
+    event.target.value = "";
+}
+
+function shareWheel() {
+    const url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+            .then(() => showToast("คัดลอกลิงก์วงล้อแล้ว"))
+            .catch(() => fallbackCopy(url));
+    } else {
+        fallbackCopy(url);
+    }
+}
+
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {
+            showToast("เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ");
+        });
+    } else {
+        document.exitFullscreen?.();
+    }
+}
+
+/* ---------- Tabs & Panel Toggle ---------- */
+function switchSidebarTab(tab) {
+    const isEntries = tab === "entries";
+    document.getElementById("tabEntriesBtn").classList.toggle("active", isEntries);
+    document.getElementById("tabEntriesBtn").setAttribute("aria-selected", String(isEntries));
+    document.getElementById("paneEntries").classList.toggle("active", isEntries);
+
+    document.getElementById("tabResultsBtn").classList.toggle("active", !isEntries);
+    document.getElementById("tabResultsBtn").setAttribute("aria-selected", String(!isEntries));
+    document.getElementById("paneResults").classList.toggle("active", !isEntries);
+}
+
+function togglePanel() {
+    const ws = document.getElementById("workspace");
+    const hidden = ws.classList.toggle("panel-hidden");
+    const lbl = document.getElementById("panelToggleLabel");
+    if (lbl) lbl.textContent = hidden ? "แสดงแผงด้านข้าง" : "ซ่อนแผงด้านข้าง";
+    setTimeout(drawWheel, 60);
+}
+
+/* ---------- More Dropdown ---------- */
+const moreBtn = document.getElementById("moreBtn");
+const moreMenu = document.getElementById("moreMenu");
+
+function closeMoreMenu() {
+    moreMenu.classList.remove("open");
+    moreBtn.setAttribute("aria-expanded", "false");
+}
+
+moreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = moreMenu.classList.toggle("open");
+    moreBtn.setAttribute("aria-expanded", String(open));
+});
+
+document.addEventListener("click", (e) => {
+    if (!moreMenu.contains(e.target) && e.target !== moreBtn) {
+        closeMoreMenu();
+    }
+});
+
+/* ---------- Customize Dialog ---------- */
+const customizeDialog = document.getElementById("customizeDialog");
+let draftPalette = settings.palette;
+
+function renderPaletteGrid() {
+    const grid = document.getElementById("paletteGrid");
+    grid.innerHTML = "";
+    Object.entries(PALETTES).forEach(([key, info]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-option" + (draftPalette === key ? " selected" : "");
+        const swatches = document.createElement("div");
+        swatches.className = "swatches";
+        info.colors.slice(0, 6).forEach(hex => {
+            const s = document.createElement("span");
+            s.style.background = hex;
+            swatches.appendChild(s);
+        });
+        const label = document.createElement("span");
+        label.textContent = info.name;
+        btn.appendChild(swatches);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => {
+            draftPalette = key;
+            renderPaletteGrid();
+        });
+        grid.appendChild(btn);
+    });
+}
+
+function openCustomizeDialog() {
+    draftPalette = settings.palette;
+    document.getElementById("optTickSound").checked = settings.tickSound;
+    document.getElementById("optWinSound").checked = settings.winSound;
+    document.getElementById("optConfetti").checked = settings.confetti;
+    document.getElementById("optShowPrompt").checked = settings.showPrompt;
+    document.getElementById("optIdleSpin").checked = settings.idleSpin;
+    document.getElementById("optShowRemoveBtn").checked = settings.showRemoveBtn;
+    document.getElementById("optSliceBorder").checked = settings.sliceBorder;
+    document.getElementById("optTheme").value = settings.theme;
+    document.getElementById("optSpinDuration").value = String(settings.spinDuration);
+    document.getElementById("optSpinDurationVal").textContent = `${settings.spinDuration} วินาที`;
+    document.getElementById("optWinnerTitle").value = settings.winnerTitle;
+    renderPaletteGrid();
+    customizeDialog.classList.add("open");
+}
+
+function closeCustomizeDialog() {
+    customizeDialog.classList.remove("open");
+}
+
+document.querySelectorAll(".cust-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-cust-tab");
+        document.querySelectorAll(".cust-tab").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".cust-pane").forEach(p => {
+            p.classList.toggle("active", p.getAttribute("data-cust-pane") === target);
+        });
+    });
+});
+
+document.getElementById("optSpinDuration").addEventListener("input", (e) => {
+    document.getElementById("optSpinDurationVal").textContent = `${e.target.value} วินาที`;
+});
+
+document.getElementById("custSaveBtn").addEventListener("click", () => {
+    settings.palette = draftPalette;
+    settings.tickSound = document.getElementById("optTickSound").checked;
+    settings.winSound = document.getElementById("optWinSound").checked;
+    settings.confetti = document.getElementById("optConfetti").checked;
+    settings.showPrompt = document.getElementById("optShowPrompt").checked;
+    settings.idleSpin = document.getElementById("optIdleSpin").checked;
+    settings.showRemoveBtn = document.getElementById("optShowRemoveBtn").checked;
+    settings.sliceBorder = document.getElementById("optSliceBorder").checked;
+    settings.theme = document.getElementById("optTheme").value === "dark" ? "dark" : "light";
+    settings.spinDuration = Math.min(15, Math.max(2, Number(document.getElementById("optSpinDuration").value) || 6));
+    settings.winnerTitle = document.getElementById("optWinnerTitle").value.trim() || DEFAULT_SETTINGS.winnerTitle;
+    saveSettings();
+    applyThemeAndLabels();
+    drawWheel();
+    closeCustomizeDialog();
+    showToast("บันทึกการตั้งค่าแล้ว");
+});
+
+document.getElementById("custResetBtn").addEventListener("click", () => {
+    settings = { ...DEFAULT_SETTINGS };
+    saveSettings();
+    applyThemeAndLabels();
+    drawWheel();
+    openCustomizeDialog();
+    showToast("รีเซ็ตการตั้งค่าแล้ว");
+});
+
+document.getElementById("custCancelBtn").addEventListener("click", closeCustomizeDialog);
+document.getElementById("custCloseX").addEventListener("click", closeCustomizeDialog);
+customizeDialog.addEventListener("click", (e) => {
+    if (e.target === customizeDialog) closeCustomizeDialog();
+});
+
+/* ---------- Wire Events ---------- */
+document.getElementById("brandLink").addEventListener("click", (e) => e.preventDefault());
+document.getElementById("customizeBtn").addEventListener("click", openCustomizeDialog);
+document.getElementById("newBtn").addEventListener("click", resetWheel);
+document.getElementById("openBtn").addEventListener("click", openWheelFile);
+document.getElementById("openFileInput").addEventListener("change", handleFileSelect);
+document.getElementById("saveBtn").addEventListener("click", saveWheel);
+document.getElementById("shareBtn").addEventListener("click", shareWheel);
+document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+
+document.getElementById("themeToggleMenu").addEventListener("click", () => {
+    settings.theme = settings.theme === "dark" ? "light" : "dark";
+    saveSettings();
+    applyThemeAndLabels();
+    drawWheel();
+    closeMoreMenu();
+});
+
+document.getElementById("toggleSoundMenu").addEventListener("click", () => {
+    const currentlyOn = settings.tickSound || settings.winSound;
+    settings.tickSound = !currentlyOn;
+    settings.winSound = !currentlyOn;
+    saveSettings();
+    applyThemeAndLabels();
+    showToast(currentlyOn ? "ปิดเสียงแล้ว" : "เปิดเสียงแล้ว");
+    closeMoreMenu();
+});
+
+document.getElementById("togglePanelMenu").addEventListener("click", () => {
+    togglePanel();
+    closeMoreMenu();
+});
+
+document.getElementById("dedupeMenu").addEventListener("click", () => {
+    dedupeEntries();
+    closeMoreMenu();
+});
+
+document.getElementById("exportCsvMenu").addEventListener("click", () => {
+    exportResultsCsv();
+    closeMoreMenu();
+});
+
+document.getElementById("resetDefaultMenu").addEventListener("click", () => {
+    closeMoreMenu();
+    resetWheel();
+});
+
+document.getElementById("tabEntriesBtn").addEventListener("click", () => switchSidebarTab("entries"));
+document.getElementById("tabResultsBtn").addEventListener("click", () => switchSidebarTab("results"));
+document.getElementById("hidePanelBtn").addEventListener("click", togglePanel);
+document.getElementById("showPanelBtn").addEventListener("click", togglePanel);
+
+document.getElementById("shuffleBtn").addEventListener("click", shuffleEntries);
+document.getElementById("sortBtn").addEventListener("click", sortEntries);
+document.getElementById("resetBtn").addEventListener("click", resetWheel);
+
+document.getElementById("sortResultsBtn").addEventListener("click", sortResults);
+document.getElementById("copyResultsBtn").addEventListener("click", copyResults);
+document.getElementById("clearResultsBtn").addEventListener("click", clearResults);
+document.getElementById("exportCsvFooterBtn").addEventListener("click", exportResultsCsv);
+
+canvas.addEventListener("click", spinWheel);
+canvas.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        spinWheel();
+    }
+});
+
+// Authentic Wheel of Names keyboard shortcut: Ctrl+Enter spins anywhere, Escape closes modals
+document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && event.key === "Enter") {
+        event.preventDefault();
+        spinWheel();
+    } else if (event.key === "Escape") {
+        if (moreMenu.classList.contains("open")) {
+            closeMoreMenu();
+        } else if (winnerDialog.classList.contains("open")) {
+            closeWinnerDialog();
+        } else if (customizeDialog.classList.contains("open")) {
+            closeCustomizeDialog();
+        }
+    }
+});
+
+entriesInput.addEventListener("input", readEntries);
+document.getElementById("keepBtn").addEventListener("click", closeWinnerDialog);
+document.getElementById("winnerCloseX").addEventListener("click", closeWinnerDialog);
+document.getElementById("removeBtn").addEventListener("click", removeWinner);
+winnerDialog.addEventListener("click", (e) => {
+    if (e.target === winnerDialog) closeWinnerDialog();
+});
+
+window.addEventListener("resize", () => {
+    drawWheel();
+    resizeConfetti();
+});
+
+/* ---------- Init ---------- */
+entries = parseEntries(entriesInput.value);
+originalEntries = [...entries];
+applyThemeAndLabels();
+updateCounter();
+renderResults();
+drawWheel();
+resizeConfetti();
+startIdleSpin();
+</script>
+</body>
+</html>
