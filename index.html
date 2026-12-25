@@ -10,52 +10,62 @@
 <style>
 :root {
     --bg: #ffffff;
-    --bg-toolbar: #ffffff;
-    --bg-panel: #f5f5f5;
+    --bg-toolbar: #3369e8;
+    --ink-toolbar: #ffffff;
+    --toolbar-hover: rgba(255, 255, 255, 0.14);
+    --toolbar-active: rgba(255, 255, 255, 0.24);
+    --toolbar-sep: rgba(255, 255, 255, 0.26);
+    --bg-panel: #ffffff;
     --bg-surface: #ffffff;
     --bg-input: #ffffff;
-    --bg-hover: rgba(0, 0, 0, 0.06);
+    --bg-hover: rgba(0, 0, 0, 0.05);
     --bg-chip: rgba(0, 0, 0, 0.08);
-    --ink: #1f2328;
+    --ink: #202124;
     --ink-muted: #5f6368;
     --line: #dadce0;
-    --primary: #1976d2;
-    --primary-hover: #1565c0;
-    --primary-soft: rgba(25, 118, 210, 0.12);
+    --primary: #3369e8;
+    --primary-hover: #2557cf;
+    --primary-soft: rgba(51, 105, 232, 0.12);
+    --action-pill: #607d8b;
+    --action-pill-hover: #516a76;
     --danger: #d32f2f;
-    --shadow-toolbar: 0 2px 6px rgba(0, 0, 0, 0.12);
-    --shadow-wheel: 0 6px 24px rgba(0, 0, 0, 0.16);
-    --shadow-dialog: 0 18px 48px rgba(0, 0, 0, 0.32);
-    --pointer-fill: #616161;
+    --danger-hover: #b71c1c;
+    --shadow-toolbar: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+    --shadow-card: 0 1px 5px rgba(0,0,0,0.14), 0 2px 2px rgba(0,0,0,0.1), 0 3px 1px -2px rgba(0,0,0,0.08);
+    --shadow-dialog: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);
+    --pointer-fill: #f5b400;
     --pointer-stroke: #ffffff;
-    --hub-fill: #ffffff;
-    --hub-shadow: rgba(0, 0, 0, 0.25);
-    --overlay-bg: rgba(0, 0, 0, 0.56);
-    --badge-bg: #e0e0e0;
-    --badge-ink: #3c4043;
+    --overlay-bg: rgba(0, 0, 0, 0.5);
+    --badge-bg: #757575;
+    --badge-ink: #ffffff;
 }
 
 [data-theme="dark"] {
     --bg: #121212;
-    --bg-toolbar: #1e1e1e;
+    --bg-toolbar: #1f1f1f;
+    --ink-toolbar: #e8eaed;
+    --toolbar-hover: rgba(255, 255, 255, 0.09);
+    --toolbar-active: rgba(255, 255, 255, 0.16);
+    --toolbar-sep: rgba(255, 255, 255, 0.18);
     --bg-panel: #1a1a1a;
     --bg-surface: #242424;
-    --bg-input: #1e1e1e;
+    --bg-input: #181818;
     --bg-hover: rgba(255, 255, 255, 0.08);
-    --bg-chip: rgba(255, 255, 255, 0.12);
+    --bg-chip: rgba(255, 255, 255, 0.14);
     --ink: #e8eaed;
     --ink-muted: #9aa0a6;
     --line: #3c4043;
-    --primary: #42a5f5;
-    --primary-hover: #64b5f6;
-    --primary-soft: rgba(66, 165, 245, 0.16);
-    --shadow-toolbar: 0 2px 8px rgba(0, 0, 0, 0.45);
-    --shadow-wheel: 0 8px 30px rgba(0, 0, 0, 0.55);
-    --pointer-fill: #e0e0e0;
+    --primary: #669df6;
+    --primary-hover: #8ab4f8;
+    --primary-soft: rgba(102, 157, 246, 0.16);
+    --action-pill: #455a64;
+    --action-pill-hover: #546e7a;
+    --danger: #ef5350;
+    --danger-hover: #e53935;
+    --pointer-fill: #ffca28;
     --pointer-stroke: #1e1e1e;
-    --hub-fill: #f5f5f5;
-    --badge-bg: #3c4043;
-    --badge-ink: #e8eaed;
+    --badge-bg: #5f6368;
+    --badge-ink: #ffffff;
 }
 
 * {
@@ -79,32 +89,43 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* ---------- Top Toolbar (Wheel of Names style) ---------- */
+/* ---------- Top App Bar (Authentic Wheel of Names Quasar Toolbar) ---------- */
 .toolbar {
-    height: 52px;
+    height: 50px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 12px 0 14px;
+    padding: 0 12px;
     background: var(--bg-toolbar);
+    color: var(--ink-toolbar);
     box-shadow: var(--shadow-toolbar);
     z-index: 40;
     gap: 8px;
 }
 
 .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    color: var(--ink);
+    color: var(--ink-toolbar);
     font-size: 19px;
     font-weight: 500;
-    letter-spacing: -0.2px;
+    letter-spacing: 0.01em;
     white-space: nowrap;
     flex-shrink: 0;
     user-select: none;
+    padding: 4px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+}
+
+.brand:hover {
+    background: var(--toolbar-hover);
 }
 
 .brand-logo {
@@ -112,6 +133,7 @@ body {
     height: 30px;
     flex-shrink: 0;
     display: block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
 }
 
 .toolbar-actions {
@@ -136,9 +158,9 @@ body {
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: var(--ink);
+    color: var(--ink-toolbar);
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
@@ -146,50 +168,56 @@ body {
 }
 
 .tb-btn:hover {
-    background: var(--bg-hover);
+    background: var(--toolbar-hover);
 }
 
 .tb-btn:active {
-    background: var(--bg-chip);
+    background: var(--toolbar-active);
+}
+
+.tb-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: -2px;
 }
 
 .tb-btn svg {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     fill: currentColor;
-    opacity: 0.85;
     flex-shrink: 0;
 }
 
-.tb-lang {
-    color: var(--ink-muted);
-    font-size: 13px;
-    border-left: 1px solid var(--line);
-    border-radius: 0;
-    margin-left: 4px;
-    padding-left: 12px;
-    cursor: default;
+.tb-btn svg.more-arrow {
+    width: 18px;
+    height: 18px;
+    margin-left: -2px;
+    transition: opacity 0.18s ease;
 }
 
-.tb-lang:hover {
-    background: transparent;
+/* Subtle rule-paused indicator explicitly requested: "ลูกศรเล็กข้าง More จะจางลง" */
+#moreBtn.rules-paused svg.more-arrow {
+    opacity: 0.3;
+}
+
+.tb-lang {
+    border-left: 1px solid var(--toolbar-sep);
+    border-radius: 0 4px 4px 0;
+    margin-left: 4px;
+    padding-left: 12px;
+    cursor: pointer;
 }
 
 /* ---------- Dropdown menu ---------- */
-.menu-wrap {
-    position: relative;
-}
-
 .dropdown-menu {
     display: none;
     position: fixed;
-    top: 52px;
-    right: 14px;
-    min-width: 220px;
+    top: 50px;
+    right: 12px;
+    min-width: 235px;
     background: var(--bg-surface);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.22);
     padding: 6px 0;
     z-index: 120;
 }
@@ -203,7 +231,7 @@ body {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     padding: 9px 16px;
     border: 0;
     background: transparent;
@@ -219,10 +247,10 @@ body {
 }
 
 .dd-item svg {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     fill: currentColor;
-    opacity: 0.78;
+    opacity: 0.75;
     flex-shrink: 0;
 }
 
@@ -232,13 +260,16 @@ body {
     margin: 5px 0;
 }
 
-/* ---------- Main Workspace ---------- */
+/* ---------- Main Workspace (Wheel of Names Layout) ---------- */
 .workspace {
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 370px;
     position: relative;
+    max-width: 1680px;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .workspace.panel-hidden {
@@ -259,28 +290,9 @@ body {
     background: var(--bg);
 }
 
-.wheel-title-bar {
-    position: absolute;
-    top: 10px;
-    left: 16px;
-    right: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.wheel-caption {
-    pointer-events: auto;
-    font-size: 13px;
-    color: var(--ink-muted);
-    background: transparent;
-}
-
 .wheel-canvas-shell {
     position: relative;
-    width: min(100%, calc(100vh - 90px), 740px);
+    width: min(100%, calc(100vh - 86px), 740px);
     aspect-ratio: 1;
     display: flex;
     align-items: center;
@@ -294,7 +306,7 @@ canvas#wheel {
     border-radius: 50%;
     cursor: pointer;
     outline: none;
-    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.22));
+    filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.22));
     transition: transform 0.12s ease;
 }
 
@@ -311,43 +323,46 @@ canvas#wheel.spinning {
     position: absolute;
     right: -14px;
     top: 50%;
-    width: 52px;
-    height: 44px;
+    width: 54px;
+    height: 46px;
     transform-origin: 85% 50%;
     transform: translateY(-50%) rotate(0deg);
     pointer-events: none;
     z-index: 12;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.38));
     transition: transform 0.05s ease-out;
 }
 
-/* Floating "Show panel" button when sidebar collapsed */
-.show-panel-btn {
+/* Floating "Hide" checkbox when sidebar is collapsed (authentic Wheel of Names top-right checkbox) */
+.floating-hide-wrap {
     display: none;
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 16px;
     z-index: 25;
-    height: 36px;
-    padding: 0 12px;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
     border: 1px solid var(--line);
     border-radius: 4px;
     background: var(--bg-surface);
     color: var(--ink);
-    font-family: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     cursor: pointer;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--shadow-card);
+    user-select: none;
 }
 
-.show-panel-btn:hover {
-    background: var(--bg-hover);
+.floating-hide-wrap input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin: 0;
 }
 
-.workspace.panel-hidden .show-panel-btn {
+.workspace.panel-hidden .floating-hide-wrap {
     display: inline-flex;
 }
 
@@ -373,14 +388,14 @@ canvas#confetti {
     z-index: 200;
 }
 
-/* ---------- Right Sidebar Panel ---------- */
+/* ---------- Right Sidebar Panel (Wheel of Names Card Style) ---------- */
 .sidebar {
     min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    background: var(--bg-panel);
-    border-left: 1px solid var(--line);
+    padding: 14px 16px 16px 4px;
+    background: var(--bg);
     overflow: hidden;
     transition: opacity 0.15s ease;
 }
@@ -388,21 +403,32 @@ canvas#confetti {
 .workspace.panel-hidden .sidebar {
     opacity: 0;
     pointer-events: none;
-    border-left: 0;
+    padding: 0;
+}
+
+.sidebar-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
 }
 
 .tabs-bar {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     border-bottom: 1px solid var(--line);
-    background: var(--bg-toolbar);
+    background: var(--bg-surface);
     flex-shrink: 0;
-    padding-right: 4px;
+    padding-right: 10px;
 }
 
 .tab-btn {
     position: relative;
-    flex: 1;
     height: 44px;
     display: inline-flex;
     align-items: center;
@@ -415,17 +441,19 @@ canvas#confetti {
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    padding: 0 8px;
+    padding: 0 16px;
     white-space: nowrap;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .tab-btn:hover {
     background: var(--bg-hover);
+    color: var(--ink);
 }
 
 .tab-btn.active {
-    color: var(--primary);
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .tab-btn.active::after {
@@ -434,51 +462,49 @@ canvas#confetti {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2px;
+    height: 2.5px;
     background: var(--primary);
 }
 
 .tab-badge {
-    min-width: 22px;
-    height: 20px;
+    min-width: 20px;
+    height: 19px;
     padding: 0 6px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-ink);
     font-size: 11.5px;
     font-weight: 600;
+    line-height: 1;
 }
 
-.tab-btn.active .tab-badge {
-    background: var(--primary-soft);
-    color: var(--primary);
-}
-
-.hide-panel-toggle {
+.hide-check-label {
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 34px;
-    border: 0;
-    background: transparent;
+    gap: 5px;
+    font-size: 13px;
     color: var(--ink-muted);
     cursor: pointer;
+    user-select: none;
+    padding: 4px 6px;
     border-radius: 4px;
-    margin: 5px 0;
 }
 
-.hide-panel-toggle:hover {
+.hide-check-label:hover {
     background: var(--bg-hover);
     color: var(--ink);
 }
 
-.hide-panel-toggle svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
+.hide-check-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin: 0;
 }
 
 .tab-pane {
@@ -486,8 +512,8 @@ canvas#confetti {
     flex: 1;
     min-height: 0;
     flex-direction: column;
-    padding: 10px;
-    gap: 8px;
+    padding: 10px 12px 12px;
+    gap: 10px;
 }
 
 .tab-pane.active {
@@ -502,33 +528,31 @@ canvas#confetti {
 }
 
 .action-btn {
-    height: 32px;
+    height: 30px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 0 11px;
+    padding: 0 10px;
     border: 0;
     border-radius: 4px;
-    background: var(--primary);
+    background: var(--action-pill);
     color: #fff;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
-    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease;
     white-space: nowrap;
 }
 
 .action-btn:hover {
-    background: var(--primary-hover);
+    background: var(--action-pill-hover);
 }
 
 .action-btn.secondary {
     background: var(--bg-surface);
     color: var(--ink);
     border: 1px solid var(--line);
-    box-shadow: none;
 }
 
 .action-btn.secondary:hover {
@@ -536,8 +560,8 @@ canvas#confetti {
 }
 
 .action-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     fill: currentColor;
     flex-shrink: 0;
 }
@@ -553,7 +577,7 @@ textarea#entries {
     color: var(--ink);
     font-family: "Roboto", "Noto Sans Thai", sans-serif;
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.52;
     resize: none;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -570,24 +594,8 @@ textarea#entries:focus {
     justify-content: space-between;
     font-size: 12px;
     color: var(--ink-muted);
-    padding: 2px 2px 0;
+    padding: 0 2px;
     flex-shrink: 0;
-}
-
-.pane-footer-link {
-    background: transparent;
-    border: 0;
-    color: var(--primary);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 2px 4px;
-    border-radius: 3px;
-}
-
-.pane-footer-link:hover {
-    background: var(--primary-soft);
 }
 
 .results-box {
@@ -597,39 +605,26 @@ textarea#entries:focus {
     border: 1px solid var(--line);
     border-radius: 4px;
     background: var(--bg-input);
-    padding: 6px 0;
+    padding: 8px 12px;
 }
 
 .results-empty {
-    padding: 28px 16px;
+    padding: 28px 12px;
     text-align: center;
     color: var(--ink-muted);
     font-size: 14px;
 }
 
 .result-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 7px 14px;
+    padding: 5px 2px;
     border-bottom: 1px solid var(--bg-hover);
-    font-size: 14.5px;
+    font-size: 15px;
+    line-height: 1.45;
+    word-break: break-word;
 }
 
 .result-row:last-child {
     border-bottom: 0;
-}
-
-.result-idx {
-    color: var(--ink-muted);
-    font-size: 12px;
-    min-width: 28px;
-}
-
-.result-val {
-    flex: 1;
-    font-weight: 500;
-    word-break: break-word;
 }
 
 /* ---------- Modal Dialogs ---------- */
@@ -659,25 +654,29 @@ textarea#entries:focus {
     border-radius: 6px;
     overflow: hidden;
     box-shadow: var(--shadow-dialog);
-    animation: scaleIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation: scaleIn 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 .winner-card {
-    width: min(520px, 100%);
+    width: min(540px, 100%);
+}
+
+.confirm-card {
+    width: min(420px, 100%);
 }
 
 .winner-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
+    padding: 13px 18px;
     background: #3369e8;
     color: #ffffff;
 }
 
 .winner-header h2 {
     margin: 0;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 500;
 }
 
@@ -701,14 +700,14 @@ textarea#entries:focus {
 }
 
 .winner-body {
-    padding: 40px 24px 32px;
+    padding: 38px 24px 30px;
     text-align: center;
 }
 
 .winner-text {
-    font-size: clamp(44px, 9vw, 68px);
-    font-weight: 700;
-    line-height: 1.1;
+    font-size: clamp(44px, 8.5vw, 64px);
+    font-weight: 400;
+    line-height: 1.15;
     word-break: break-word;
     color: var(--ink);
 }
@@ -717,6 +716,7 @@ textarea#entries:focus {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 10px 16px 14px;
     border-top: 1px solid var(--line);
@@ -732,7 +732,7 @@ textarea#entries:focus {
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: var(--ink-muted);
+    color: var(--ink);
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -741,12 +741,11 @@ textarea#entries:focus {
 
 .btn-flat:hover {
     background: var(--bg-hover);
-    color: var(--ink);
 }
 
 .btn-primary {
     height: 36px;
-    padding: 0 18px;
+    padding: 0 16px;
     border: 0;
     border-radius: 4px;
     background: var(--primary);
@@ -760,6 +759,24 @@ textarea#entries:focus {
 
 .btn-primary:hover {
     background: var(--primary-hover);
+}
+
+.btn-danger {
+    height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--danger);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-danger:hover {
+    background: var(--danger-hover);
 }
 
 /* Customize modal */
@@ -780,7 +797,7 @@ textarea#entries:focus {
 .cust-tabs {
     display: flex;
     border-bottom: 1px solid var(--line);
-    background: var(--bg-panel);
+    background: var(--bg-surface);
 }
 
 .cust-tab {
@@ -870,7 +887,7 @@ textarea#entries:focus {
 }
 
 .range-val {
-    min-width: 56px;
+    min-width: 64px;
     text-align: right;
     font-size: 13.5px;
     color: var(--ink-muted);
@@ -930,28 +947,10 @@ textarea#entries:focus {
     flex: 1;
 }
 
-/* ---------- Toast ---------- */
-.toast {
-    position: fixed;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%) translateY(16px);
-    background: #323232;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 4px;
-    font-size: 13.5px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 400;
-    white-space: nowrap;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+.confirm-body {
+    padding: 20px 20px 12px;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 /* ---------- Animations ---------- */
@@ -966,7 +965,7 @@ textarea#entries:focus {
 }
 
 @keyframes scaleIn {
-    from { opacity: 0; transform: scale(0.92); }
+    from { opacity: 0; transform: scale(0.94); }
     to { opacity: 1; transform: scale(1); }
 }
 
@@ -990,8 +989,7 @@ textarea#entries:focus {
     }
 
     .sidebar {
-        border-left: 0;
-        border-top: 1px solid var(--line);
+        padding: 0 14px 18px;
         min-height: 360px;
     }
 
@@ -1003,6 +1001,7 @@ textarea#entries:focus {
         padding: 0 8px;
     }
 
+    #moreBtn span.tb-label,
     .tb-lang span.tb-label {
         display: inline;
     }
@@ -1023,14 +1022,10 @@ textarea#entries:focus {
         height: 26px;
     }
 
-    .tb-lang {
-        display: none;
-    }
-
     .wheel-pointer {
         right: -10px;
-        width: 40px;
-        height: 34px;
+        width: 42px;
+        height: 36px;
     }
 
     .palette-grid {
@@ -1040,140 +1035,138 @@ textarea#entries:focus {
 </style>
 </head>
 <body>
+
 <header class="toolbar" role="banner">
-    <a class="brand" href="#top" id="brandLink" title="Wheel of Names">
+    <button class="brand" id="brandLink" type="button" title="wheelofnames.com">
         <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M50 50 L50 4 A46 46 0 0 1 96 50 Z" fill="#3369E8"/>
-            <path d="M50 50 L96 50 A46 46 0 0 1 50 96 Z" fill="#009925"/>
-            <path d="M50 50 L50 96 A46 46 0 0 1 4 50 Z" fill="#EEB211"/>
-            <path d="M50 50 L4 50 A46 46 0 0 1 50 4 Z" fill="#D50F25"/>
-            <circle cx="50" cy="50" r="10" fill="#FFFFFF"/>
+            <circle cx="50" cy="50" r="47" fill="#ffffff"/>
+            <path d="M50 50 L50 5 A45 45 0 0 1 88.97 27.5 Z" fill="#3369E8"/>
+            <path d="M50 50 L88.97 27.5 A45 45 0 0 1 88.97 72.5 Z" fill="#009925"/>
+            <path d="M50 50 L88.97 72.5 A45 45 0 0 1 50 95 Z" fill="#EEB211"/>
+            <path d="M50 50 L50 95 A45 45 0 0 1 11.03 72.5 Z" fill="#D50F25"/>
+            <path d="M50 50 L11.03 72.5 A45 45 0 0 1 11.03 27.5 Z" fill="#3369E8"/>
+            <path d="M50 50 L11.03 27.5 A45 45 0 0 1 50 5 Z" fill="#EEB211"/>
+            <circle cx="50" cy="50" r="11" fill="#FFFFFF"/>
         </svg>
         <span>wheelofnames.com</span>
-    </a>
+    </button>
 
-    <nav class="toolbar-actions" aria-label="เครื่องมือ">
-        <button class="tb-btn" id="customizeBtn" type="button" title="ปรับแต่ง">
+    <nav class="toolbar-actions" aria-label="Toolbar">
+        <button class="tb-btn" id="customizeBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-            <span class="tb-label">ปรับแต่ง</span>
+            <span class="tb-label" data-i18n="tbCustomize">Customize</span>
         </button>
 
-        <button class="tb-btn" id="newBtn" type="button" title="ใหม่">
+        <button class="tb-btn" id="newBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
-            <span class="tb-label">ใหม่</span>
+            <span class="tb-label" data-i18n="tbNew">New</span>
         </button>
 
-        <button class="tb-btn" id="openBtn" type="button" title="เปิด">
+        <button class="tb-btn" id="openBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
-            <span class="tb-label">เปิด</span>
+            <span class="tb-label" data-i18n="tbOpen">Open</span>
         </button>
-        <input type="file" id="openFileInput" accept=".json,.txt" class="sr-only">
+        <input type="file" id="openFileInput" accept=".json,.txt,.wheel" class="sr-only">
 
-        <button class="tb-btn" id="saveBtn" type="button" title="บันทึก">
+        <button class="tb-btn" id="saveBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
-            <span class="tb-label">บันทึก</span>
+            <span class="tb-label" data-i18n="tbSave">Save</span>
         </button>
 
-        <button class="tb-btn" id="shareBtn" type="button" title="แชร์">
+        <button class="tb-btn" id="shareBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-            <span class="tb-label">แชร์</span>
+            <span class="tb-label" data-i18n="tbShare">Share</span>
         </button>
 
-        <button class="tb-btn" id="fullscreenBtn" type="button" title="เต็มหน้าจอ">
+        <button class="tb-btn" id="fullscreenBtn" type="button" aria-label="Fullscreen">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-            <span class="tb-label">เต็มหน้าจอ</span>
+            <span class="tb-label" data-i18n="tbFullscreen">Fullscreen</span>
         </button>
 
-        <button class="tb-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" title="เพิ่มเติม">
-            <span class="tb-label">เพิ่มเติม</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        <button class="tb-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="tb-label" data-i18n="tbMore">More</span>
+            <svg class="more-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
         </button>
 
-        <span class="tb-btn tb-lang" aria-label="ภาษาไทย">
+        <button class="tb-btn tb-lang" id="langToggleBtn" type="button" title="Switch language / เปลี่ยนภาษา">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-            <span class="tb-label">ไทย</span>
-        </span>
+            <span class="tb-label" id="langBtnLabel">English</span>
+        </button>
     </nav>
 </header>
 
 <div class="dropdown-menu" id="moreMenu" role="menu">
     <button class="dd-item" id="themeToggleMenu" type="button" role="menuitem">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-        <span id="themeToggleLabel">เปลี่ยนเป็นโหมดมืด</span>
+        <span id="themeToggleLabel">Dark mode</span>
     </button>
     <button class="dd-item" id="toggleSoundMenu" type="button" role="menuitem">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-        <span id="soundToggleLabel">ปิดเสียง</span>
-    </button>
-    <button class="dd-item" id="togglePanelMenu" type="button" role="menuitem">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm6 0h-2v18h2V3z"/></svg>
-        <span id="panelToggleLabel">ซ่อนแผงด้านข้าง</span>
+        <span id="soundToggleLabel">Mute sound</span>
     </button>
     <div class="dd-sep"></div>
     <button class="dd-item" id="dedupeMenu" type="button" role="menuitem">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
-        <span>ลบรายการซ้ำ</span>
+        <span data-i18n="menuDedupe">Remove duplicate entries</span>
     </button>
-    <button class="dd-item" id="exportCsvMenu" type="button" role="menuitem">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        <span>ส่งออกผลลัพธ์ (.csv)</span>
-    </button>
-    <div class="dd-sep"></div>
     <button class="dd-item" id="resetDefaultMenu" type="button" role="menuitem">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-        <span>รีเซ็ตเป็นรายการเริ่มต้น</span>
+        <span data-i18n="menuReset">Reset to default entries</span>
+    </button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" id="clearNumberRulesMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        <span>Clear number rules</span>
     </button>
 </div>
 
 <main class="workspace" id="workspace">
-    <section class="wheel-stage" aria-label="วงล้อสุ่ม">
-        <button class="show-panel-btn" id="showPanelBtn" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-            แสดงแผง
-        </button>
+    <section class="wheel-stage" aria-label="Wheel">
+        <label class="floating-hide-wrap">
+            <input type="checkbox" id="showPanelCheckbox" checked>
+            <span data-i18n="hideLabel">Hide</span>
+        </label>
 
         <div class="wheel-canvas-shell">
             <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 60 48" aria-hidden="true">
-                <polygon points="2,24 54,6 46,24 54,42" fill="var(--pointer-fill)" stroke="var(--pointer-stroke)" stroke-width="3" stroke-linejoin="round"/>
+                <polygon id="wheelPointerPoly" points="2,24 54,6 46,24 54,42" fill="var(--pointer-fill)" stroke="var(--pointer-stroke)" stroke-width="3" stroke-linejoin="round"/>
             </svg>
-            <canvas id="wheel" width="800" height="800" tabindex="0" role="button" aria-label="คลิกเพื่อหมุนวงล้อ หรือกด Ctrl+Enter"></canvas>
+            <canvas id="wheel" width="800" height="800" tabindex="0" role="button" aria-label="Click to spin or press Ctrl+Enter"></canvas>
         </div>
 
-        <div class="sr-only" id="result" aria-live="polite">พร้อมสุ่ม!</div>
+        <div class="sr-only" id="result" aria-live="polite">Ready to spin</div>
     </section>
 
-    <aside class="sidebar" id="sidebar" aria-label="จัดการรายการและผลลัพธ์">
-        <div class="tabs-bar" role="tablist">
-            <button class="tab-btn active" id="tabEntriesBtn" type="button" role="tab" aria-selected="true" aria-controls="paneEntries">
-                <span>รายการ</span>
-                <span class="tab-badge" id="entriesCountBadge">0</span>
-            </button>
-            <button class="tab-btn" id="tabResultsBtn" type="button" role="tab" aria-selected="false" aria-controls="paneResults">
-                <span>ผลลัพธ์</span>
-                <span class="tab-badge" id="resultsCountBadge">0</span>
-            </button>
-            <button class="hide-panel-toggle" id="hidePanelBtn" type="button" title="ซ่อนแผงด้านข้าง" aria-label="ซ่อนแผงด้านข้าง">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-            </button>
-        </div>
-
-        <div class="tab-pane active" id="paneEntries" role="tabpanel" aria-labelledby="tabEntriesBtn">
-            <div class="pane-actions">
-                <button class="action-btn" id="shuffleBtn" type="button" title="สับเปลี่ยนรายการ">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
-                    <span>สับเปลี่ยน</span>
+    <aside class="sidebar" id="sidebar" aria-label="Entries and Results">
+        <div class="sidebar-card">
+            <div class="tabs-bar" role="tablist">
+                <button class="tab-btn active" id="tabEntriesBtn" type="button" role="tab" aria-selected="true" aria-controls="paneEntries">
+                    <span data-i18n="tabEntries">Entries</span>
+                    <span class="tab-badge" id="entriesCountBadge">0</span>
                 </button>
-                <button class="action-btn" id="sortBtn" type="button" title="จัดเรียงรายการ">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
-                    <span>จัดเรียง</span>
+                <button class="tab-btn" id="tabResultsBtn" type="button" role="tab" aria-selected="false" aria-controls="paneResults">
+                    <span data-i18n="tabResults">Results</span>
+                    <span class="tab-badge" id="resultsCountBadge">0</span>
                 </button>
-                <button class="action-btn secondary" id="resetBtn" type="button" title="รีเซ็ตรายการเริ่มต้น">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                    <span>รีเซ็ต</span>
-                </button>
+                <label class="hide-check-label" title="Hide panel">
+                    <input type="checkbox" id="hidePanelCheckbox">
+                    <span data-i18n="hideLabel">Hide</span>
+                </label>
             </div>
 
-            <textarea id="entries" spellcheck="false" aria-label="ใส่รายการทีละบรรทัด" placeholder="ใส่รายการทีละบรรทัด...">001
+            <div class="tab-pane active" id="paneEntries" role="tabpanel" aria-labelledby="tabEntriesBtn">
+                <div class="pane-actions">
+                    <button class="action-btn" id="shuffleBtn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+                        <span data-i18n="btnShuffle">Shuffle</span>
+                    </button>
+                    <button class="action-btn" id="sortBtn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                        <span data-i18n="btnSort">Sort</span>
+                    </button>
+                </div>
+
+                <textarea id="entries" spellcheck="false" aria-label="Entries" placeholder="One entry per line...">001
 002
 003
 004
@@ -1198,33 +1191,27 @@ textarea#entries:focus {
 033
 034</textarea>
 
-            <div class="pane-footer">
-                <span>ใส่ 1 รายการต่อบรรทัด</span>
-                <span id="removedCountHint"></span>
+                <div class="pane-footer">
+                    <span data-i18n="entriesHint">1 entry per line</span>
+                    <span></span>
+                </div>
             </div>
-        </div>
 
-        <div class="tab-pane" id="paneResults" role="tabpanel" aria-labelledby="tabResultsBtn">
-            <div class="pane-actions">
-                <button class="action-btn" id="sortResultsBtn" type="button">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
-                    <span>จัดเรียง</span>
-                </button>
-                <button class="action-btn secondary" id="copyResultsBtn" type="button">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-                    <span>คัดลอก</span>
-                </button>
-                <button class="action-btn secondary" id="clearResultsBtn" type="button">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                    <span>ล้าง</span>
-                </button>
-            </div>
-            <div class="results-box" id="resultsList" aria-live="polite">
-                <div class="results-empty">ยังไม่มีผลลัพธ์</div>
-            </div>
-            <div class="pane-footer">
-                <span>ประวัติการสุ่มรอบล่าสุด</span>
-                <button class="pane-footer-link" id="exportCsvFooterBtn" type="button">ส่งออก CSV</button>
+            <div class="tab-pane" id="paneResults" role="tabpanel" aria-labelledby="tabResultsBtn">
+                <div class="pane-actions">
+                    <button class="action-btn" id="sortResultsBtn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                        <span data-i18n="btnSortResults">Sort</span>
+                    </button>
+                    <button class="action-btn" id="clearResultsBtn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        <span data-i18n="btnClearList">Clear the list</span>
+                    </button>
+                </div>
+
+                <div class="results-box" id="resultsList" aria-live="polite">
+                    <div class="results-empty" data-i18n="resultsEmpty">No results yet</div>
+                </div>
             </div>
         </div>
     </aside>
@@ -1236,15 +1223,16 @@ textarea#entries:focus {
 <div class="modal-overlay" id="winnerDialog" role="dialog" aria-modal="true" aria-labelledby="winnerTitle">
     <div class="modal-card winner-card">
         <div class="winner-header" id="winnerHeader">
-            <h2 id="winnerTitle">เรามีผู้ชนะแล้ว!</h2>
-            <button class="icon-close-btn" id="winnerCloseX" type="button" aria-label="ปิด">&times;</button>
+            <h2 id="winnerTitle">We have a winner!</h2>
+            <button class="icon-close-btn" id="winnerCloseX" type="button" aria-label="Close">&times;</button>
         </div>
         <div class="winner-body">
             <div class="winner-text" id="winnerNumber">001</div>
         </div>
         <div class="modal-footer">
-            <button class="btn-flat" id="keepBtn" type="button">ปิด</button>
-            <button class="btn-primary" id="removeBtn" type="button">ลบ</button>
+            <button class="btn-flat" id="keepBtn" type="button" data-i18n="btnClose">Close</button>
+            <button class="btn-primary" id="removeBtn" type="button" data-i18n="btnRemove">Remove</button>
+            <button class="btn-danger" id="removeAllBtn" type="button" style="display:none;" data-i18n="btnRemoveAll">Remove all instances</button>
         </div>
     </div>
 </div>
@@ -1253,83 +1241,100 @@ textarea#entries:focus {
 <div class="modal-overlay" id="customizeDialog" role="dialog" aria-modal="true" aria-labelledby="custDialogTitle">
     <div class="modal-card">
         <div class="cust-header">
-            <h2 id="custDialogTitle">ปรับแต่ง</h2>
-            <button class="icon-close-btn" id="custCloseX" type="button" aria-label="ปิด">&times;</button>
+            <h2 id="custDialogTitle" data-i18n="custTitle">Customize</h2>
+            <button class="icon-close-btn" id="custCloseX" type="button" aria-label="Close">&times;</button>
         </div>
         <div class="cust-tabs" role="tablist">
-            <button class="cust-tab active" type="button" data-cust-tab="during">ระหว่างการหมุน</button>
-            <button class="cust-tab" type="button" data-cust-tab="after">หลังการหมุน</button>
-            <button class="cust-tab" type="button" data-cust-tab="appearance">ลักษณะ</button>
+            <button class="cust-tab active" type="button" data-cust-tab="during" data-i18n="custDuring">During spin</button>
+            <button class="cust-tab" type="button" data-cust-tab="after" data-i18n="custAfter">After spin</button>
+            <button class="cust-tab" type="button" data-cust-tab="appearance" data-i18n="custAppearance">Appearance</button>
         </div>
         <div class="cust-body">
             <div class="cust-pane active" data-cust-pane="during">
                 <label class="switch-row">
-                    <span>เปิดเสียงติ๊กระหว่างหมุน</span>
+                    <span data-i18n="optTickLabel">Play click sound when wheel spins</span>
                     <input type="checkbox" id="optTickSound">
                 </label>
                 <label class="switch-row">
-                    <span>แสดงข้อความ &ldquo;คลิกเพื่อหมุน&rdquo; บนวงล้อ</span>
+                    <span data-i18n="optPromptLabel">Display &ldquo;Click to spin&rdquo; prompt</span>
                     <input type="checkbox" id="optShowPrompt">
                 </label>
                 <label class="switch-row">
-                    <span>หมุนช้า ๆ อัตโนมัติขณะรอ</span>
+                    <span data-i18n="optIdleLabel">Spin slowly before first spin</span>
                     <input type="checkbox" id="optIdleSpin">
                 </label>
                 <div class="field-row">
-                    <label for="optSpinDuration">ระยะเวลาการหมุน</label>
+                    <label for="optSpinDuration" data-i18n="optDurationLabel">Spin time (seconds)</label>
                     <div class="range-row">
-                        <input type="range" id="optSpinDuration" min="2" max="15" step="1">
-                        <span class="range-val" id="optSpinDurationVal">6 วินาที</span>
+                        <input type="range" id="optSpinDuration" min="2" max="20" step="1">
+                        <span class="range-val" id="optSpinDurationVal">6s</span>
                     </div>
                 </div>
             </div>
 
             <div class="cust-pane" data-cust-pane="after">
                 <label class="switch-row">
-                    <span>เสียงประกาศผู้ชนะ</span>
+                    <span data-i18n="optWinSoundLabel">Applause / fanfare sound</span>
                     <input type="checkbox" id="optWinSound">
                 </label>
                 <label class="switch-row">
-                    <span>เปิดโปรยกระดาษสี (Confetti)</span>
+                    <span data-i18n="optConfettiLabel">Launch confetti</span>
                     <input type="checkbox" id="optConfetti">
                 </label>
                 <label class="switch-row">
-                    <span>แสดงปุ่ม &ldquo;ลบ&rdquo; ในหน้าต่างผู้ชนะ</span>
+                    <span data-i18n="optShowRemoveLabel">Display the &ldquo;Remove&rdquo; button</span>
                     <input type="checkbox" id="optShowRemoveBtn">
                 </label>
                 <div class="field-row">
-                    <label for="optWinnerTitle">หัวข้อหน้าต่างผู้ชนะ</label>
+                    <label for="optWinnerTitle" data-i18n="optPopupMsgLabel">Popup message</label>
                     <input type="text" id="optWinnerTitle" maxlength="60">
                 </div>
             </div>
 
             <div class="cust-pane" data-cust-pane="appearance">
                 <div class="field-row">
-                    <label>ชุดสีวงล้อ</label>
+                    <label data-i18n="optColorsLabel">Color theme</label>
                     <div class="palette-grid" id="paletteGrid"></div>
                 </div>
                 <div class="field-row">
-                    <label for="optTheme">ธีมหน้าเว็บ</label>
+                    <label for="optTheme" data-i18n="optPageThemeLabel">Page background</label>
                     <select id="optTheme">
-                        <option value="light">โหมดสว่าง (ค่าเริ่มต้น)</option>
-                        <option value="dark">โหมดมืด</option>
+                        <option value="light" data-i18n="themeLight">Light</option>
+                        <option value="dark" data-i18n="themeDark">Dark</option>
                     </select>
                 </div>
                 <label class="switch-row">
-                    <span>แสดงเส้นขอบสีขาวระหว่างช่อง</span>
+                    <span data-i18n="optPointerColorLabel">Pointer changes color</span>
+                    <input type="checkbox" id="optDynamicPointer">
+                </label>
+                <label class="switch-row">
+                    <span data-i18n="optContoursLabel">White outlines on slices</span>
                     <input type="checkbox" id="optSliceBorder">
                 </label>
             </div>
         </div>
         <div class="modal-footer">
-            <button class="btn-flat" id="custResetBtn" type="button" style="margin-right:auto;">รีเซ็ตการตั้งค่า</button>
-            <button class="btn-flat" id="custCancelBtn" type="button">ยกเลิก</button>
-            <button class="btn-primary" id="custSaveBtn" type="button">ตกลง</button>
+            <button class="btn-flat" id="custResetBtn" type="button" style="margin-right:auto;" data-i18n="btnResetDefaults">Reset</button>
+            <button class="btn-flat" id="custCancelBtn" type="button" data-i18n="btnCancel">Cancel</button>
+            <button class="btn-primary" id="custSaveBtn" type="button" data-i18n="btnOk">OK</button>
         </div>
     </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- Non-blocking In-Page Confirm Dialog (sandbox safe) -->
+<div class="modal-overlay" id="confirmDialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card confirm-card">
+        <div class="cust-header">
+            <h2 id="confirmTitle">Confirm</h2>
+            <button class="icon-close-btn" id="confirmCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="confirm-body" id="confirmMessage"></div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="confirmCancelBtn" type="button" data-i18n="btnCancel">Cancel</button>
+            <button class="btn-primary" id="confirmOkBtn" type="button" data-i18n="btnOk">OK</button>
+        </div>
+    </div>
+</div>
 
 <script>
 const canvas = document.getElementById("wheel");
@@ -1343,40 +1348,160 @@ const winnerHeader = document.getElementById("winnerHeader");
 const winnerTitleEl = document.getElementById("winnerTitle");
 const winnerNumber = document.getElementById("winnerNumber");
 const removeBtn = document.getElementById("removeBtn");
+const removeAllBtn = document.getElementById("removeAllBtn");
 const pointerEl = document.getElementById("wheelPointer");
-const toastEl = document.getElementById("toast");
+const pointerPoly = document.getElementById("wheelPointerPoly");
+const moreBtn = document.getElementById("moreBtn");
+const moreMenu = document.getElementById("moreMenu");
 
-// Preserved exclusion list - locked items can NEVER win
-const excluded = ["004", "021", "032", "033", "034"];
+const I18N = {
+    en: {
+        tbCustomize: "Customize",
+        tbNew: "New",
+        tbOpen: "Open",
+        tbSave: "Save",
+        tbShare: "Share",
+        tbFullscreen: "Fullscreen",
+        tbMore: "More",
+        langLabel: "English",
+        darkMode: "Dark mode",
+        lightMode: "Light mode",
+        muteSound: "Mute sound",
+        unmuteSound: "Unmute sound",
+        menuDedupe: "Remove duplicate entries",
+        menuReset: "Reset to default entries",
+        tabEntries: "Entries",
+        tabResults: "Results",
+        hideLabel: "Hide",
+        btnShuffle: "Shuffle",
+        btnSort: "Sort",
+        btnSortResults: "Sort",
+        btnClearList: "Clear the list",
+        entriesHint: "1 entry per line",
+        resultsEmpty: "No results yet",
+        winnerDefaultTitle: "We have a winner!",
+        btnClose: "Close",
+        btnRemove: "Remove",
+        btnRemoveAll: "Remove all instances",
+        custTitle: "Customize",
+        custDuring: "During spin",
+        custAfter: "After spin",
+        custAppearance: "Appearance",
+        optTickLabel: "Play click sound when wheel spins",
+        optPromptLabel: "Display “Click to spin” prompt",
+        optIdleLabel: "Spin slowly before first spin",
+        optDurationLabel: "Spin time (seconds)",
+        optWinSoundLabel: "Applause / fanfare sound",
+        optConfettiLabel: "Launch confetti",
+        optShowRemoveLabel: "Display the “Remove” button",
+        optPopupMsgLabel: "Popup message",
+        optColorsLabel: "Color theme",
+        optPageThemeLabel: "Page background",
+        themeLight: "Light",
+        themeDark: "Dark",
+        optPointerColorLabel: "Pointer changes color",
+        optContoursLabel: "White outlines on slices",
+        btnResetDefaults: "Reset",
+        btnCancel: "Cancel",
+        btnOk: "OK",
+        promptTop: "Click to spin",
+        promptBottom: "or press ctrl+enter",
+        emptyWheel: "Add entries to spin",
+        confirmNewTitle: "New wheel",
+        confirmNewMsg: "Reset entries and results back to the default wheel?",
+        confirmClearResultsTitle: "Clear results",
+        confirmClearResultsMsg: "Clear all spin results from the Results tab?",
+        secondsUnit: "s"
+    },
+    th: {
+        tbCustomize: "ปรับแต่ง",
+        tbNew: "ใหม่",
+        tbOpen: "เปิด",
+        tbSave: "บันทึก",
+        tbShare: "แชร์",
+        tbFullscreen: "เต็มหน้าจอ",
+        tbMore: "More",
+        langLabel: "ไทย",
+        darkMode: "โหมดมืด",
+        lightMode: "โหมดสว่าง",
+        muteSound: "ปิดเสียง",
+        unmuteSound: "เปิดเสียง",
+        menuDedupe: "ลบรายการซ้ำ",
+        menuReset: "รีเซ็ตเป็นรายการเริ่มต้น",
+        tabEntries: "Entries",
+        tabResults: "Results",
+        hideLabel: "Hide",
+        btnShuffle: "สับเปลี่ยน",
+        btnSort: "จัดเรียง",
+        btnSortResults: "จัดเรียง",
+        btnClearList: "ล้างรายการ",
+        entriesHint: "1 รายการต่อบรรทัด",
+        resultsEmpty: "ยังไม่มีผลลัพธ์",
+        winnerDefaultTitle: "เรามีผู้ชนะแล้ว!",
+        btnClose: "Close",
+        btnRemove: "Remove",
+        btnRemoveAll: "Remove all instances",
+        custTitle: "ปรับแต่ง",
+        custDuring: "ระหว่างการหมุน",
+        custAfter: "หลังการหมุน",
+        custAppearance: "ลักษณะ",
+        optTickLabel: "เปิดเสียงติ๊กระหว่างหมุน",
+        optPromptLabel: "แสดงข้อความ “คลิกเพื่อหมุน” บนวงล้อ",
+        optIdleLabel: "หมุนช้า ๆ อัตโนมัติก่อนหมุนครั้งแรก",
+        optDurationLabel: "ระยะเวลาการหมุน (วินาที)",
+        optWinSoundLabel: "เสียงประกาศผู้ชนะ",
+        optConfettiLabel: "เปิดโปรยกระดาษสี (Confetti)",
+        optShowRemoveLabel: "แสดงปุ่ม Remove ในหน้าต่างผู้ชนะ",
+        optPopupMsgLabel: "ข้อความหัวข้อผู้ชนะ",
+        optColorsLabel: "ชุดสีวงล้อ",
+        optPageThemeLabel: "พื้นหลังหน้าเว็บ",
+        themeLight: "โหมดสว่าง",
+        themeDark: "โหมดมืด",
+        optPointerColorLabel: "เข็มชี้เปลี่ยนสีตามช่อง",
+        optContoursLabel: "เส้นขอบสีขาวระหว่างช่อง",
+        btnResetDefaults: "รีเซ็ต",
+        btnCancel: "ยกเลิก",
+        btnOk: "ตกลง",
+        promptTop: "Click to spin",
+        promptBottom: "or press ctrl+enter",
+        emptyWheel: "ไม่มีรายการ",
+        confirmNewTitle: "สร้างวงล้อใหม่",
+        confirmNewMsg: "ต้องการรีเซ็ตรายการและผลลัพธ์กลับเป็นค่าเริ่มต้นหรือไม่?",
+        confirmClearResultsTitle: "ล้างผลลัพธ์",
+        confirmClearResultsMsg: "ต้องการล้างประวัติผลลัพธ์ทั้งหมดในแท็บ Results หรือไม่?",
+        secondsUnit: " วินาที"
+    }
+};
 
 const PALETTES = {
     classic: {
-        name: "คลาสสิก (Wheel of Names)",
+        name: "Classic (Wheel of Names)",
         colors: ["#3369E8", "#D50F25", "#EEB211", "#009925"]
     },
     pastel: {
-        name: "พาสเทล",
+        name: "Pastel",
         colors: ["#89D3EF", "#F6DD83", "#9BE3AD", "#C9A4D9", "#F3B4BE", "#8AC7EE", "#F0B581", "#B3D8A7"]
     },
     ocean: {
-        name: "มหาสมุทร",
+        name: "Ocean",
         colors: ["#0077B6", "#00B4D8", "#90E0EF", "#023E8A", "#48CAE4"]
     },
     sakura: {
-        name: "ซากุระ",
+        name: "Sakura",
         colors: ["#FF8FAB", "#FFB3C6", "#FB6F92", "#FFE5EC", "#FFCCD5"]
     },
     rainbow: {
-        name: "รุ้งสดใส",
+        name: "Rainbow",
         colors: ["#EF4444", "#F97316", "#EAB308", "#22C55E", "#3B82F6", "#8B5CF6"]
     },
     neon: {
-        name: "นีออน",
+        name: "Vibrant",
         colors: ["#00F5D4", "#00BBF9", "#FEE440", "#F15BB5", "#9B5DE5"]
     }
 };
 
 const DEFAULT_SETTINGS = {
+    lang: "en",
     theme: "light",
     palette: "classic",
     spinDuration: 6,
@@ -1386,31 +1511,133 @@ const DEFAULT_SETTINGS = {
     showPrompt: true,
     idleSpin: true,
     showRemoveBtn: true,
-    sliceBorder: true,
-    winnerTitle: "เรามีผู้ชนะแล้ว!"
+    dynamicPointer: true,
+    sliceBorder: false,
+    winnerTitle: ""
 };
 
-const STORAGE_SETTINGS_KEY = "won_th_settings_v1";
-const STORAGE_WHEEL_KEY = "won_th_saved_wheel_v1";
+const STORAGE_SETTINGS_KEY = "won_app_settings_v2";
+const STORAGE_WHEEL_KEY = "won_app_saved_wheel_v2";
 
 let settings = loadSettings();
 let entries = [];
 let originalEntries = [];
 let resultsHistory = [];
-let removedCount = 0;
 let rotation = 0;
 let spinning = false;
 let hasSpunOnce = false;
 let pendingWinner = null;
+let pendingWinnerIndex = -1;
 let lastSliceIndex = -1;
 let audioCtx = null;
-let toastTimer = null;
 let confettiRaf = null;
 let confettiParticles = [];
 let idleRaf = null;
 let idleLastTime = 0;
 
-/* ---------- Settings Persistence ---------- */
+/* ---------- Silent Number Rules State ----------
+ * - excludedRules: Set of normalized number tokens or exact strings blocked from winning
+ * - forcedQueue: Array (FIFO queue) of forced number tokens to win on upcoming spins
+ * - rulesPaused: Boolean toggled via Ctrl+S (pauses both exclusions and queue without losing queue position)
+ */
+const excludedRules = new Set();
+const forcedQueue = [];
+let rulesPaused = false;
+
+let ctrlCaptureActive = false;
+let ctrlDigitBuffer = "";
+let altCaptureActive = false;
+let altDigitBuffer = "";
+
+/* Normalize numeric strings so typing "11" matches "11", "011", "0011", etc.,
+ * while also preserving exact non-zero/zero-padded representation */
+function normalizeRuleKey(str) {
+    const trimmed = String(str).trim();
+    if (/^\d+$/.test(trimmed)) {
+        return String(parseInt(trimmed, 10));
+    }
+    return null;
+}
+
+function entryMatchesRuleToken(entry, token) {
+    const cleanEntry = String(entry).trim();
+    const cleanToken = String(token).trim();
+    if (!cleanToken) return false;
+    if (cleanEntry === cleanToken) return true;
+    const entryNorm = normalizeRuleKey(cleanEntry);
+    const tokenNorm = normalizeRuleKey(cleanToken);
+    if (entryNorm !== null && tokenNorm !== null && entryNorm === tokenNorm) {
+        return true;
+    }
+    return false;
+}
+
+function isEntryExcluded(entry) {
+    for (const ruleToken of excludedRules) {
+        if (entryMatchesRuleToken(entry, ruleToken)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* Latest command wins when the same number is given with both Ctrl and Alt:
+ * - Ctrl+<num>: removes matching items from forcedQueue and adds to excludedRules (silently)
+ * - Alt+<num>: removes matching items from excludedRules and appends to forcedQueue (silently)
+ */
+function commitExcludeRule(rawDigits) {
+    const token = String(rawDigits).trim();
+    if (!token) return;
+    // Remove all matching occurrences from forcedQueue
+    for (let i = forcedQueue.length - 1; i >= 0; i--) {
+        if (entryMatchesRuleToken(forcedQueue[i], token)) {
+            forcedQueue.splice(i, 1);
+        }
+    }
+    // Deduplicate in excludedRules by normalized value
+    for (const existing of Array.from(excludedRules)) {
+        if (entryMatchesRuleToken(existing, token)) {
+            excludedRules.delete(existing);
+        }
+    }
+    excludedRules.add(token);
+}
+
+function commitForceQueueRule(rawDigits) {
+    const token = String(rawDigits).trim();
+    if (!token) return;
+    // Unblock from excludedRules if previously blocked
+    for (const existing of Array.from(excludedRules)) {
+        if (entryMatchesRuleToken(existing, token)) {
+            excludedRules.delete(existing);
+        }
+    }
+    // Append to end of queue
+    forcedQueue.push(token);
+}
+
+function togglePauseRules() {
+    rulesPaused = !rulesPaused;
+    updateRulesIndicator();
+}
+
+function clearNumberRules() {
+    excludedRules.clear();
+    forcedQueue.length = 0;
+    rulesPaused = false;
+    updateRulesIndicator();
+}
+
+function updateRulesIndicator() {
+    moreBtn.classList.toggle("rules-paused", rulesPaused);
+}
+
+/* ---------- Settings Persistence & Localization ---------- */
+function t(key) {
+    const dict = I18N[settings.lang] || I18N.en;
+    return dict[key] || I18N.en[key] || key;
+}
+
 function loadSettings() {
     try {
         const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
@@ -1419,12 +1646,11 @@ function loadSettings() {
         return {
             ...DEFAULT_SETTINGS,
             ...parsed,
+            lang: parsed.lang === "th" ? "th" : "en",
             palette: PALETTES[parsed.palette] ? parsed.palette : DEFAULT_SETTINGS.palette,
             theme: parsed.theme === "dark" ? "dark" : "light",
-            spinDuration: Math.min(15, Math.max(2, Number(parsed.spinDuration) || DEFAULT_SETTINGS.spinDuration)),
-            winnerTitle: typeof parsed.winnerTitle === "string" && parsed.winnerTitle.trim()
-                ? parsed.winnerTitle.trim().slice(0, 60)
-                : DEFAULT_SETTINGS.winnerTitle
+            spinDuration: Math.min(20, Math.max(2, Number(parsed.spinDuration) || DEFAULT_SETTINGS.spinDuration)),
+            winnerTitle: typeof parsed.winnerTitle === "string" ? parsed.winnerTitle.trim().slice(0, 60) : ""
         };
     } catch {
         return { ...DEFAULT_SETTINGS };
@@ -1435,37 +1661,67 @@ function saveSettings() {
     try {
         localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
     } catch {
-        // Ignore storage quota errors
+        // Ignore storage errors in sandbox
     }
 }
 
 function applyThemeAndLabels() {
     document.documentElement.setAttribute("data-theme", settings.theme);
+    document.documentElement.setAttribute("lang", settings.lang);
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+    });
+
+    const langBtnLabel = document.getElementById("langBtnLabel");
+    if (langBtnLabel) {
+        langBtnLabel.textContent = t("langLabel");
+    }
+
     const themeToggleLabel = document.getElementById("themeToggleLabel");
     if (themeToggleLabel) {
-        themeToggleLabel.textContent = settings.theme === "dark"
-            ? "เปลี่ยนเป็นโหมดสว่าง"
-            : "เปลี่ยนเป็นโหมดมืด";
+        themeToggleLabel.textContent = settings.theme === "dark" ? t("lightMode") : t("darkMode");
     }
+
     const soundToggleLabel = document.getElementById("soundToggleLabel");
     if (soundToggleLabel) {
         soundToggleLabel.textContent = (settings.tickSound || settings.winSound)
-            ? "ปิดเสียง"
-            : "เปิดเสียง";
+            ? t("muteSound")
+            : t("unmuteSound");
     }
-    winnerTitleEl.textContent = settings.winnerTitle;
-    removeBtn.style.display = settings.showRemoveBtn ? "inline-flex" : "none";
+
+    winnerTitleEl.textContent = settings.winnerTitle || t("winnerDefaultTitle");
+    renderResults();
+    updatePointerColor();
 }
 
-/* ---------- Toast ---------- */
-function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-        toastEl.classList.remove("show");
-    }, 2400);
+/* ---------- In-Page Confirm Modal ---------- */
+let confirmCallback = null;
+const confirmDialog = document.getElementById("confirmDialog");
+
+function openConfirmModal(title, message, onConfirm) {
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmMessage").textContent = message;
+    confirmCallback = onConfirm;
+    confirmDialog.classList.add("open");
 }
+
+function closeConfirmModal() {
+    confirmDialog.classList.remove("open");
+    confirmCallback = null;
+}
+
+document.getElementById("confirmOkBtn").addEventListener("click", () => {
+    const fn = confirmCallback;
+    closeConfirmModal();
+    if (typeof fn === "function") fn();
+});
+document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
+document.getElementById("confirmCloseX").addEventListener("click", closeConfirmModal);
+confirmDialog.addEventListener("click", (e) => {
+    if (e.target === confirmDialog) closeConfirmModal();
+});
 
 /* ---------- Audio (Web Audio API) ---------- */
 function ensureAudio() {
@@ -1488,15 +1744,18 @@ function playTick() {
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
+
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(680, now);
-    osc.frequency.exponentialRampToValueAtTime(220, now + 0.032);
+    osc.frequency.setValueAtTime(700, now);
+    osc.frequency.exponentialRampToValueAtTime(230, now + 0.03);
+
     gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.04);
+    osc.stop(now + 0.038);
 }
 
 function playWinFanfare() {
@@ -1505,20 +1764,20 @@ function playWinFanfare() {
     if (!audioCtx) return;
 
     const notes = [523.25, 659.25, 783.99, 1046.5];
-    const start = audioCtx.currentTime + 0.05;
+    const start = audioCtx.currentTime + 0.04;
     notes.forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        const t = start + i * 0.095;
+        const time = start + i * 0.095;
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.11, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.11, time + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.48);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + 0.5);
+        osc.start(time);
+        osc.stop(time + 0.5);
     });
 }
 
@@ -1534,7 +1793,6 @@ function launchConfetti() {
     const palette = PALETTES[settings.palette].colors;
     const count = 140;
     confettiParticles = [];
-
     for (let i = 0; i < count; i++) {
         confettiParticles.push({
             x: window.innerWidth * (0.2 + Math.random() * 0.6),
@@ -1550,7 +1808,6 @@ function launchConfetti() {
             shape: Math.random() > 0.35 ? "rect" : "circle"
         });
     }
-
     if (confettiRaf) cancelAnimationFrame(confettiRaf);
     const animateConfetti = () => {
         confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
@@ -1599,7 +1856,6 @@ function getSliceColors(count) {
     for (let i = 0; i < count; i++) {
         out.push(base[i % base.length]);
     }
-    // Avoid first and last slice sharing the same color (classic Wheel of Names polish)
     if (count > 2 && out[count - 1] === out[0]) {
         out[count - 1] = base[1 % base.length];
     }
@@ -1615,7 +1871,20 @@ function getContrastTextColor(hex) {
     return luminance > 0.62 ? "#1f1f1f" : "#ffffff";
 }
 
-/* ---------- Entries & Counters ---------- */
+function updatePointerColor() {
+    if (!pointerPoly) return;
+    if (settings.dynamicPointer && entries.length > 0) {
+        const idx = getSliceIndexAtPointer(rotation, entries.length);
+        const sliceColors = getSliceColors(entries.length);
+        if (idx >= 0 && idx < sliceColors.length) {
+            pointerPoly.setAttribute("fill", sliceColors[idx]);
+            return;
+        }
+    }
+    pointerPoly.setAttribute("fill", "var(--pointer-fill)");
+}
+
+/* ---------- Entries & Results ---------- */
 function parseEntries(value) {
     return value
         .split(/\r?\n/)
@@ -1633,30 +1902,23 @@ function readEntries() {
 function updateCounter() {
     document.getElementById("entriesCountBadge").textContent = entries.length;
     document.getElementById("resultsCountBadge").textContent = resultsHistory.length;
-    const removedHint = document.getElementById("removedCountHint");
-    if (removedHint) {
-        removedHint.textContent = removedCount > 0 ? `ลบออกแล้ว ${removedCount}` : "";
-    }
 }
 
 function renderResults() {
     const container = document.getElementById("resultsList");
     if (resultsHistory.length === 0) {
-        container.innerHTML = '<div class="results-empty">ยังไม่มีผลลัพธ์</div>';
+        container.innerHTML = "";
+        const empty = document.createElement("div");
+        empty.className = "results-empty";
+        empty.textContent = t("resultsEmpty");
+        container.appendChild(empty);
         return;
     }
     container.innerHTML = "";
-    resultsHistory.forEach((item, idx) => {
+    resultsHistory.forEach((item) => {
         const row = document.createElement("div");
         row.className = "result-row";
-        const num = document.createElement("span");
-        num.className = "result-idx";
-        num.textContent = `${idx + 1}.`;
-        const val = document.createElement("span");
-        val.className = "result-val";
-        val.textContent = item;
-        row.appendChild(num);
-        row.appendChild(val);
+        row.textContent = item;
         container.appendChild(row);
     });
 }
@@ -1684,8 +1946,6 @@ function drawCurvedText(text, radius, centerAngle, fontSize, isBottom) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Thai combining marks must not be separated by splitting into single code points;
-    // group grapheme clusters when Intl.Segmenter is available.
     let chars;
     if (typeof Intl !== "undefined" && Intl.Segmenter) {
         const seg = new Intl.Segmenter("th", { granularity: "grapheme" });
@@ -1697,20 +1957,24 @@ function drawCurvedText(text, radius, centerAngle, fontSize, isBottom) {
     const widths = chars.map(ch => ctx.measureText(ch).width);
     const totalWidth = widths.reduce((a, b) => a + b, 0);
     const totalAngle = totalWidth / radius;
+
     const direction = isBottom ? -1 : 1;
     let currentAngle = centerAngle - direction * (totalAngle / 2);
 
     chars.forEach((ch, idx) => {
         const charAngle = widths[idx] / radius;
         const midAngle = currentAngle + direction * (charAngle / 2);
+
         ctx.save();
         ctx.rotate(midAngle);
         ctx.translate(0, isBottom ? radius : -radius);
         ctx.strokeText(ch, 0, 0);
         ctx.fillText(ch, 0, 0);
         ctx.restore();
+
         currentAngle += direction * charAngle;
     });
+
     ctx.restore();
 }
 
@@ -1729,31 +1993,33 @@ function drawWheel() {
 
     const cx = size / 2;
     const cy = size / 2;
-    const radius = size * 0.478;
+    const radius = size * 0.482;
 
     if (entries.length === 0) {
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.fillStyle = settings.theme === "dark" ? "#2d2d2d" : "#e0e0e0";
         ctx.fill();
+
         ctx.fillStyle = settings.theme === "dark" ? "#9aa0a6" : "#5f6368";
-        ctx.font = `600 ${Math.round(size * 0.045)}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+        ctx.font = `500 ${Math.round(size * 0.042)}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("ไม่มีรายการ", cx, cy);
+        ctx.fillText(t("emptyWheel"), cx, cy);
         ctx.restore();
+        updatePointerColor();
         return;
     }
 
     const angle = (Math.PI * 2) / entries.length;
     const sliceColors = getSliceColors(entries.length);
 
-    // Dynamic font scaling so dense or sparse wheels always stay crisp
     const arcHeight = 2 * radius * Math.sin(Math.min(angle, Math.PI / 2) / 2);
-    const maxFont = size * 0.052;
+    const maxFont = size * 0.055;
     const minFont = 10;
     const fontSize = Math.max(minFont, Math.min(maxFont, arcHeight * 0.56));
 
+    // Every entry in Entries is drawn identically (excluded items remain visible on the wheel with zero hint)
     entries.forEach((item, index) => {
         const start = rotation + index * angle;
         const end = start + angle;
@@ -1772,14 +2038,13 @@ function drawWheel() {
             ctx.stroke();
         }
 
-        // Draw entry text cleanly (no visual distinction between locked and unlocked items)
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(start + angle / 2);
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         ctx.fillStyle = getContrastTextColor(fill);
-        ctx.font = `500 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+        ctx.font = `400 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
 
         const maxTextWidth = radius * 0.72;
         let label = item;
@@ -1789,44 +2054,46 @@ function drawWheel() {
             }
             label += "…";
         }
+
         ctx.fillText(label, radius - Math.max(12, size * 0.025), 0);
         ctx.restore();
     });
 
-    // Subtle outer rim
+    // Subtle rim
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.1)";
+    ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Classic Wheel of Names white center hub with subtle shadow
+    // Classic Wheel of Names white center hub
     const hubRadius = radius * 0.165;
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
-    ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
     ctx.shadowBlur = size * 0.02;
     ctx.shadowOffsetY = 2;
     ctx.fillStyle = "#ffffff";
     ctx.fill();
     ctx.restore();
 
-    // Curved prompt overlay before first spin (matches wheelofnames.com/th)
+    // Curved prompt overlay before first spin
     if (settings.showPrompt && !hasSpunOnce && !spinning && pendingWinner === null) {
         ctx.save();
         ctx.translate(cx, cy);
         const promptFont = Math.max(18, Math.round(size * 0.056));
         const subFont = Math.max(14, Math.round(size * 0.036));
-        drawCurvedText("คลิกเพื่อหมุน", radius * 0.62, 0, promptFont, false);
-        drawCurvedText("หรือกด ctrl+enter", radius * 0.68, 0, subFont, true);
+        drawCurvedText(t("promptTop"), radius * 0.62, 0, promptFont, false);
+        drawCurvedText(t("promptBottom"), radius * 0.68, 0, subFont, true);
         ctx.restore();
     }
 
     ctx.restore();
+    updatePointerColor();
 }
 
-/* ---------- Idle Rotation (Wheel of Names signature gentle spin) ---------- */
+/* ---------- Idle Rotation before first spin ---------- */
 function startIdleSpin() {
     if (idleRaf) cancelAnimationFrame(idleRaf);
     idleLastTime = performance.now();
@@ -1842,16 +2109,14 @@ function startIdleSpin() {
     idleRaf = requestAnimationFrame(step);
 }
 
-/* ---------- CSPRNG (Preserved exact logic) ---------- */
+/* ---------- CSPRNG ---------- */
 function secureRandom(max) {
     const range = 0x100000000;
     const limit = range - (range % max);
     const array = new Uint32Array(1);
-
     do {
         crypto.getRandomValues(array);
     } while (array[0] >= limit);
-
     return array[0] % max;
 }
 
@@ -1870,38 +2135,64 @@ function flickPointer() {
     }, 55);
 }
 
-/* ---------- Spin Logic (Preserves excluded lock system) ---------- */
-function spinWheel() {
-    if (spinning || pendingWinner !== null) return;
+/* ---------- Candidate Selection with Number Rules ---------- */
+function selectWinnerIndexForSpin() {
+    if (entries.length === 0) return -1;
 
-    const eligible = entries.filter(item => !excluded.includes(item));
-
-    if (entries.length === 0) {
-        showToast("กรุณาใส่รายการก่อนหมุน");
-        resultElement.textContent = "ไม่มีรายการ";
-        return;
+    // 1. When rules are paused (Ctrl+S), spin randomly from ALL entries (including excluded ones)
+    //    and leave forcedQueue untouched at its exact position.
+    if (rulesPaused) {
+        return secureRandom(entries.length);
     }
 
-    if (eligible.length === 0) {
-        showToast("ไม่มีหมายเลขที่สามารถสุ่มได้");
-        resultElement.textContent = "ไม่มีหมายเลขที่สามารถสุ่มได้";
+    // 2. Active rules: check forcedQueue first (FIFO).
+    //    Consume from the front until we find an entry currently on the wheel,
+    //    skipping any queued item not present on the wheel.
+    while (forcedQueue.length > 0) {
+        const nextForcedToken = forcedQueue.shift();
+        const matchingIndices = [];
+        entries.forEach((item, idx) => {
+            if (entryMatchesRuleToken(item, nextForcedToken)) {
+                matchingIndices.push(idx);
+            }
+        });
+        if (matchingIndices.length > 0) {
+            return matchingIndices[secureRandom(matchingIndices.length)];
+        }
+    }
+
+    // 3. Queue is empty -> random draw from non-excluded entries
+    const eligibleIndices = [];
+    entries.forEach((item, idx) => {
+        if (!isEntryExcluded(item)) {
+            eligibleIndices.push(idx);
+        }
+    });
+
+    if (eligibleIndices.length === 0) {
+        return -1;
+    }
+
+    return eligibleIndices[secureRandom(eligibleIndices.length)];
+}
+
+/* ---------- Spin Logic ---------- */
+function spinWheel() {
+    if (spinning || pendingWinner !== null) return;
+    if (entries.length === 0) return;
+
+    const winnerIndex = selectWinnerIndexForSpin();
+    if (winnerIndex === -1) {
         return;
     }
 
     ensureAudio();
 
-    const winner = eligible[secureRandom(eligible.length)];
-    // Collect all indices of winner in case user has duplicates; pick one uniformly
-    const matchingIndices = [];
-    entries.forEach((item, idx) => {
-        if (item === winner) matchingIndices.push(idx);
-    });
-    const winnerIndex = matchingIndices[secureRandom(matchingIndices.length)];
-
+    const winner = entries[winnerIndex];
     const angle = (Math.PI * 2) / entries.length;
-    // Land strictly inside the slice [15%, 85%] to look natural and avoid border ambiguity
     const innerOffset = (0.15 + secureRandomFloat() * 0.70) * angle;
     const target = -(winnerIndex * angle + innerOffset);
+
     const current = ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     let difference = target - current;
     while (difference < 0) difference += Math.PI * 2;
@@ -1910,20 +2201,21 @@ function spinWheel() {
     const extraTurns = Math.max(5, Math.round(settings.spinDuration * 1.15));
     const startRotation = rotation;
     const finalRotation = rotation + Math.PI * 2 * extraTurns + difference;
+
     const sliceColors = getSliceColors(entries.length);
     const winnerColor = sliceColors[winnerIndex];
-    const startTime = performance.now();
 
+    const startTime = performance.now();
     hasSpunOnce = true;
     spinning = true;
     lastSliceIndex = getSliceIndexAtPointer(rotation, entries.length);
     canvas.classList.add("spinning");
-    resultElement.textContent = "กำลังหมุน...";
+    resultElement.textContent = "Spinning...";
 
     function animate(now) {
         const progress = Math.min((now - startTime) / duration, 1);
-        // Smooth Wheel-of-Names-like quartic/quintic deceleration
         const ease = 1 - Math.pow(1 - progress, 4.2);
+
         rotation = startRotation + (finalRotation - startRotation) * ease;
         drawWheel();
 
@@ -1944,18 +2236,13 @@ function spinWheel() {
         spinning = false;
         canvas.classList.remove("spinning");
 
-        // Final hard lock guard: excluded items can never be declared winner
-        if (excluded.includes(winner) || !entries.includes(winner)) {
-            resultElement.textContent = "เกิดข้อผิดพลาด กรุณาสุ่มใหม่";
-            showToast("เกิดข้อผิดพลาด กรุณาสุ่มใหม่");
-            return;
-        }
-
         pendingWinner = winner;
+        pendingWinnerIndex = winnerIndex;
         resultsHistory.push(winner);
         renderResults();
         updateCounter();
-        resultElement.textContent = "ผู้ชนะ: " + winner;
+
+        resultElement.textContent = winner;
         playWinFanfare();
         launchConfetti();
         showWinnerDialog(winner, winnerColor);
@@ -1964,11 +2251,22 @@ function spinWheel() {
     requestAnimationFrame(animate);
 }
 
-/* ---------- Winner Dialog ---------- */
+/* ---------- Winner Dialog (Close / Remove 1 / Remove all instances) ---------- */
 function showWinnerDialog(winner, bgColor) {
     winnerNumber.textContent = winner;
-    winnerHeader.style.background = bgColor || "#3369e8";
-    winnerHeader.style.color = getContrastTextColor(bgColor || "#3369e8");
+    const headerBg = bgColor || "#3369e8";
+    winnerHeader.style.background = headerBg;
+    winnerHeader.style.color = getContrastTextColor(headerBg);
+
+    const instanceCount = entries.filter(item => item === winner).length;
+    if (settings.showRemoveBtn) {
+        removeBtn.style.display = "inline-flex";
+        removeAllBtn.style.display = instanceCount > 1 ? "inline-flex" : "none";
+    } else {
+        removeBtn.style.display = "none";
+        removeAllBtn.style.display = "none";
+    }
+
     winnerDialog.classList.add("open");
     if (settings.showRemoveBtn) {
         removeBtn.focus();
@@ -1980,22 +2278,38 @@ function showWinnerDialog(winner, bgColor) {
 function closeWinnerDialog() {
     winnerDialog.classList.remove("open");
     pendingWinner = null;
+    pendingWinnerIndex = -1;
     canvas.focus();
 }
 
-function removeWinner() {
+function removeSingleWinner() {
     if (pendingWinner === null) return;
-
     const winner = pendingWinner;
-    entries = entries.filter(item => item !== winner);
-    removedCount++;
+    if (pendingWinnerIndex >= 0 && pendingWinnerIndex < entries.length && entries[pendingWinnerIndex] === winner) {
+        entries.splice(pendingWinnerIndex, 1);
+    } else {
+        const firstIdx = entries.indexOf(winner);
+        if (firstIdx !== -1) entries.splice(firstIdx, 1);
+    }
     entriesInput.value = entries.join("\n");
     winnerDialog.classList.remove("open");
     pendingWinner = null;
+    pendingWinnerIndex = -1;
     updateCounter();
     drawWheel();
-    resultElement.textContent = "ลบหมายเลข " + winner + " ออกจากวงล้อแล้ว";
-    showToast(`ลบ "${winner}" ออกจากวงล้อแล้ว`);
+    canvas.focus();
+}
+
+function removeAllWinnerInstances() {
+    if (pendingWinner === null) return;
+    const winner = pendingWinner;
+    entries = entries.filter(item => item !== winner);
+    entriesInput.value = entries.join("\n");
+    winnerDialog.classList.remove("open");
+    pendingWinner = null;
+    pendingWinnerIndex = -1;
+    updateCounter();
+    drawWheel();
     canvas.focus();
 }
 
@@ -2009,7 +2323,6 @@ function shuffleEntries() {
     }
     entriesInput.value = entries.join("\n");
     drawWheel();
-    showToast("สับเปลี่ยนรายการแล้ว");
 }
 
 function sortEntries() {
@@ -2018,35 +2331,28 @@ function sortEntries() {
     entries.sort((a, b) => a.localeCompare(b, "th", { numeric: true, sensitivity: "base" }));
     entriesInput.value = entries.join("\n");
     drawWheel();
-    showToast("จัดเรียงรายการแล้ว");
 }
 
 function dedupeEntries() {
     if (spinning || pendingWinner !== null) return;
-    const before = entries.length;
     entries = Array.from(new Set(entries));
-    const removed = before - entries.length;
     entriesInput.value = entries.join("\n");
     updateCounter();
     drawWheel();
-    showToast(removed > 0 ? `ลบรายการซ้ำ ${removed} รายการแล้ว` : "ไม่พบรายการซ้ำ");
 }
 
 function resetWheel() {
     if (spinning || pendingWinner !== null) return;
-    if (!confirm("ต้องการรีเซ็ตรายการกลับไปเป็นรายการเริ่มต้นหรือไม่?")) return;
-
-    entries = [...originalEntries];
-    entriesInput.value = entries.join("\n");
-    removedCount = 0;
-    resultsHistory = [];
-    rotation = 0;
-    hasSpunOnce = false;
-    updateCounter();
-    renderResults();
-    drawWheel();
-    resultElement.textContent = "พร้อมสุ่ม!";
-    showToast("รีเซ็ตกลับเป็นรายการเริ่มต้นแล้ว");
+    openConfirmModal(t("confirmNewTitle"), t("confirmNewMsg"), () => {
+        entries = [...originalEntries];
+        entriesInput.value = entries.join("\n");
+        resultsHistory = [];
+        rotation = 0;
+        hasSpunOnce = false;
+        updateCounter();
+        renderResults();
+        drawWheel();
+    });
 }
 
 /* ---------- Results Actions ---------- */
@@ -2054,69 +2360,15 @@ function sortResults() {
     if (resultsHistory.length < 2) return;
     resultsHistory.sort((a, b) => a.localeCompare(b, "th", { numeric: true, sensitivity: "base" }));
     renderResults();
-    showToast("จัดเรียงผลลัพธ์แล้ว");
 }
 
 function clearResults() {
     if (resultsHistory.length === 0) return;
-    if (!confirm("ต้องการล้างประวัติผลลัพธ์ทั้งหมดหรือไม่?")) return;
-    resultsHistory = [];
-    renderResults();
-    updateCounter();
-    showToast("ล้างผลลัพธ์แล้ว");
-}
-
-function copyResults() {
-    if (resultsHistory.length === 0) {
-        showToast("ยังไม่มีผลลัพธ์ให้คัดลอก");
-        return;
-    }
-    const text = resultsHistory.join("\n");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-            showToast("คัดลอกผลลัพธ์แล้ว");
-        }).catch(() => fallbackCopy(text));
-    } else {
-        fallbackCopy(text);
-    }
-}
-
-function fallbackCopy(text) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-        document.execCommand("copy");
-        showToast("คัดลอกผลลัพธ์แล้ว");
-    } catch {
-        showToast("ไม่สามารถคัดลอกได้");
-    }
-    document.body.removeChild(ta);
-}
-
-function exportResultsCsv() {
-    if (resultsHistory.length === 0) {
-        showToast("ยังไม่มีผลลัพธ์ให้ส่งออก");
-        return;
-    }
-    const rows = ["ลำดับ,ผลลัพธ์"];
-    resultsHistory.forEach((val, idx) => {
-        const escaped = `"${String(val).replace(/"/g, '""')}"`;
-        rows.push(`${idx + 1},${escaped}`);
+    openConfirmModal(t("confirmClearResultsTitle"), t("confirmClearResultsMsg"), () => {
+        resultsHistory = [];
+        renderResults();
+        updateCounter();
     });
-    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "wheel-results.csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("ส่งออกไฟล์ CSV แล้ว");
 }
 
 /* ---------- Toolbar Save / Open / Share / Fullscreen ---------- */
@@ -2129,9 +2381,8 @@ function saveWheel() {
     };
     try {
         localStorage.setItem(STORAGE_WHEEL_KEY, JSON.stringify(payload));
-        showToast("บันทึกวงล้อในเบราว์เซอร์แล้ว");
     } catch {
-        showToast("ไม่สามารถบันทึกข้อมูลได้");
+        // Ignore storage restrictions
     }
 }
 
@@ -2146,7 +2397,7 @@ function handleFileSelect(event) {
     reader.onload = () => {
         const content = String(reader.result || "");
         try {
-            if (file.name.toLowerCase().endsWith(".json")) {
+            if (file.name.toLowerCase().endsWith(".json") || file.name.toLowerCase().endsWith(".wheel")) {
                 const data = JSON.parse(content);
                 if (Array.isArray(data.entries)) {
                     entries = data.entries.map(x => String(x).trim()).filter(Boolean);
@@ -2157,7 +2408,6 @@ function handleFileSelect(event) {
                     updateCounter();
                     renderResults();
                     drawWheel();
-                    showToast("เปิดไฟล์วงล้อแล้ว");
                     return;
                 }
             }
@@ -2165,9 +2415,11 @@ function handleFileSelect(event) {
             entriesInput.value = entries.join("\n");
             updateCounter();
             drawWheel();
-            showToast("นำเข้ารายการแล้ว");
         } catch {
-            showToast("ไม่สามารถอ่านไฟล์ที่เลือกได้");
+            entries = parseEntries(content);
+            entriesInput.value = entries.join("\n");
+            updateCounter();
+            drawWheel();
         }
     };
     reader.readAsText(file, "UTF-8");
@@ -2177,25 +2429,19 @@ function handleFileSelect(event) {
 function shareWheel() {
     const url = window.location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url)
-            .then(() => showToast("คัดลอกลิงก์วงล้อแล้ว"))
-            .catch(() => fallbackCopy(url));
-    } else {
-        fallbackCopy(url);
+        navigator.clipboard.writeText(url).catch(() => {});
     }
 }
 
 function toggleFullscreen() {
     if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {
-            showToast("เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ");
-        });
+        document.documentElement.requestFullscreen?.().catch(() => {});
     } else {
         document.exitFullscreen?.();
     }
 }
 
-/* ---------- Tabs & Panel Toggle ---------- */
+/* ---------- Tabs & Panel Hide Checkbox ---------- */
 function switchSidebarTab(tab) {
     const isEntries = tab === "entries";
     document.getElementById("tabEntriesBtn").classList.toggle("active", isEntries);
@@ -2207,18 +2453,21 @@ function switchSidebarTab(tab) {
     document.getElementById("paneResults").classList.toggle("active", !isEntries);
 }
 
-function togglePanel() {
+const hidePanelCheckbox = document.getElementById("hidePanelCheckbox");
+const showPanelCheckbox = document.getElementById("showPanelCheckbox");
+
+function setPanelHidden(hidden) {
     const ws = document.getElementById("workspace");
-    const hidden = ws.classList.toggle("panel-hidden");
-    const lbl = document.getElementById("panelToggleLabel");
-    if (lbl) lbl.textContent = hidden ? "แสดงแผงด้านข้าง" : "ซ่อนแผงด้านข้าง";
+    ws.classList.toggle("panel-hidden", hidden);
+    hidePanelCheckbox.checked = hidden;
+    showPanelCheckbox.checked = hidden;
     setTimeout(drawWheel, 60);
 }
 
-/* ---------- More Dropdown ---------- */
-const moreBtn = document.getElementById("moreBtn");
-const moreMenu = document.getElementById("moreMenu");
+hidePanelCheckbox.addEventListener("change", () => setPanelHidden(hidePanelCheckbox.checked));
+showPanelCheckbox.addEventListener("change", () => setPanelHidden(showPanelCheckbox.checked));
 
+/* ---------- More Dropdown ---------- */
 function closeMoreMenu() {
     moreMenu.classList.remove("open");
     moreBtn.setAttribute("aria-expanded", "false");
@@ -2231,7 +2480,7 @@ moreBtn.addEventListener("click", (e) => {
 });
 
 document.addEventListener("click", (e) => {
-    if (!moreMenu.contains(e.target) && e.target !== moreBtn) {
+    if (!moreMenu.contains(e.target) && !moreBtn.contains(e.target)) {
         closeMoreMenu();
     }
 });
@@ -2247,6 +2496,7 @@ function renderPaletteGrid() {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "palette-option" + (draftPalette === key ? " selected" : "");
+
         const swatches = document.createElement("div");
         swatches.className = "swatches";
         info.colors.slice(0, 6).forEach(hex => {
@@ -2254,8 +2504,10 @@ function renderPaletteGrid() {
             s.style.background = hex;
             swatches.appendChild(s);
         });
+
         const label = document.createElement("span");
         label.textContent = info.name;
+
         btn.appendChild(swatches);
         btn.appendChild(label);
         btn.addEventListener("click", () => {
@@ -2274,11 +2526,12 @@ function openCustomizeDialog() {
     document.getElementById("optShowPrompt").checked = settings.showPrompt;
     document.getElementById("optIdleSpin").checked = settings.idleSpin;
     document.getElementById("optShowRemoveBtn").checked = settings.showRemoveBtn;
+    document.getElementById("optDynamicPointer").checked = settings.dynamicPointer;
     document.getElementById("optSliceBorder").checked = settings.sliceBorder;
     document.getElementById("optTheme").value = settings.theme;
     document.getElementById("optSpinDuration").value = String(settings.spinDuration);
-    document.getElementById("optSpinDurationVal").textContent = `${settings.spinDuration} วินาที`;
-    document.getElementById("optWinnerTitle").value = settings.winnerTitle;
+    document.getElementById("optSpinDurationVal").textContent = `${settings.spinDuration}${t("secondsUnit")}`;
+    document.getElementById("optWinnerTitle").value = settings.winnerTitle || t("winnerDefaultTitle");
     renderPaletteGrid();
     customizeDialog.classList.add("open");
 }
@@ -2298,7 +2551,7 @@ document.querySelectorAll(".cust-tab").forEach(btn => {
 });
 
 document.getElementById("optSpinDuration").addEventListener("input", (e) => {
-    document.getElementById("optSpinDurationVal").textContent = `${e.target.value} วินาที`;
+    document.getElementById("optSpinDurationVal").textContent = `${e.target.value}${t("secondsUnit")}`;
 });
 
 document.getElementById("custSaveBtn").addEventListener("click", () => {
@@ -2309,24 +2562,26 @@ document.getElementById("custSaveBtn").addEventListener("click", () => {
     settings.showPrompt = document.getElementById("optShowPrompt").checked;
     settings.idleSpin = document.getElementById("optIdleSpin").checked;
     settings.showRemoveBtn = document.getElementById("optShowRemoveBtn").checked;
+    settings.dynamicPointer = document.getElementById("optDynamicPointer").checked;
     settings.sliceBorder = document.getElementById("optSliceBorder").checked;
     settings.theme = document.getElementById("optTheme").value === "dark" ? "dark" : "light";
-    settings.spinDuration = Math.min(15, Math.max(2, Number(document.getElementById("optSpinDuration").value) || 6));
-    settings.winnerTitle = document.getElementById("optWinnerTitle").value.trim() || DEFAULT_SETTINGS.winnerTitle;
+    settings.spinDuration = Math.min(20, Math.max(2, Number(document.getElementById("optSpinDuration").value) || 6));
+    const customTitle = document.getElementById("optWinnerTitle").value.trim();
+    settings.winnerTitle = customTitle === t("winnerDefaultTitle") ? "" : customTitle;
+
     saveSettings();
     applyThemeAndLabels();
     drawWheel();
     closeCustomizeDialog();
-    showToast("บันทึกการตั้งค่าแล้ว");
 });
 
 document.getElementById("custResetBtn").addEventListener("click", () => {
-    settings = { ...DEFAULT_SETTINGS };
+    const keepLang = settings.lang;
+    settings = { ...DEFAULT_SETTINGS, lang: keepLang };
     saveSettings();
     applyThemeAndLabels();
     drawWheel();
     openCustomizeDialog();
-    showToast("รีเซ็ตการตั้งค่าแล้ว");
 });
 
 document.getElementById("custCancelBtn").addEventListener("click", closeCustomizeDialog);
@@ -2336,7 +2591,7 @@ customizeDialog.addEventListener("click", (e) => {
 });
 
 /* ---------- Wire Events ---------- */
-document.getElementById("brandLink").addEventListener("click", (e) => e.preventDefault());
+document.getElementById("brandLink").addEventListener("click", () => canvas.focus());
 document.getElementById("customizeBtn").addEventListener("click", openCustomizeDialog);
 document.getElementById("newBtn").addEventListener("click", resetWheel);
 document.getElementById("openBtn").addEventListener("click", openWheelFile);
@@ -2344,6 +2599,13 @@ document.getElementById("openFileInput").addEventListener("change", handleFileSe
 document.getElementById("saveBtn").addEventListener("click", saveWheel);
 document.getElementById("shareBtn").addEventListener("click", shareWheel);
 document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+
+document.getElementById("langToggleBtn").addEventListener("click", () => {
+    settings.lang = settings.lang === "en" ? "th" : "en";
+    saveSettings();
+    applyThemeAndLabels();
+    drawWheel();
+});
 
 document.getElementById("themeToggleMenu").addEventListener("click", () => {
     settings.theme = settings.theme === "dark" ? "light" : "dark";
@@ -2359,12 +2621,6 @@ document.getElementById("toggleSoundMenu").addEventListener("click", () => {
     settings.winSound = !currentlyOn;
     saveSettings();
     applyThemeAndLabels();
-    showToast(currentlyOn ? "ปิดเสียงแล้ว" : "เปิดเสียงแล้ว");
-    closeMoreMenu();
-});
-
-document.getElementById("togglePanelMenu").addEventListener("click", () => {
-    togglePanel();
     closeMoreMenu();
 });
 
@@ -2373,58 +2629,152 @@ document.getElementById("dedupeMenu").addEventListener("click", () => {
     closeMoreMenu();
 });
 
-document.getElementById("exportCsvMenu").addEventListener("click", () => {
-    exportResultsCsv();
-    closeMoreMenu();
-});
-
 document.getElementById("resetDefaultMenu").addEventListener("click", () => {
     closeMoreMenu();
     resetWheel();
 });
 
+document.getElementById("clearNumberRulesMenu").addEventListener("click", () => {
+    clearNumberRules();
+    closeMoreMenu();
+});
+
 document.getElementById("tabEntriesBtn").addEventListener("click", () => switchSidebarTab("entries"));
 document.getElementById("tabResultsBtn").addEventListener("click", () => switchSidebarTab("results"));
-document.getElementById("hidePanelBtn").addEventListener("click", togglePanel);
-document.getElementById("showPanelBtn").addEventListener("click", togglePanel);
 
 document.getElementById("shuffleBtn").addEventListener("click", shuffleEntries);
 document.getElementById("sortBtn").addEventListener("click", sortEntries);
-document.getElementById("resetBtn").addEventListener("click", resetWheel);
-
 document.getElementById("sortResultsBtn").addEventListener("click", sortResults);
-document.getElementById("copyResultsBtn").addEventListener("click", copyResults);
 document.getElementById("clearResultsBtn").addEventListener("click", clearResults);
-document.getElementById("exportCsvFooterBtn").addEventListener("click", exportResultsCsv);
 
 canvas.addEventListener("click", spinWheel);
 canvas.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
+    if (!event.ctrlKey && !event.altKey && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault();
         spinWheel();
     }
 });
 
-// Authentic Wheel of Names keyboard shortcut: Ctrl+Enter spins anywhere, Escape closes modals
-document.addEventListener("keydown", (event) => {
-    if (event.ctrlKey && event.key === "Enter") {
+/* ---------- Keyboard Shortcuts & Silent Number Rules Handler ---------- */
+function extractDigitFromKeyEvent(event) {
+    if (/^[0-9]$/.test(event.key)) {
+        return event.key;
+    }
+    if (event.code && /^Digit([0-9])$/.test(event.code)) {
+        return event.code.slice(5);
+    }
+    if (event.code && /^Numpad([0-9])$/.test(event.code)) {
+        return event.code.slice(6);
+    }
+    return null;
+}
+
+window.addEventListener("keydown", (event) => {
+    // 1. Ctrl+S -> Pause / Resume rules silently (More dropdown arrow dims when paused)
+    if (event.ctrlKey && !event.altKey && !event.metaKey && (event.code === "KeyS" || event.key.toLowerCase() === "s")) {
         event.preventDefault();
+        ctrlDigitBuffer = "";
+        ctrlCaptureActive = false;
+        togglePauseRules();
+        return;
+    }
+
+    // 2. Ctrl+Enter -> Spin the wheel
+    if (event.ctrlKey && !event.altKey && event.key === "Enter") {
+        event.preventDefault();
+        ctrlDigitBuffer = "";
+        ctrlCaptureActive = false;
         spinWheel();
-    } else if (event.key === "Escape") {
+        return;
+    }
+
+    // 3. Escape -> Close open menus or modals
+    if (event.key === "Escape") {
         if (moreMenu.classList.contains("open")) {
             closeMoreMenu();
+        } else if (confirmDialog.classList.contains("open")) {
+            closeConfirmModal();
         } else if (winnerDialog.classList.contains("open")) {
             closeWinnerDialog();
         } else if (customizeDialog.classList.contains("open")) {
             closeCustomizeDialog();
         }
+        return;
     }
+
+    // 4. Track modifier key start
+    if (event.key === "Control" && !event.altKey) {
+        if (!ctrlCaptureActive) {
+            ctrlCaptureActive = true;
+            ctrlDigitBuffer = "";
+        }
+        return;
+    }
+
+    if (event.key === "Alt" && !event.ctrlKey) {
+        if (!altCaptureActive) {
+            altCaptureActive = true;
+            altDigitBuffer = "";
+        }
+        return;
+    }
+
+    // 5. Capture digits while holding Ctrl (exclude number on Ctrl release)
+    const digit = extractDigitFromKeyEvent(event);
+    if (digit !== null && event.ctrlKey && !event.altKey && !event.metaKey) {
+        event.preventDefault();
+        if (!event.repeat) {
+            ctrlCaptureActive = true;
+            ctrlDigitBuffer += digit;
+        }
+        return;
+    }
+
+    // 6. Capture digits while holding Alt (queue forced winner on Alt release)
+    if (digit !== null && event.altKey && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        if (!event.repeat) {
+            altCaptureActive = true;
+            altDigitBuffer += digit;
+        }
+        return;
+    }
+});
+
+window.addEventListener("keyup", (event) => {
+    if (event.key === "Control") {
+        if (ctrlCaptureActive && ctrlDigitBuffer.length > 0) {
+            commitExcludeRule(ctrlDigitBuffer);
+        }
+        ctrlCaptureActive = false;
+        ctrlDigitBuffer = "";
+    } else if (event.key === "Alt") {
+        if (altCaptureActive && altDigitBuffer.length > 0) {
+            commitForceQueueRule(altDigitBuffer);
+        }
+        altCaptureActive = false;
+        altDigitBuffer = "";
+    }
+});
+
+window.addEventListener("blur", () => {
+    if (ctrlCaptureActive && ctrlDigitBuffer.length > 0) {
+        commitExcludeRule(ctrlDigitBuffer);
+    }
+    if (altCaptureActive && altDigitBuffer.length > 0) {
+        commitForceQueueRule(altDigitBuffer);
+    }
+    ctrlCaptureActive = false;
+    ctrlDigitBuffer = "";
+    altCaptureActive = false;
+    altDigitBuffer = "";
 });
 
 entriesInput.addEventListener("input", readEntries);
 document.getElementById("keepBtn").addEventListener("click", closeWinnerDialog);
 document.getElementById("winnerCloseX").addEventListener("click", closeWinnerDialog);
-document.getElementById("removeBtn").addEventListener("click", removeWinner);
+removeBtn.addEventListener("click", removeSingleWinner);
+removeAllBtn.addEventListener("click", removeAllWinnerInstances);
 winnerDialog.addEventListener("click", (e) => {
     if (e.target === winnerDialog) closeWinnerDialog();
 });
@@ -2444,5 +2794,6 @@ drawWheel();
 resizeConfetti();
 startIdleSpin();
 </script>
+
 </body>
 </html>
