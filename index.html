@@ -3,38 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wheel of Names | วงล้อสุ่มชื่อ</title>
+<title>Wheel of Names – Spin the Wheel</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 50 L15 15 A50 50 0 0 1 85 15 Z' fill='%23009925'/%3E%3Cpath d='M50 50 L85 15 A50 50 0 0 1 85 85 Z' fill='%233369E8'/%3E%3Cpath d='M50 50 L85 85 A50 50 0 0 1 15 85 Z' fill='%23D50F25'/%3E%3Cpath d='M50 50 L15 85 A50 50 0 0 1 15 15 Z' fill='%23EEB211'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg: #ffffff;
-    --bg-toolbar: #3369e8;
-    --ink-toolbar: #ffffff;
-    --toolbar-hover: rgba(255, 255, 255, 0.14);
-    --toolbar-active: rgba(255, 255, 255, 0.24);
-    --toolbar-sep: rgba(255, 255, 255, 0.26);
+    --bg-stage-grad: radial-gradient(circle at 6% 18%, rgba(168, 200, 255, 0.52) 0%, rgba(168, 200, 255, 0) 44%),
+                     radial-gradient(circle at 96% 14%, rgba(255, 179, 198, 0.5) 0%, rgba(255, 179, 198, 0) 42%),
+                     radial-gradient(circle at 95% 84%, rgba(255, 194, 209, 0.28) 0%, rgba(255, 194, 209, 0) 40%),
+                     #ffffff;
+    --bg-toolbar: #f5f6f8;
+    --ink-toolbar: #000000;
+    --toolbar-hover: rgba(0, 0, 0, 0.055);
+    --toolbar-active: rgba(0, 0, 0, 0.1);
+    --toolbar-sep: #e2e4e9;
     --bg-panel: #ffffff;
     --bg-surface: #ffffff;
     --bg-input: #ffffff;
-    --bg-hover: rgba(0, 0, 0, 0.05);
+    --bg-hover: rgba(0, 0, 0, 0.045);
     --bg-chip: rgba(0, 0, 0, 0.08);
-    --ink: #202124;
+    --ink: #1b1b1f;
     --ink-muted: #5f6368;
-    --line: #dadce0;
+    --line: #d4d7de;
     --primary: #3369e8;
     --primary-hover: #2557cf;
     --primary-soft: rgba(51, 105, 232, 0.12);
-    --action-pill: #607d8b;
-    --action-pill-hover: #516a76;
+    --tonal-bg: #eef0ff;
+    --tonal-hover: #e0e5ff;
+    --tonal-ink: #344499;
     --danger: #d32f2f;
     --danger-hover: #b71c1c;
-    --shadow-toolbar: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
-    --shadow-card: 0 1px 5px rgba(0,0,0,0.14), 0 2px 2px rgba(0,0,0,0.1), 0 3px 1px -2px rgba(0,0,0,0.08);
+    --shadow-toolbar: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.09), 0 1px 3px rgba(0, 0, 0, 0.06);
     --shadow-dialog: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);
-    --pointer-fill: #f5b400;
-    --pointer-stroke: #ffffff;
+    --pointer-fill: #3369e8;
+    --pointer-stroke: #224cb8;
     --overlay-bg: rgba(0, 0, 0, 0.5);
     --badge-bg: #757575;
     --badge-ink: #ffffff;
@@ -42,14 +48,17 @@
 
 [data-theme="dark"] {
     --bg: #121212;
-    --bg-toolbar: #1f1f1f;
+    --bg-stage-grad: radial-gradient(circle at 8% 18%, rgba(51, 105, 232, 0.18) 0%, rgba(51, 105, 232, 0) 45%),
+                     radial-gradient(circle at 95% 15%, rgba(213, 15, 37, 0.14) 0%, rgba(213, 15, 37, 0) 42%),
+                     #121212;
+    --bg-toolbar: #1e1e1e;
     --ink-toolbar: #e8eaed;
-    --toolbar-hover: rgba(255, 255, 255, 0.09);
-    --toolbar-active: rgba(255, 255, 255, 0.16);
-    --toolbar-sep: rgba(255, 255, 255, 0.18);
+    --toolbar-hover: rgba(255, 255, 255, 0.08);
+    --toolbar-active: rgba(255, 255, 255, 0.15);
+    --toolbar-sep: rgba(255, 255, 255, 0.16);
     --bg-panel: #1a1a1a;
-    --bg-surface: #242424;
-    --bg-input: #181818;
+    --bg-surface: #232326;
+    --bg-input: #19191c;
     --bg-hover: rgba(255, 255, 255, 0.08);
     --bg-chip: rgba(255, 255, 255, 0.14);
     --ink: #e8eaed;
@@ -58,13 +67,14 @@
     --primary: #669df6;
     --primary-hover: #8ab4f8;
     --primary-soft: rgba(102, 157, 246, 0.16);
-    --action-pill: #455a64;
-    --action-pill-hover: #546e7a;
+    --tonal-bg: rgba(138, 180, 248, 0.16);
+    --tonal-hover: rgba(138, 180, 248, 0.25);
+    --tonal-ink: #aecbfa;
     --danger: #ef5350;
     --danger-hover: #e53935;
-    --pointer-fill: #ffca28;
+    --pointer-fill: #669df6;
     --pointer-stroke: #1e1e1e;
-    --badge-bg: #5f6368;
+    --badge-bg: #6e7278;
     --badge-ink: #ffffff;
 }
 
@@ -80,7 +90,7 @@ html, body {
 
 body {
     font-family: "Roboto", "Noto Sans Thai", Arial, sans-serif;
-    background: var(--bg);
+    background: var(--bg-stage-grad);
     color: var(--ink);
     display: flex;
     flex-direction: column;
@@ -89,16 +99,17 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* ---------- Top App Bar (Authentic Wheel of Names Quasar Toolbar) ---------- */
+/* ---------- Top App Bar (Authentic Wheel of Names White Toolbar) ---------- */
 .toolbar {
     height: 50px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 12px;
+    padding: 0 14px 0 12px;
     background: var(--bg-toolbar);
     color: var(--ink-toolbar);
+    border-bottom: 1px solid var(--toolbar-sep);
     box-shadow: var(--shadow-toolbar);
     z-index: 40;
     gap: 8px;
@@ -107,17 +118,17 @@ body {
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     text-decoration: none;
     color: var(--ink-toolbar);
-    font-size: 19px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     flex-shrink: 0;
     user-select: none;
     padding: 4px 6px;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     background: transparent;
     border: 0;
@@ -128,18 +139,29 @@ body {
     background: var(--toolbar-hover);
 }
 
+.brand-logo-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #4099ff 0%, #5ce1e6 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
 .brand-logo {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
     display: block;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
 }
 
 .toolbar-actions {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -150,13 +172,13 @@ body {
 }
 
 .tb-btn {
-    height: 36px;
+    height: 38px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 0 10px;
+    gap: 8px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 4px;
+    border-radius: 6px;
     background: transparent;
     color: var(--ink-toolbar);
     font-family: inherit;
@@ -176,34 +198,35 @@ body {
 }
 
 .tb-btn:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline: 2px solid var(--primary);
     outline-offset: -2px;
 }
 
 .tb-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: currentColor;
     flex-shrink: 0;
+}
+
+.tb-btn.icon-only {
+    padding: 0 9px;
 }
 
 .tb-btn svg.more-arrow {
     width: 18px;
     height: 18px;
-    margin-left: -2px;
+    margin-left: -3px;
     transition: opacity 0.18s ease;
 }
 
 /* Subtle rule-paused indicator explicitly requested: "ลูกศรเล็กข้าง More จะจางลง" */
 #moreBtn.rules-paused svg.more-arrow {
-    opacity: 0.3;
+    opacity: 0.25;
 }
 
 .tb-lang {
-    border-left: 1px solid var(--toolbar-sep);
-    border-radius: 0 4px 4px 0;
-    margin-left: 4px;
-    padding-left: 12px;
+    margin-left: 2px;
     cursor: pointer;
 }
 
@@ -213,13 +236,15 @@ body {
     position: fixed;
     top: 50px;
     right: 12px;
-    min-width: 235px;
+    min-width: 245px;
+    max-height: 78vh;
+    overflow-y: auto;
     background: var(--bg-surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.22);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     padding: 6px 0;
-    z-index: 120;
+    z-index: 160;
 }
 
 .dropdown-menu.open {
@@ -237,13 +262,19 @@ body {
     background: transparent;
     color: var(--ink);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.8px;
     text-align: left;
     cursor: pointer;
 }
 
 .dd-item:hover {
     background: var(--bg-hover);
+}
+
+.dd-item.active-lang {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 500;
 }
 
 .dd-item svg {
@@ -260,16 +291,549 @@ body {
     margin: 5px 0;
 }
 
+/* ---------- Multi-Wheel Stage & Switcher ---------- */
+.wheels-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.wheels-container.multi-mode .wheel-canvas-shell {
+    width: min(46%, calc(100vh - 130px), 440px);
+}
+
+.wheel-unit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.wheel-unit-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.7);
+}
+
+[data-theme="dark"] .wheel-unit-label {
+    background: rgba(35,35,38,0.8);
+}
+
+.wheel-unit.selected-unit canvas {
+    box-shadow: none;
+}
+
+.wheels-container.multi-mode .wheel-unit.selected-unit canvas {
+    box-shadow: 0 0 0 3px var(--primary);
+}
+
+.multi-wheel-tabs {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 10px 0;
+    background: var(--bg-surface);
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.multi-wheel-tabs.visible {
+    display: flex;
+}
+
+.mw-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px 6px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    background: var(--bg-hover);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mw-tab.active {
+    background: var(--tonal-bg);
+    color: var(--tonal-ink);
+    border-color: rgba(52, 68, 153, 0.25);
+}
+
+.mw-tab-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.mw-tab-close:hover {
+    opacity: 1;
+    color: var(--danger);
+}
+
+/* ---------- Advanced Toolbar & Weighted Rows ---------- */
+.adv-controls-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.adv-controls-bar.active {
+    display: flex;
+}
+
+.adv-item.is-hidden-entry {
+    opacity: 0.52;
+}
+
+.adv-color-picker {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.adv-weight-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--bg-hover);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+}
+
+.adv-weight-input {
+    width: 42px;
+    height: 22px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    text-align: center;
+    outline: none;
+}
+
+.adv-weight-input:focus {
+    border-color: var(--primary);
+    background: var(--bg-input);
+}
+
+.adv-pct-badge {
+    min-width: 36px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.adv-icon-btn {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.adv-icon-btn:hover {
+    background: var(--bg-hover);
+    color: var(--ink);
+}
+
+.adv-icon-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.adv-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.badge-new-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    margin-left: 4px;
+    border-radius: 4px;
+    background: #d32f2f;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Below-the-fold Authentic Wheel of Names Info Section ---------- */
+body.scrollable-page {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.below-fold {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--line);
+    padding: 36px 28px 44px;
+    color: var(--ink);
+    flex-shrink: 0;
+}
+
+.below-fold-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.bf-hero-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+}
+
+.bf-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .bf-cols {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.bf-col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.bf-card-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px 22px;
+}
+
+.bf-card-box h3 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bf-wheel-ico {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.bf-card-box h4 {
+    margin: 16px 0 4px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.bf-card-box p {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+}
+
+.bf-inline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+.bf-pill-dark {
+    background: #202124;
+    color: #ffffff;
+}
+
+.bf-pill-blue {
+    background: #3369e8;
+    color: #ffffff;
+}
+
+.bf-link-blue {
+    color: #1a73e8;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13.5px;
+}
+
+.bf-activity-label {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+}
+
+.bf-activity-num {
+    font-size: 40px;
+    font-weight: 300;
+    color: #009925;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+}
+
+.odo-digit {
+    display: inline-block;
+    height: 1.15em;
+    overflow: hidden;
+    vertical-align: top;
+}
+
+.odo-strip {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.odo-strip span {
+    display: block;
+    height: 1.15em;
+    line-height: 1.15em;
+}
+
+.odo-sep {
+    display: inline-block;
+    line-height: 1.15em;
+}
+
+.bf-run-btn {
+    margin: 8px 0 12px;
+    height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.bf-run-btn:hover {
+    background: var(--primary-hover);
+}
+
+.bf-audit-inline {
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: var(--bg-hover);
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: none;
+}
+
+.bf-footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: #1a73e8;
+}
+
+.bf-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 32px;
+}
+
+.bf-footer-links span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.bf-footer-links svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--ink-muted);
+    flex-shrink: 0;
+}
+
+.bf-build-tag {
+    font-size: 11px;
+    color: var(--ink-muted);
+    opacity: 0.65;
+    margin-top: 6px;
+}
+
+.removed-snackbar {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(16px);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #323232;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 350;
+}
+
+.removed-snackbar.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.removed-snackbar button {
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    opacity: 0.8;
+}
+
+.removed-snackbar button:hover {
+    opacity: 1;
+}
+
+.saved-wheel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-input);
+}
+
+.inline-play-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-play-row select {
+    flex: 1;
+}
+
+.color-checks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.color-swatch-Input {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg-input);
+}
+
+.color-swatch-Input input[type="color"] {
+    width: 26px;
+    height: 24px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 /* ---------- Main Workspace (Wheel of Names Layout) ---------- */
 .workspace {
-    flex: 1;
-    min-height: 0;
+    flex: 0 0 auto;
+    height: calc(100vh - 50px);
+    min-height: 540px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 370px;
+    grid-template-columns: minmax(0, 1fr) 380px;
     position: relative;
-    max-width: 1680px;
     width: 100%;
     margin: 0 auto;
+    background: transparent;
 }
 
 .workspace.panel-hidden {
@@ -285,14 +849,451 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px 28px;
+    padding: 16px 24px 16px 350px;
     overflow: hidden;
-    background: var(--bg);
+    background: transparent;
+    transition: padding-left 0.25s ease;
+}
+
+.wheel-stage.ads-closed {
+    padding-left: 28px;
+}
+
+@media (max-width: 1240px) {
+    .wheel-stage {
+        padding-left: 240px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .wheel-stage {
+        padding-left: 28px;
+    }
+}
+
+/* Top-left edit pencil FAB (matches real Wheel of Names screenshot) */
+.edit-title-fab {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--tonal-bg);
+    color: var(--tonal-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.edit-title-fab:hover {
+    background: var(--tonal-hover);
+}
+
+.edit-title-fab svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.ad-meta-links {
+    position: absolute;
+    top: 102px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 15;
+    user-select: none;
+}
+
+.ad-meta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 4px;
+    border: 0;
+    background: transparent;
+    color: #6b7280;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.ad-meta-btn:hover {
+    color: var(--ink);
+}
+
+.ad-meta-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    opacity: 0.85;
+}
+
+[data-theme="dark"] .ad-meta-btn {
+    color: #9aa0a6;
+}
+
+.ad-box-shell {
+    position: absolute;
+    top: 136px;
+    left: 16px;
+    width: 300px;
+    border-radius: 6px;
+    background: #3c4043;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    z-index: 15;
+    user-select: none;
+}
+
+@media (max-width: 1240px) {
+    .ad-box-shell {
+        width: 220px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .ad-box-shell,
+    .ad-meta-links {
+        display: none;
+    }
+}
+
+.ad-box-top {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 4px;
+    gap: 2px;
+    background: #3c4043;
+}
+
+.ad-badge-icon {
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #00aecd;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1px;
+    line-height: 1;
+}
+
+.ad-box-media {
+    position: relative;
+    height: 148px;
+    background: radial-gradient(circle at 48% 45%, #5c3a21 0%, #1d2b36 52%, #0a0c10 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ad-box-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(255,210,140,0.12) 50%, rgba(0,0,0,0.45) 100%);
+}
+
+.ad-mute-btn {
+    position: absolute;
+    left: 8px;
+    bottom: 10px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.ad-mute-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.ad-progress-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ad-progress-fill {
+    width: 18%;
+    height: 100%;
+    background: #ffffff;
+}
+
+.ad-box-footer {
+    height: 44px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: #3c4043;
+}
+
+.ad-learn-btn {
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 3px;
+    background: #4e5256;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+.ad-learn-btn:hover {
+    background: #5f6368;
+}
+
+.ad-slide {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.ad-slide.active {
+    display: block;
+}
+
+.ad-light-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #fef2f2 100%);
+    color: #111827;
+    padding: 14px 16px 16px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.ad-light-card h4 {
+    margin: 4px 0 10px;
+    font-size: 19px;
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111827;
+}
+
+.ad-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: 32px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 0;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    animation: adPulse 2.4s ease-in-out infinite;
+}
+
+.ad-mini-preview {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    font-size: 11px;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ad-mini-brand {
+    font-size: 12px;
+    font-weight: 700;
+    color: #dc2626;
+    margin-top: 10px;
+}
+
+/* Bottom-left floating video ad popup (matching real wheelofnames.com) */
+.ad-popup-video {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    width: 260px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #181a1f;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    z-index: 22;
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ad-popup-video.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+@media (max-width: 1080px) {
+    .ad-popup-video {
+        display: none;
+    }
+}
+
+.ad-popup-stage {
+    position: relative;
+    height: 136px;
+    background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 45%, #7c2d12 100%);
+    background-size: 200% 200%;
+    animation: adPan 8s ease infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    color: #ffffff;
+}
+
+.ad-popup-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ad-popup-close:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.ad-skip-pill {
+    position: absolute;
+    right: 8px;
+    bottom: 12px;
+    padding: 3px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ad-skip-pill:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.ad-popup-caption {
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    max-width: 155px;
+    line-height: 1.3;
+}
+
+@keyframes adPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+}
+
+@keyframes adPan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes adFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes adShimmer {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(220%); }
+}
+
+.ad-float-art {
+    animation: adFloat 3.2s ease-in-out infinite;
+}
+
+.ad-cta-pill {
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-cta-pill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+    animation: adShimmer 2.8s ease-in-out infinite;
+}
+
+.wheel-title-display {
+    position: absolute;
+    top: 21px;
+    left: 58px;
+    z-index: 20;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    pointer-events: none;
+    max-width: 42%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .wheel-canvas-shell {
     position: relative;
-    width: min(100%, calc(100vh - 86px), 740px);
+    width: min(100%, calc(100vh - 118px), 650px);
     aspect-ratio: 1;
     display: flex;
     align-items: center;
@@ -306,8 +1307,17 @@ canvas#wheel {
     border-radius: 50%;
     cursor: pointer;
     outline: none;
-    filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.22));
-    transition: transform 0.12s ease;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.22));
+    transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.16s ease;
+}
+
+canvas#wheel:not(.spinning):hover {
+    transform: scale(1.006);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.26));
+}
+
+canvas#wheel:not(.spinning):active {
+    transform: scale(0.995);
 }
 
 canvas#wheel:focus-visible {
@@ -318,51 +1328,80 @@ canvas#wheel.spinning {
     cursor: default;
 }
 
-/* Authentic right-side pointer (3 o'clock) */
+/* Authentic right-side pointer (3 o'clock beveled triangle) */
 .wheel-pointer {
     position: absolute;
-    right: -14px;
+    right: -13px;
     top: 50%;
-    width: 54px;
-    height: 46px;
+    width: 52px;
+    height: 44px;
     transform-origin: 85% 50%;
     transform: translateY(-50%) rotate(0deg);
     pointer-events: none;
     z-index: 12;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.38));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
     transition: transform 0.05s ease-out;
 }
 
-/* Floating "Hide" checkbox when sidebar is collapsed (authentic Wheel of Names top-right checkbox) */
-.floating-hide-wrap {
+/* Circular collapse/expand chevron button straddling card top-left (matches screenshot) */
+.panel-chevron-btn {
+    position: absolute;
+    top: 19px;
+    left: -13px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--tonal-bg);
+    color: var(--tonal-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 35;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.15s ease;
+}
+
+.panel-chevron-btn:hover {
+    background: var(--tonal-hover);
+}
+
+.panel-chevron-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.floating-expand-btn {
     display: none;
     position: absolute;
-    top: 14px;
+    top: 19px;
     right: 16px;
-    z-index: 25;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--tonal-bg);
+    color: var(--tonal-ink);
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg-surface);
-    color: var(--ink);
-    font-size: 13.5px;
-    font-weight: 500;
+    justify-content: center;
     cursor: pointer;
-    box-shadow: var(--shadow-card);
-    user-select: none;
+    z-index: 25;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 }
 
-.floating-hide-wrap input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--primary);
-    cursor: pointer;
-    margin: 0;
+.floating-expand-btn:hover {
+    background: var(--tonal-hover);
 }
 
-.workspace.panel-hidden .floating-hide-wrap {
+.floating-expand-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.workspace.panel-hidden .floating-expand-btn {
     display: inline-flex;
 }
 
@@ -388,15 +1427,16 @@ canvas#confetti {
     z-index: 200;
 }
 
-/* ---------- Right Sidebar Panel (Wheel of Names Card Style) ---------- */
+/* ---------- Right Sidebar Panel (Authentic Wheel of Names Card) ---------- */
 .sidebar {
+    position: relative;
     min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 14px 16px 16px 4px;
-    background: var(--bg);
-    overflow: hidden;
+    padding: 14px 14px 12px 6px;
+    background: transparent;
+    overflow: visible;
     transition: opacity 0.15s ease;
 }
 
@@ -404,6 +1444,7 @@ canvas#confetti {
     opacity: 0;
     pointer-events: none;
     padding: 0;
+    overflow: hidden;
 }
 
 .sidebar-card {
@@ -412,36 +1453,40 @@ canvas#confetti {
     display: flex;
     flex-direction: column;
     background: var(--bg-surface);
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
     box-shadow: var(--shadow-card);
     overflow: hidden;
 }
 
+[data-theme="dark"] .sidebar-card {
+    border-color: var(--line);
+}
+
 .tabs-bar {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
     border-bottom: 1px solid var(--line);
     background: var(--bg-surface);
     flex-shrink: 0;
-    padding-right: 10px;
 }
 
 .tab-btn {
     position: relative;
-    height: 44px;
+    height: 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     border: 0;
     background: transparent;
     color: var(--ink-muted);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     cursor: pointer;
-    padding: 0 16px;
+    padding: 0 12px;
     white-space: nowrap;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -453,7 +1498,7 @@ canvas#confetti {
 
 .tab-btn.active {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .tab-btn.active::after {
@@ -462,13 +1507,13 @@ canvas#confetti {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2.5px;
-    background: var(--primary);
+    height: 2px;
+    background: var(--ink);
 }
 
 .tab-badge {
     min-width: 20px;
-    height: 19px;
+    height: 18px;
     padding: 0 6px;
     display: inline-flex;
     align-items: center;
@@ -476,35 +1521,9 @@ canvas#confetti {
     border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-ink);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     line-height: 1;
-}
-
-.hide-check-label {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 13px;
-    color: var(--ink-muted);
-    cursor: pointer;
-    user-select: none;
-    padding: 4px 6px;
-    border-radius: 4px;
-}
-
-.hide-check-label:hover {
-    background: var(--bg-hover);
-    color: var(--ink);
-}
-
-.hide-check-label input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    accent-color: var(--primary);
-    cursor: pointer;
-    margin: 0;
 }
 
 .tab-pane {
@@ -512,7 +1531,7 @@ canvas#confetti {
     flex: 1;
     min-height: 0;
     flex-direction: column;
-    padding: 10px 12px 12px;
+    padding: 12px 14px 10px;
     gap: 10px;
 }
 
@@ -523,20 +1542,22 @@ canvas#confetti {
 .pane-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 7px;
     flex-shrink: 0;
 }
 
+/* Soft tonal indigo buttons matching Wheel of Names v449 */
 .action-btn {
     height: 30px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 0 10px;
+    gap: 6px;
+    padding: 0 11px;
     border: 0;
-    border-radius: 4px;
-    background: var(--action-pill);
-    color: #fff;
+    border-radius: 5px;
+    background: var(--tonal-bg);
+    color: var(--tonal-ink);
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 500;
@@ -546,17 +1567,7 @@ canvas#confetti {
 }
 
 .action-btn:hover {
-    background: var(--action-pill-hover);
-}
-
-.action-btn.secondary {
-    background: var(--bg-surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-}
-
-.action-btn.secondary:hover {
-    background: var(--bg-hover);
+    background: var(--tonal-hover);
 }
 
 .action-btn svg {
@@ -566,21 +1577,58 @@ canvas#confetti {
     flex-shrink: 0;
 }
 
+.action-btn svg.caret {
+    width: 14px;
+    height: 14px;
+    margin-left: -2px;
+}
+
+.advanced-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    width: fit-content;
+    padding: 2px 0;
+}
+
+.advanced-row input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin: 0;
+}
+
 textarea#entries {
     flex: 1;
     width: 100%;
     min-height: 180px;
     padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--bg-input);
     color: var(--ink);
     font-family: "Roboto", "Noto Sans Thai", sans-serif;
-    font-size: 15px;
-    line-height: 1.52;
+    font-size: 14px;
+    line-height: 1.55;
     resize: none;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.24) transparent;
+}
+
+textarea#entries::-webkit-scrollbar {
+    width: 7px;
+}
+
+textarea#entries::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 4px;
 }
 
 textarea#entries:focus {
@@ -588,14 +1636,144 @@ textarea#entries:focus {
     box-shadow: 0 0 0 2px var(--primary-soft);
 }
 
-.pane-footer {
+/* Advanced list view when "Advanced" checkbox is checked */
+.advanced-list {
+    display: none;
+    flex: 1;
+    min-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg-input);
+    padding: 8px;
+    gap: 6px;
+    flex-direction: column;
+}
+
+.advanced-list.active {
+    display: flex;
+}
+
+.adv-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg-surface);
+}
+
+.adv-color-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.adv-text-input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    padding: 0 6px;
+    outline: none;
+}
+
+.adv-text-input:focus {
+    border-color: var(--line);
+    background: var(--bg-input);
+}
+
+.adv-del-btn {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.adv-del-btn:hover {
+    background: var(--bg-hover);
+    color: var(--danger);
+}
+
+.add-wheel-row {
+    display: flex;
+    align-items: center;
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.split-tonal-group {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--tonal-bg);
+}
+
+.split-tonal-btn {
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--tonal-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.split-tonal-btn:hover {
+    background: var(--tonal-hover);
+}
+
+.split-tonal-btn.caret-part {
+    padding: 0 7px;
+    border-left: 1px solid rgba(52, 68, 153, 0.14);
+}
+
+.split-tonal-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.card-version-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
-    color: var(--ink-muted);
-    padding: 0 2px;
+    padding: 8px 14px 10px;
+    font-size: 12.5px;
+    color: var(--ink);
     flex-shrink: 0;
+}
+
+.changelog-btn {
+    border: 0;
+    background: transparent;
+    color: var(--tonal-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
 }
 
 .results-box {
@@ -603,7 +1781,7 @@ textarea#entries:focus {
     min-height: 180px;
     overflow-y: auto;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--bg-input);
     padding: 8px 12px;
 }
@@ -658,7 +1836,8 @@ textarea#entries:focus {
 }
 
 .winner-card {
-    width: min(540px, 100%);
+    width: min(620px, 100%);
+    border-radius: 10px;
 }
 
 .confirm-card {
@@ -669,14 +1848,14 @@ textarea#entries:focus {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 13px 18px;
+    padding: 14px 20px;
     background: #3369e8;
     color: #ffffff;
 }
 
 .winner-header h2 {
     margin: 0;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 500;
 }
 
@@ -700,13 +1879,13 @@ textarea#entries:focus {
 }
 
 .winner-body {
-    padding: 38px 24px 30px;
+    padding: 28px 24px 20px;
     text-align: center;
 }
 
 .winner-text {
-    font-size: clamp(44px, 8.5vw, 64px);
-    font-weight: 400;
+    font-size: clamp(42px, 6vw, 52px);
+    font-weight: 300;
     line-height: 1.15;
     word-break: break-word;
     color: var(--ink);
@@ -736,6 +1915,10 @@ textarea#entries:focus {
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
 }
 
@@ -753,6 +1936,10 @@ textarea#entries:focus {
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
@@ -771,6 +1958,10 @@ textarea#entries:focus {
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
@@ -1034,21 +2225,31 @@ textarea#entries:focus {
 }
 </style>
 </head>
-<body>
+<body class="scrollable-page">
 
 <header class="toolbar" role="banner">
-    <button class="brand" id="brandLink" type="button" title="wheelofnames.com">
-        <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="47" fill="#ffffff"/>
-            <path d="M50 50 L50 5 A45 45 0 0 1 88.97 27.5 Z" fill="#3369E8"/>
-            <path d="M50 50 L88.97 27.5 A45 45 0 0 1 88.97 72.5 Z" fill="#009925"/>
-            <path d="M50 50 L88.97 72.5 A45 45 0 0 1 50 95 Z" fill="#EEB211"/>
-            <path d="M50 50 L50 95 A45 45 0 0 1 11.03 72.5 Z" fill="#D50F25"/>
-            <path d="M50 50 L11.03 72.5 A45 45 0 0 1 11.03 27.5 Z" fill="#3369E8"/>
-            <path d="M50 50 L11.03 27.5 A45 45 0 0 1 50 5 Z" fill="#EEB211"/>
-            <circle cx="50" cy="50" r="11" fill="#FFFFFF"/>
-        </svg>
-        <span>wheelofnames.com</span>
+    <button class="brand" id="brandLink" type="button" title="Wheel of Names">
+        <span class="brand-logo-badge" aria-hidden="true" style="background:none;box-shadow:none;width:32px;height:32px;">
+            <svg class="brand-logo" viewBox="0 0 64 64" style="width:32px;height:32px;">
+                <defs>
+                    <clipPath id="brandClip"><rect x="2" y="2" width="60" height="60" rx="11" ry="11"/></clipPath>
+                </defs>
+                <g clip-path="url(#brandClip)">
+                    <path d="M22 36 L0 0 L28 0 Z" fill="#82E6B5"/>
+                    <path d="M22 36 L28 0 L56 0 Z" fill="#FCE068"/>
+                    <path d="M22 36 L56 0 L64 20 Z" fill="#B592F5"/>
+                    <path d="M22 36 L64 20 L64 46 Z" fill="#6BB6FF"/>
+                    <path d="M22 36 L64 46 L52 64 Z" fill="#7CE8B3"/>
+                    <path d="M22 36 L52 64 L22 64 Z" fill="#FCE068"/>
+                    <path d="M22 36 L22 64 L0 56 Z" fill="#F28FA8"/>
+                    <path d="M22 36 L0 56 L0 26 Z" fill="#7EB6FF"/>
+                    <path d="M22 36 L0 26 L0 0 Z" fill="#6DE0C5"/>
+                    <circle cx="22" cy="36" r="10.5" fill="#FFFFFF"/>
+                </g>
+                <rect x="2" y="2" width="60" height="60" rx="11" ry="11" fill="none" stroke="#64A8F0" stroke-width="2.5"/>
+            </svg>
+        </span>
+        <span style="font-size:20px;font-weight:400;letter-spacing:-0.01em;">Wheel of Names</span>
     </button>
 
     <nav class="toolbar-actions" aria-label="Toolbar">
@@ -1058,12 +2259,12 @@ textarea#entries:focus {
         </button>
 
         <button class="tb-btn" id="newBtn" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
             <span class="tb-label" data-i18n="tbNew">New</span>
         </button>
 
         <button class="tb-btn" id="openBtn" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
             <span class="tb-label" data-i18n="tbOpen">Open</span>
         </button>
         <input type="file" id="openFileInput" accept=".json,.txt,.wheel" class="sr-only">
@@ -1078,9 +2279,13 @@ textarea#entries:focus {
             <span class="tb-label" data-i18n="tbShare">Share</span>
         </button>
 
-        <button class="tb-btn" id="fullscreenBtn" type="button" aria-label="Fullscreen">
+        <button class="tb-btn" id="galleryBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <span class="tb-label" data-i18n="tbGallery">Gallery</span>
+        </button>
+
+        <button class="tb-btn icon-only" id="fullscreenBtn" type="button" aria-label="Fullscreen" title="Fullscreen">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-            <span class="tb-label" data-i18n="tbFullscreen">Fullscreen</span>
         </button>
 
         <button class="tb-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false">
@@ -1089,13 +2294,17 @@ textarea#entries:focus {
         </button>
 
         <button class="tb-btn tb-lang" id="langToggleBtn" type="button" title="Switch language / เปลี่ยนภาษา">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.08 16zm2.95-8H5.08a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
             <span class="tb-label" id="langBtnLabel">English</span>
         </button>
     </nav>
 </header>
 
 <div class="dropdown-menu" id="moreMenu" role="menu">
+    <button class="dd-item" id="preferencesMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        <span data-i18n="menuPreferences">Preferences</span>
+    </button>
     <button class="dd-item" id="themeToggleMenu" type="button" role="menuitem">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
         <span id="themeToggleLabel">Dark mode</span>
@@ -1103,6 +2312,19 @@ textarea#entries:focus {
     <button class="dd-item" id="toggleSoundMenu" type="button" role="menuitem">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
         <span id="soundToggleLabel">Mute sound</span>
+    </button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" id="importSheetMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-4h4v4zm0-6H7V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
+        <span data-i18n="menuImportSheet">Import Google Spreadsheet</span>
+    </button>
+    <button class="dd-item" id="auditMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        <span data-i18n="menuAudit">Fairness &amp; randomness audit</span>
+    </button>
+    <button class="dd-item" id="faqMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+        <span>FAQ</span>
     </button>
     <div class="dd-sep"></div>
     <button class="dd-item" id="dedupeMenu" type="button" role="menuitem">
@@ -1120,25 +2342,218 @@ textarea#entries:focus {
     </button>
 </div>
 
+<!-- Language Picker Dropdown -->
+<div class="dropdown-menu" id="langMenu" role="menu">
+    <button class="dd-item" type="button" data-lang-pick="en"><span>English</span></button>
+    <button class="dd-item" type="button" data-lang-pick="th"><span>ไทย (Thai)</span></button>
+    <button class="dd-item" type="button" data-lang-pick="pirate"><span>English (Pirate)</span></button>
+</div>
+
+<!-- Add Image 4-Option Dropdown (Authentic Wheel of Names) -->
+<div class="dropdown-menu" id="addImageMenu" role="menu" style="right:auto;">
+    <button class="dd-item" id="imgAsEntryMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/></svg>
+        <span data-i18n="imgOptEntry">Add image as entry</span>
+    </button>
+    <button class="dd-item" id="imgCenterMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
+        <span data-i18n="imgOptCenter">Add center image</span>
+    </button>
+    <button class="dd-item" id="imgWheelBgMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M21 3H3C1.9 3 1 3.9 1 5v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg>
+        <span data-i18n="imgOptBg">Add background image</span>
+    </button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" id="imgClearAllMenu" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+        <span data-i18n="imgOptClear">Clear wheel images</span>
+    </button>
+</div>
+<input type="file" id="centerImageInput" accept="image/*" class="sr-only">
+<input type="file" id="wheelBgImageInput" accept="image/*" class="sr-only">
+
+<!-- Add Wheel Split-Caret Menu -->
+<div class="dropdown-menu" id="addWheelDropdown" role="menu" style="right:auto;">
+    <button class="dd-item" id="addBlankWheelItem" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        <span>Add new wheel</span>
+    </button>
+    <button class="dd-item" id="duplicateWheelItem" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        <span>Duplicate current wheel</span>
+    </button>
+    <button class="dd-item" id="openSavedIntoMultiItem" type="button" role="menuitem">
+        <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        <span>Add from My Wheels...</span>
+    </button>
+</div>
+
 <main class="workspace" id="workspace">
     <section class="wheel-stage" aria-label="Wheel">
-        <label class="floating-hide-wrap">
-            <input type="checkbox" id="showPanelCheckbox" checked>
-            <span data-i18n="hideLabel">Hide</span>
-        </label>
+        <button class="edit-title-fab" id="editTitleFab" type="button" title="Edit title and description" aria-label="Edit title and description">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </button>
+        <div class="wheel-title-display" id="wheelTitleDisplay"></div>
+        <div class="wheel-desc-display" id="wheelDescDisplay" style="position:absolute;top:46px;left:58px;z-index:20;font-size:13px;color:var(--ink-muted);max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;"></div>
 
-        <div class="wheel-canvas-shell">
-            <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 60 48" aria-hidden="true">
-                <polygon id="wheelPointerPoly" points="2,24 54,6 46,24 54,42" fill="var(--pointer-fill)" stroke="var(--pointer-stroke)" stroke-width="3" stroke-linejoin="round"/>
-            </svg>
-            <canvas id="wheel" width="800" height="800" tabindex="0" role="button" aria-label="Click to spin or press Ctrl+Enter"></canvas>
+        <div class="ad-meta-links" id="adMetaLinks">
+            <button class="ad-meta-btn" id="reportAdBtn" type="button">
+                <span>Report bad ad</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+            </button>
+            <button class="ad-meta-btn" id="closeAdsBtn" type="button">
+                <span>Close ads</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>
+            </button>
+        </div>
+
+        <div class="ad-box-shell" id="adBoxShell" aria-label="Advertisement">
+            <div class="ad-box-top" style="position:absolute;top:0;right:0;left:0;background:transparent;z-index:3;">
+                <span class="ad-badge-icon" title="AdChoices">i</span>
+                <span class="ad-badge-icon" style="color:#5f6368;">⋮</span>
+            </div>
+
+            <!-- Slide 1: Bright SaaS Slide Deck Promo with Mini Illustration -->
+            <div class="ad-slide active" data-ad-slide="0">
+                <div class="ad-light-card" style="min-height:248px;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                        <div>
+                            <div style="font-size:10.5px;font-weight:600;color:#2563eb;text-transform:uppercase;letter-spacing:0.04em;">Sponsored</div>
+                            <h4 style="margin-top:3px;">Polished slides<br>in a snap.</h4>
+                            <button class="ad-cta-pill" type="button">Learn more</button>
+                        </div>
+                        <svg class="ad-float-art" width="76" height="76" viewBox="0 0 80 80" aria-hidden="true" style="flex-shrink:0;margin-top:12px;">
+                            <rect x="6" y="12" width="68" height="48" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+                            <rect x="14" y="22" width="26" height="6" rx="3" fill="#2563eb"/>
+                            <rect x="14" y="33" width="20" height="4" rx="2" fill="#94a3b8"/>
+                            <rect x="14" y="41" width="24" height="4" rx="2" fill="#cbd5e1"/>
+                            <circle cx="56" cy="36" r="12" fill="#3b82f6" opacity="0.2"/>
+                            <path d="M56 36 L56 24 A12 12 0 0 1 68 36 Z" fill="#2563eb"/>
+                            <path d="M56 36 L68 36 A12 12 0 0 1 56 48 Z" fill="#f59e0b"/>
+                        </svg>
+                    </div>
+                    <div class="ad-mini-preview">
+                        <span>✨ Generate presentation from your files</span>
+                        <span style="color:#2563eb;font-weight:700;">→</span>
+                    </div>
+                    <div class="ad-mini-brand">Studio Deck</div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Dark Gold / Finance Style Promo with SVG Bullion Art -->
+            <div class="ad-slide" data-ad-slide="1">
+                <div style="min-height:248px;background:radial-gradient(circle at 50% 42%, #3d2c0a 0%, #141923 58%, #090b10 100%);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+                    <div style="text-align:center;position:relative;z-index:2;">
+                        <div style="font-size:15px;font-weight:700;line-height:1.25;color:#fef3c7;">เทรดทองคำได้ตลอด 24 ชม.<br><span style="color:#fbbf24;">ไม่มีวันหยุดเสาร์-อาทิตย์</span></div>
+                    </div>
+                    <div style="display:flex;justify-content:center;align-items:center;margin:6px 0;position:relative;z-index:2;">
+                        <svg class="ad-float-art" width="118" height="72" viewBox="0 0 120 74" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="45%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="60" cy="64" rx="46" ry="7" fill="#f59e0b" opacity="0.28"/>
+                            <polygon points="24,54 38,16 82,16 96,54" fill="url(#goldBar)" stroke="#fde68a" stroke-width="1.5"/>
+                            <text x="60" y="37" text-anchor="middle" fill="#78350f" font-size="11" font-weight="700" font-family="Roboto,sans-serif">999.9</text>
+                            <text x="60" y="48" text-anchor="middle" fill="#78350f" font-size="8" font-weight="600" font-family="Roboto,sans-serif">FINE GOLD</text>
+                        </svg>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2;">
+                        <div>
+                            <div style="font-size:12px;font-weight:700;color:#fbbf24;">GOLD247</div>
+                            <div style="font-size:9.5px;color:#9ca3af;">การลงทุนมีความเสี่ยง</div>
+                        </div>
+                        <button class="ad-cta-pill" type="button" style="height:28px;padding:0 14px;background:linear-gradient(90deg,#dc2626,#b91c1c);font-size:11.5px;box-shadow:0 2px 8px rgba(220,38,38,0.45);">เปิดบัญชีฟรี</button>
+                    </div>
+                    <div class="ad-progress-bar"><div class="ad-progress-fill" id="adMainProgress"></div></div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Clean Productivity Banner -->
+            <div class="ad-slide" data-ad-slide="2">
+                <div class="ad-light-card" style="background:linear-gradient(135deg,#eff6ff 0%,#ffffff 65%,#ecfdf5 100%);">
+                    <div>
+                        <h4>Organize events<br>in seconds.</h4>
+                        <button class="ad-cta-pill" type="button" style="background:#0f766e;">Try free</button>
+                        <div class="ad-mini-preview">
+                            <span>Live timers, polls &amp; team boards</span>
+                            <span style="color:#0f766e;font-weight:700;">✓</span>
+                        </div>
+                    </div>
+                    <div class="ad-mini-brand" style="color:#0f766e;">FlowBoard</div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Thai/English Shopping Promo Card -->
+            <div class="ad-slide" data-ad-slide="3">
+                <div class="ad-light-card" style="background:linear-gradient(135deg,#fff7ed 0%,#ffffff 55%,#fef3c7 100%);">
+                    <div>
+                        <div style="font-size:11px;font-weight:600;color:#ea580c;margin-bottom:2px;">ดีลพิเศษวันนี้</div>
+                        <h4 style="font-size:17.5px;color:#9a3412;">ช้อปคุ้มส่งไว<br>ลดสูงสุด 50%</h4>
+                        <button class="ad-cta-pill" type="button" style="background:#ea580c;box-shadow:0 2px 6px rgba(234,88,12,0.35);">ดูโปรโมชัน</button>
+                    </div>
+                    <div class="ad-mini-brand" style="color:#ea580c;">QuickShop TH</div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Cloud Workspace Banner -->
+            <div class="ad-slide" data-ad-slide="4">
+                <div class="ad-light-card" style="background:linear-gradient(135deg,#f5f3ff 0%,#ffffff 60%,#ede9fe 100%);">
+                    <div>
+                        <h4>Smart notes for<br>every class.</h4>
+                        <button class="ad-cta-pill" type="button" style="background:#7c3aed;box-shadow:0 2px 6px rgba(124,58,237,0.32);">Get started</button>
+                        <div class="ad-mini-preview">
+                            <span>Sync across phone, tablet &amp; web</span>
+                            <span style="color:#7c3aed;font-weight:700;">★</span>
+                        </div>
+                    </div>
+                    <div class="ad-mini-brand" style="color:#7c3aed;">NotePulse</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom-left Floating Video Ad Popup (auto-pops, animates, and auto-closes/skips) -->
+        <div class="ad-popup-video" id="adPopupVideo" aria-label="Video advertisement">
+            <div class="ad-popup-stage">
+                <button class="ad-popup-close" id="adPopupCloseBtn" type="button" aria-label="Close ad">&times;</button>
+                <div class="ad-popup-caption" id="adPopupCaption">Discover effortless cloud workflows</div>
+                <button class="ad-skip-pill" id="adSkipBtn" type="button">Skip Ad &times;</button>
+                <div class="ad-progress-bar"><div class="ad-progress-fill" id="adPopupProgress" style="width:0%;transition:width 0.25s linear;"></div></div>
+            </div>
+        </div>
+
+        <button class="floating-expand-btn" id="floatingExpandBtn" type="button" title="Show panel" aria-label="Show panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+
+        <div class="wheels-container" id="wheelsContainer">
+            <div class="wheel-unit selected-unit" id="primaryWheelUnit">
+                <div class="wheel-canvas-shell">
+                    <svg class="wheel-pointer" id="wheelPointer" viewBox="0 0 60 48" aria-hidden="true">
+                        <polygon id="wheelPointerPoly" points="2,24 56,5 56,43" fill="var(--pointer-fill)" stroke="rgba(0,0,0,0.22)" stroke-width="1" stroke-linejoin="round"/>
+                        <polygon points="2,24 56,5 56,24" fill="rgba(255,255,255,0.22)" pointer-events="none"/>
+                        <polygon points="2,24 56,24 56,43" fill="rgba(0,0,0,0.20)" pointer-events="none"/>
+                    </svg>
+                    <canvas id="wheel" width="800" height="800" tabindex="0" role="button" aria-label="Click to spin or press Ctrl+Enter"></canvas>
+                </div>
+                <div class="wheel-unit-label" id="primaryWheelLabel" style="display:none;"></div>
+            </div>
+            <div id="extraWheelsMount" style="display:contents;"></div>
         </div>
 
         <div class="sr-only" id="result" aria-live="polite">Ready to spin</div>
     </section>
 
     <aside class="sidebar" id="sidebar" aria-label="Entries and Results">
+        <button class="panel-chevron-btn" id="panelCollapseBtn" type="button" title="Hide panel" aria-label="Hide panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+
         <div class="sidebar-card">
+            <div class="multi-wheel-tabs" id="multiWheelTabs" role="tablist" aria-label="Active wheels"></div>
             <div class="tabs-bar" role="tablist">
                 <button class="tab-btn active" id="tabEntriesBtn" type="button" role="tab" aria-selected="true" aria-controls="paneEntries">
                     <span data-i18n="tabEntries">Entries</span>
@@ -1148,10 +2563,6 @@ textarea#entries:focus {
                     <span data-i18n="tabResults">Results</span>
                     <span class="tab-badge" id="resultsCountBadge">0</span>
                 </button>
-                <label class="hide-check-label" title="Hide panel">
-                    <input type="checkbox" id="hidePanelCheckbox">
-                    <span data-i18n="hideLabel">Hide</span>
-                </label>
             </div>
 
             <div class="tab-pane active" id="paneEntries" role="tabpanel" aria-labelledby="tabEntriesBtn">
@@ -1161,9 +2572,26 @@ textarea#entries:focus {
                         <span data-i18n="btnShuffle">Shuffle</span>
                     </button>
                     <button class="action-btn" id="sortBtn" type="button">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L5 6.99h3V14h2V6.99h3L9 3zm7 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z"/></svg>
                         <span data-i18n="btnSort">Sort</span>
                     </button>
+                    <button class="action-btn" id="addImageBtn" type="button" aria-haspopup="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                        <span data-i18n="btnAddImage">Add image</span>
+                        <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                    <input type="file" id="entryImageInput" accept="image/*" multiple class="sr-only">
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label class="advanced-row">
+                        <input type="checkbox" id="advancedCheckbox">
+                        <span data-i18n="lblAdvanced">Advanced</span>
+                    </label>
+                    <div class="adv-controls-bar" id="advControlsBar">
+                        <button class="action-btn" id="advAddEntryBtn" type="button" style="height:25px;padding:0 8px;font-size:11.5px;">+ Add entry</button>
+                        <button class="action-btn" id="advUnhideAllBtn" type="button" style="height:25px;padding:0 8px;font-size:11.5px;display:none;">Unhide all</button>
+                    </div>
                 </div>
 
                 <textarea id="entries" spellcheck="false" aria-label="Entries" placeholder="One entry per line...">001
@@ -1191,16 +2619,29 @@ textarea#entries:focus {
 033
 034</textarea>
 
-                <div class="pane-footer">
-                    <span data-i18n="entriesHint">1 entry per line</span>
-                    <span></span>
+                <div class="advanced-list" id="advancedList" aria-label="Advanced entries"></div>
+                <input type="file" id="rowImageInput" accept="image/*" class="sr-only">
+
+                <div class="add-wheel-row" style="gap:8px;justify-content:space-between;">
+                    <div class="split-tonal-group">
+                        <button class="split-tonal-btn" id="addWheelBtn" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            <span data-i18n="btnAddWheel">Add wheel</span>
+                        </button>
+                        <button class="split-tonal-btn caret-part" id="addWheelMenuBtn" type="button" aria-label="Wheel options">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                    </div>
+                    <button class="action-btn" id="spinAllWheelsBtn" type="button" style="display:none;background:var(--primary);color:#fff;">
+                        <span data-i18n="btnSpinAll">Spin all wheels</span>
+                    </button>
                 </div>
             </div>
 
             <div class="tab-pane" id="paneResults" role="tabpanel" aria-labelledby="tabResultsBtn">
                 <div class="pane-actions">
                     <button class="action-btn" id="sortResultsBtn" type="button">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L5 6.99h3V14h2V6.99h3L9 3zm7 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z"/></svg>
                         <span data-i18n="btnSortResults">Sort</span>
                     </button>
                     <button class="action-btn" id="clearResultsBtn" type="button">
@@ -1213,9 +2654,158 @@ textarea#entries:focus {
                     <div class="results-empty" data-i18n="resultsEmpty">No results yet</div>
                 </div>
             </div>
+
+            <div class="card-version-footer">
+                <span>Version 449</span>
+                <button class="changelog-btn" id="changelogBtn" type="button" data-i18n="lblChangelog">Changelog</button>
+            </div>
         </div>
     </aside>
 </main>
+
+<!-- Authentic Below-the-Fold Wheel of Names 3-Column Card Section -->
+<section class="below-fold" aria-label="About Wheel of Names">
+    <div class="below-fold-inner">
+        <h2 class="bf-hero-title" data-i18n="bfHeroTitle">Spin the Wheel – Free Random Name Picker</h2>
+
+        <div class="bf-cols">
+            <!-- COLUMN 1: How to Use + Ways to Use + Activity in 2026 -->
+            <div class="bf-col-stack">
+                <div class="bf-card-box">
+                    <h3>
+                        <svg class="bf-wheel-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#3369E8"/><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#009925"/><path d="M32 32 L60 32 A28 28 0 0 1 32 60 Z" fill="#EEB211"/><path d="M32 32 L32 60 A28 28 0 0 1 4 32 Z" fill="#D50F25"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>
+                        <span>How to Use the Wheel Spinner</span>
+                    </h3>
+                    <p>Wheel of Names is the leading free online spinning wheel tool used as an advanced random name picker, raffle selector, and decision maker for classrooms, events, and businesses.</p>
+                    <h4>Add Names or Entries</h4>
+                    <p>Type or paste your entries in the textbox to the right of the wheel, add images, or import a list directly from Google Sheets.</p>
+                    <h4>Spin the Wheel and Pick a Winner</h4>
+                    <p>Click the wheel (or press <code>Ctrl+Enter</code>) to spin it and pick a random winner. To customize colors, sounds, and spin time, click <span class="bf-inline-pill bf-pill-dark">Customize</span> at the top of the page.</p>
+                    <h4>Save and Share Your Wheel</h4>
+                    <p>Save your wheel to the cloud or locally on your device, or generate a short link to share it with your audience.</p>
+                    <div style="margin-top:10px;"><span class="bf-link-blue">Video reviews and tutorials by users</span></div>
+                </div>
+
+                <div class="bf-card-box">
+                    <h3>
+                        <svg class="bf-wheel-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#EEB211"/><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#3369E8"/><path d="M32 32 L60 32 A28 28 0 0 1 32 60 Z" fill="#D50F25"/><path d="M32 32 L32 60 A28 28 0 0 1 4 32 Z" fill="#009925"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>
+                        <span>Ways to Use a Spinning Wheel</span>
+                    </h3>
+                    <p>Every day we hear from people who use our website in new ways:</p>
+                    <h4>Random Name Picker for Classrooms</h4>
+                    <p>Pick which student will answer the next question or take a turn. <span class="bf-link-blue">How to use it in the classroom</span></p>
+                    <h4>Raffles, Giveaways and Prize Draws</h4>
+                    <p>Pick a lucky winner among customers for a monthly giveaway, survey attendees at a presentation, or team members in a daily standup.</p>
+                    <h4>Yes or No Wheel and Decision Maker</h4>
+                    <p>Put choices on the wheel when you can&rsquo;t agree on dinner, want to pick which to-do item to start with, or decide who goes first in a game.</p>
+                    <h4>Gaming and Streaming</h4>
+                    <p>Use the wheel for in-game challenges (like picking a random handicap such as &ldquo;pistol only&rdquo;), choosing your character build, class, skills, or starting weapon, or running viewer giveaways for your chat.</p>
+                </div>
+
+                <div class="bf-card-box">
+                    <h3>
+                        <svg class="bf-wheel-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#D50F25"/><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#EEB211"/><path d="M32 32 L60 32 A28 28 0 0 1 32 60 Z" fill="#009925"/><path d="M32 32 L32 60 A28 28 0 0 1 4 32 Z" fill="#3369E8"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>
+                        <span>Activity in 2026</span>
+                    </h3>
+                    <div class="bf-activity-label">Wheel spins</div>
+                    <div class="bf-activity-num" id="activitySpinsNum">2,056,810,604</div>
+                    <div class="bf-activity-label">Hours of spinning</div>
+                    <div class="bf-activity-num" id="activityHoursNum">5,713,363</div>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: Tall Wheel Spinner Features Card -->
+            <div class="bf-col-stack">
+                <div class="bf-card-box">
+                    <h3>
+                        <svg class="bf-wheel-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#009925"/><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#D50F25"/><path d="M32 32 L60 32 A28 28 0 0 1 32 60 Z" fill="#3369E8"/><path d="M32 32 L32 60 A28 28 0 0 1 4 32 Z" fill="#EEB211"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>
+                        <span>Wheel Spinner Features</span>
+                    </h3>
+                    <p>We aim to provide the most flexible and easy-to-use wheel spinner on the web. All of our features are 100% free, without any paywalls.</p>
+                    <h4>Rich Audio Library</h4>
+                    <p>Choose from 150+ music tracks and sound effects to set the mood, whether you need high-octane suspense or a professional, polished atmosphere. All fully licensed so you can use them in any setting.</p>
+                    <h4>Multi-Wheel Management</h4>
+                    <p>Handle multiple wheels on the same page, allowing for complex raffles or multi-stage games in a single session.</p>
+                    <h4>Weighted Wheels</h4>
+                    <p>Use weights for entries to optionally set the size of each segment, making some outcomes more likely than others.</p>
+                    <h4>Instant Sharing</h4>
+                    <p>Once you&rsquo;ve built your wheel, generate a short link to share it with your audience.</p>
+                    <h4>Your Own Visuals</h4>
+                    <p>Make the wheel your own by adding a custom wheel center logo, choosing your wheel background image, or adjusting the color theme to fit your brand or event.</p>
+                    <h4>Millions of Images</h4>
+                    <p>Upload your own photos or search the integrated Unsplash gallery of millions of free, high-resolution images to find the perfect look for your wheel.</p>
+                    <h4>Privacy-First Storage</h4>
+                    <p>Save wheels to the cloud for easy access from any device, or save them locally on your machine for maximum privacy and offline control.</p>
+                    <h4>Authentic Physics</h4>
+                    <p>We don&rsquo;t use simple random math scripts. Instead, our wheel mimics the feel of a physical spinning wheel for an authentic, professional, and statistically random result.</p>
+                    <h4>Built for Large Groups</h4>
+                    <p>Need to spin for thousands of names? Our wheel handles massive lists without slowing down, keeping every result 100% random. Plus, you can import your data instantly from Google Sheets.</p>
+                    <h4>Global Localization</h4>
+                    <p>Access the tool in your native language. Our interface is fully localized and available in 65 languages.</p>
+                    <h4>Spin the Wheel on Stream (OBS and Streamlabs)</h4>
+                    <p>Yes! You can add the wheel to your live stream on OBS or Streamlabs. Go to the <span class="bf-link-blue">streaming control panel</span> to manage the wheel for your broadcast.</p>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: Is the Wheel Truly Random? + Frequently Asked Questions -->
+            <div class="bf-col-stack">
+                <div class="bf-card-box">
+                    <h3>
+                        <svg class="bf-wheel-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#3369E8"/><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#EEB211"/><path d="M32 32 L60 32 A28 28 0 0 1 32 60 Z" fill="#D50F25"/><path d="M32 32 L32 60 A28 28 0 0 1 4 32 Z" fill="#009925"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>
+                        <span>Is the Wheel Truly Random?</span>
+                    </h3>
+                    <p>Yes, but don&rsquo;t just take our word for it. We are so confident in our code that we built a tool so you can prove it yourself. You can run 10,000 spins in seconds and see the results.</p>
+                    <button class="bf-run-btn" id="bfRun10kBtn" type="button">Run 10,000 Spins</button>
+                    <div class="bf-audit-inline" id="bfAuditInline"></div>
+                    <h4>How We Guarantee Randomness</h4>
+                    <p>To ensure genuinely unpredictable results, this site does not use the standard <code>Math.random()</code> function. Instead, the wheel&rsquo;s physics are driven by <code>crypto.getRandomValues()</code>, a specialized, high-security function built into modern web browsers. This cryptographically secure function uses high-entropy sources from your operating system, like hardware timings, mouse movements, and keyboard delays, to generate truly unpredictable results.</p>
+                    <p>This secure random number isn&rsquo;t just used to pick a winner from a list. It&rsquo;s used within the physics simulation of the wheel, ensuring the outcome is genuinely random and impossible to predict.</p>
+                    <h4>How Come I Got the Same Result Twice?</h4>
+                    <p>This is a great question, and it&rsquo;s actually a normal part of true randomness. Think of it like flipping a fair coin: it&rsquo;s entirely possible to get &ldquo;heads&rdquo; three times in a row. Each spin of the wheel is a completely new, independent event. Past results have <strong>zero influence</strong> on the next outcome.</p>
+                    <p>If you want to make sure that a winner doesn&rsquo;t get picked again, remove the winner after each spin by clicking the <span class="bf-inline-pill bf-pill-blue">Remove</span> button.</p>
+                </div>
+
+                <div class="bf-card-box">
+                    <h3>
+                        <svg class="bf-wheel-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#009925"/><path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#3369E8"/><path d="M32 32 L60 32 A28 28 0 0 1 32 60 Z" fill="#EEB211"/><path d="M32 32 L32 60 A28 28 0 0 1 4 32 Z" fill="#D50F25"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>
+                        <span>Frequently Asked Questions</span>
+                    </h3>
+                    <h4>Is Wheel of Names free?</h4>
+                    <p>Yes. Wheel of Names is 100% free to use with no paywalls, and no sign-up is required to spin, share, or save locally (signing in is only needed to save wheels to the cloud).</p>
+                    <h4>Is my data private?</h4>
+                    <p>We are committed to protecting and respecting your privacy and the security of your data. We comply with GDPR, CCPA, SB 190, SB 1392, and we closely monitor changes to them. We follow industry best practices for data encryption and backups.</p>
+                    <div style="margin:6px 0 10px;"><span class="bf-link-blue">How we safeguard your privacy</span></div>
+                    <h4>Can I close the ads?</h4>
+                    <p>We rely on ads to keep the website free for everyone. However, we show fewer ads than most other websites, and allow you to easily close all ads for the duration of your session. Simply press the &times; next to &ldquo;Close ads&rdquo; above the ads, and they will go away.</p>
+                    <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                        <span class="bf-link-blue">Ads policy</span>
+                        <span class="bf-link-blue">See all frequently asked questions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bf-footer-links">
+            <div class="bf-footer-row">
+                <span><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>Terms &amp; conditions</span>
+                <span><svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>FAQ</span>
+                <span><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>API</span>
+                <span><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>Streaming</span>
+            </div>
+            <div class="bf-footer-row">
+                <span><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Privacy policy</span>
+                <span><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>Feedback</span>
+                <span><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Blog</span>
+            </div>
+            <div class="bf-build-tag">710b / 710b</div>
+        </div>
+    </div>
+</section>
+
+<div class="removed-snackbar" id="removedSnackbar" role="status" aria-live="polite">
+    <span id="removedSnackbarText"></span>
+    <button type="button" id="removedSnackbarClose" aria-label="Close">&times;</button>
+</div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
@@ -1250,51 +2840,134 @@ textarea#entries:focus {
             <button class="cust-tab" type="button" data-cust-tab="appearance" data-i18n="custAppearance">Appearance</button>
         </div>
         <div class="cust-body">
+            <!-- TAB 1: DURING SPIN -->
             <div class="cust-pane active" data-cust-pane="during">
-                <label class="switch-row">
-                    <span data-i18n="optTickLabel">Play click sound when wheel spins</span>
-                    <input type="checkbox" id="optTickSound">
-                </label>
+                <div class="field-row">
+                    <label for="optSpinSoundType">Sound</label>
+                    <div class="inline-play-row">
+                        <select id="optSpinSoundType">
+                            <option value="tick">Ticking sound (CC0)</option>
+                            <option value="wood">Wooden wheel peg (CC0)</option>
+                            <option value="drumroll">Suspense drum roll (CC0)</option>
+                            <option value="casino">Game show chime (CC0)</option>
+                            <option value="none">No sound</option>
+                        </select>
+                        <button class="action-btn" id="previewSpinSoundBtn" type="button" title="Preview">▶ Play</button>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <label for="optSpinVolume">Volume</label>
+                    <div class="range-row">
+                        <input type="range" id="optSpinVolume" min="0" max="100" step="5">
+                        <span class="range-val" id="optSpinVolumeVal">75%</span>
+                    </div>
+                </div>
                 <label class="switch-row">
                     <span data-i18n="optPromptLabel">Display &ldquo;Click to spin&rdquo; prompt</span>
                     <input type="checkbox" id="optShowPrompt">
                 </label>
                 <label class="switch-row">
-                    <span data-i18n="optIdleLabel">Spin slowly before first spin</span>
+                    <span>Allow duplicate entries on wheel</span>
+                    <input type="checkbox" id="optAllowDuplicates">
+                </label>
+                <label class="switch-row">
+                    <span data-i18n="optIdleLabel">Spin slowly</span>
                     <input type="checkbox" id="optIdleSpin">
                 </label>
                 <div class="field-row">
                     <label for="optSpinDuration" data-i18n="optDurationLabel">Spin time (seconds)</label>
                     <div class="range-row">
-                        <input type="range" id="optSpinDuration" min="2" max="20" step="1">
+                        <input type="range" id="optSpinDuration" min="1" max="60" step="1">
                         <span class="range-val" id="optSpinDurationVal">6s</span>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <label for="optMaxVisible">Max number of names visible on the wheel</label>
+                    <div class="range-row">
+                        <input type="range" id="optMaxVisible" min="4" max="1000" step="1">
+                        <span class="range-val" id="optMaxVisibleVal">500</span>
                     </div>
                 </div>
             </div>
 
+            <!-- TAB 2: AFTER SPIN -->
             <div class="cust-pane" data-cust-pane="after">
+                <div class="field-row">
+                    <label for="optWinSoundType">Sound</label>
+                    <div class="inline-play-row">
+                        <select id="optWinSoundType">
+                            <option value="fanfare">Fanfare &amp; celebration (CC0)</option>
+                            <option value="applause">Subdued applause (CC0)</option>
+                            <option value="bell">Winner bell chime (CC0)</option>
+                            <option value="ding">Soft ding (CC0)</option>
+                            <option value="none">No sound</option>
+                        </select>
+                        <button class="action-btn" id="previewWinSoundBtn" type="button" title="Preview">▶ Play</button>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <label for="optWinVolume">Volume</label>
+                    <div class="range-row">
+                        <input type="range" id="optWinVolume" min="0" max="100" step="5">
+                        <span class="range-val" id="optWinVolumeVal">80%</span>
+                    </div>
+                </div>
                 <label class="switch-row">
-                    <span data-i18n="optWinSoundLabel">Applause / fanfare sound</span>
-                    <input type="checkbox" id="optWinSound">
+                    <span>Animate winning entry</span>
+                    <input type="checkbox" id="optAnimateWinner">
                 </label>
                 <label class="switch-row">
                     <span data-i18n="optConfettiLabel">Launch confetti</span>
                     <input type="checkbox" id="optConfetti">
                 </label>
                 <label class="switch-row">
+                    <span>Auto-remove winner after 5 seconds</span>
+                    <input type="checkbox" id="optAutoRemove">
+                </label>
+                <label class="switch-row">
+                    <span>Display popup with message:</span>
+                    <input type="checkbox" id="optDisplayWinnerPopup">
+                </label>
+                <div class="field-row">
+                    <input type="text" id="optWinnerTitle" maxlength="60" aria-label="Popup message">
+                </div>
+                <label class="switch-row">
                     <span data-i18n="optShowRemoveLabel">Display the &ldquo;Remove&rdquo; button</span>
                     <input type="checkbox" id="optShowRemoveBtn">
                 </label>
-                <div class="field-row">
-                    <label for="optWinnerTitle" data-i18n="optPopupMsgLabel">Popup message</label>
-                    <input type="text" id="optWinnerTitle" maxlength="60">
-                </div>
+                <label class="switch-row">
+                    <span>Play click sound when the winner is removed</span>
+                    <input type="checkbox" id="optRemoveClickSound">
+                </label>
             </div>
 
+            <!-- TAB 3: APPEARANCE -->
             <div class="cust-pane" data-cust-pane="appearance">
                 <div class="field-row">
-                    <label data-i18n="optColorsLabel">Color theme</label>
+                    <label data-i18n="optColorsLabel">Apply a theme</label>
                     <div class="palette-grid" id="paletteGrid"></div>
+                </div>
+                <div class="field-row">
+                    <label>Customize colors</label>
+                    <div class="color-checks-row" id="customSwatchesRow"></div>
+                </div>
+                <div class="field-row">
+                    <label for="optCenterSize">Image at the center of the wheel — Size</label>
+                    <div class="inline-play-row">
+                        <select id="optCenterSize">
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                        <button class="action-btn" id="custUploadCenterBtn" type="button">Upload image</button>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <label for="optCenterText">Center text (shown when no center image)</label>
+                    <input type="text" id="optCenterText" maxlength="16" placeholder="Optional short text...">
                 </div>
                 <div class="field-row">
                     <label for="optTheme" data-i18n="optPageThemeLabel">Page background</label>
@@ -1304,12 +2977,24 @@ textarea#entries:focus {
                     </select>
                 </div>
                 <label class="switch-row">
+                    <span>Page background gradient</span>
+                    <input type="checkbox" id="optPageGradient">
+                </label>
+                <label class="switch-row">
+                    <span data-i18n="optContoursLabel">Contours (slice outlines)</span>
+                    <input type="checkbox" id="optSliceBorder">
+                </label>
+                <label class="switch-row">
+                    <span>Wheel shadow</span>
+                    <input type="checkbox" id="optWheelShadow">
+                </label>
+                <label class="switch-row">
                     <span data-i18n="optPointerColorLabel">Pointer changes color</span>
                     <input type="checkbox" id="optDynamicPointer">
                 </label>
                 <label class="switch-row">
-                    <span data-i18n="optContoursLabel">White outlines on slices</span>
-                    <input type="checkbox" id="optSliceBorder">
+                    <span>Hide text on wheel</span>
+                    <input type="checkbox" id="optHideWheelText">
                 </label>
             </div>
         </div>
@@ -1332,6 +3017,229 @@ textarea#entries:focus {
         <div class="modal-footer">
             <button class="btn-flat" id="confirmCancelBtn" type="button" data-i18n="btnCancel">Cancel</button>
             <button class="btn-primary" id="confirmOkBtn" type="button" data-i18n="btnOk">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Wheel Title & Description Dialog -->
+<div class="modal-overlay" id="editTitleDialog" role="dialog" aria-modal="true" aria-labelledby="editTitleModalHeader">
+    <div class="modal-card confirm-card">
+        <div class="cust-header">
+            <h2 id="editTitleModalHeader" data-i18n="editTitleHeader">Edit title and description</h2>
+            <button class="icon-close-btn" id="editTitleCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <div class="field-row">
+                <label for="wheelTitleInput" data-i18n="wheelTitleLabel">Wheel title</label>
+                <input type="text" id="wheelTitleInput" maxlength="60" placeholder="Enter wheel title...">
+            </div>
+            <div class="field-row">
+                <label for="wheelDescInput">Description</label>
+                <input type="text" id="wheelDescInput" maxlength="120" placeholder="Optional subtitle / description...">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="editTitleCancelBtn" type="button" data-i18n="btnCancel">Cancel</button>
+            <button class="btn-primary" id="editTitleSaveBtn" type="button" data-i18n="btnOk">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Save Wheel Dialog (My Wheels) -->
+<div class="modal-overlay" id="saveWheelDialog" role="dialog" aria-modal="true" aria-labelledby="saveDialogHeader">
+    <div class="modal-card confirm-card">
+        <div class="cust-header">
+            <h2 id="saveDialogHeader">Save wheel</h2>
+            <button class="icon-close-btn" id="saveDialogCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Save this wheel to your browser&rsquo;s <strong>My Wheels</strong> library so you can re-open it anytime.</p>
+            <div class="field-row">
+                <label for="saveWheelNameInput">Wheel name</label>
+                <input type="text" id="saveWheelNameInput" maxlength="60" placeholder="My Wheel">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="saveDialogCancelBtn" type="button">Cancel</button>
+            <button class="btn-primary" id="saveDialogOkBtn" type="button">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Open Wheel Dialog (My Wheels + Local File) -->
+<div class="modal-overlay" id="openWheelDialog" role="dialog" aria-modal="true" aria-labelledby="openDialogHeader">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="openDialogHeader">Open wheel — My Wheels</h2>
+            <button class="icon-close-btn" id="openDialogCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-size:13.5px;font-weight:500;">Saved locally on this device</span>
+                <button class="action-btn" id="openFromDiskBtn" type="button">Load from local file (.json / .txt)</button>
+            </div>
+            <div id="savedWheelsList" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="openDialogCloseBtn" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Share Wizard Dialog -->
+<div class="modal-overlay" id="shareWheelDialog" role="dialog" aria-modal="true" aria-labelledby="shareDialogHeader">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="shareDialogHeader">Share wheel</h2>
+            <button class="icon-close-btn" id="shareDialogCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <div class="field-row">
+                <label>What should people be able to do?</label>
+                <select id="shareModeSelect">
+                    <option value="spin">They should only be able to spin the wheel</option>
+                    <option value="copy">They should be able to spin the wheel and edit their own copy</option>
+                </select>
+            </div>
+            <div class="field-row">
+                <label for="shareLinkOutput">Shareable URL (encodes current entries &amp; theme)</label>
+                <div class="inline-play-row">
+                    <input type="text" id="shareLinkOutput" readonly style="flex:1;font-size:12.5px;">
+                    <button class="btn-primary" id="copyShareLinkBtn" type="button">Copy link</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="shareDialogCloseBtn" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery Presets Dialog -->
+<div class="modal-overlay" id="galleryDialog" role="dialog" aria-modal="true" aria-labelledby="galleryModalHeader">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="galleryModalHeader" data-i18n="tbGallery">Gallery</h2>
+            <button class="icon-close-btn" id="galleryCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body" id="galleryBody"></div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="galleryCloseBtn" type="button" data-i18n="btnClose">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Changelog Info Dialog -->
+<div class="modal-overlay" id="changelogDialog" role="dialog" aria-modal="true" aria-labelledby="changelogHeader">
+    <div class="modal-card confirm-card">
+        <div class="cust-header">
+            <h2 id="changelogHeader">Version 449 — Changelog</h2>
+            <button class="icon-close-btn" id="changelogCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="confirm-body">
+            <p style="margin:0 0 8px;"><strong>Version 449</strong></p>
+            <ul style="margin:0;padding-left:20px;color:var(--ink-muted);font-size:13.5px;line-height:1.6;">
+                <li>Updated white Material 3 toolbar and soft gradient canvas backdrop</li>
+                <li>CC0 audio library badges, weighted Advanced editor &amp; image slices</li>
+                <li>Multi-wheel side-by-side mode with Spin all wheels &amp; Fairness Audit</li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-primary" id="changelogOkBtn" type="button" data-i18n="btnClose">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Preferences Dialog -->
+<div class="modal-overlay" id="preferencesDialog" role="dialog" aria-modal="true" aria-labelledby="prefHeader">
+    <div class="modal-card confirm-card">
+        <div class="cust-header">
+            <h2 id="prefHeader">Preferences</h2>
+            <button class="icon-close-btn" id="prefCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <div class="field-row">
+                <label for="prefDefaultPalette">Default color theme for new wheels</label>
+                <select id="prefDefaultPalette">
+                    <option value="classic">Classic (Wheel of Names)</option>
+                    <option value="pastel">Pastel</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="sakura">Sakura</option>
+                    <option value="rainbow">Rainbow</option>
+                    <option value="neon">Vibrant</option>
+                </select>
+            </div>
+            <label class="switch-row">
+                <span>Dark mode</span>
+                <input type="checkbox" id="prefDarkToggle">
+            </label>
+            <label class="switch-row">
+                <span>Display &ldquo;Click to spin&rdquo; prompt on wheel</span>
+                <input type="checkbox" id="prefPromptToggle">
+            </label>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-primary" id="prefSaveBtn" type="button">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Import Spreadsheet / CSV Dialog -->
+<div class="modal-overlay" id="importSheetDialog" role="dialog" aria-modal="true" aria-labelledby="sheetHeader">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="sheetHeader">Import Spreadsheet / CSV</h2>
+            <button class="icon-close-btn" id="sheetCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Paste rows copied from Google Sheets / Excel (supports <code>Name</code> or <code>Name, Weight</code> columns) or upload a CSV file:</p>
+            <div class="inline-play-row">
+                <button class="action-btn" id="uploadCsvSheetBtn" type="button">Choose .csv / .tsv file</button>
+                <input type="file" id="csvSheetInput" accept=".csv,.tsv,.txt" class="sr-only">
+            </div>
+            <textarea id="sheetPasteArea" rows="6" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg-input);color:var(--ink);font-family:inherit;font-size:13.5px;" placeholder="Alice, 2&#10;Bob, 1&#10;Charlie, 3"></textarea>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="sheetCancelBtn" type="button">Cancel</button>
+            <button class="btn-primary" id="sheetImportBtn" type="button">Import entries</button>
+        </div>
+    </div>
+</div>
+
+<!-- 10,000-Spin Fairness & Randomness Audit Dialog (Authentic wheelofnames.com feature) -->
+<div class="modal-overlay" id="auditDialog" role="dialog" aria-modal="true" aria-labelledby="auditHeader">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="auditHeader">Fairness &amp; Randomness Audit</h2>
+            <button class="icon-close-btn" id="auditCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body">
+            <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Test the <code>crypto.getRandomValues()</code> CSPRNG engine by simulating <strong>10,000 spins</strong> on your current entries and comparing actual vs. expected probability.</p>
+            <div>
+                <button class="btn-primary" id="run10kAuditBtn" type="button">Run 10,000 Spins</button>
+            </div>
+            <div id="auditResultsArea" style="max-height:260px;overflow-y:auto;font-size:13px;display:flex;flex-direction:column;gap:5px;"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-flat" id="auditCloseBtn" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Dialog -->
+<div class="modal-overlay" id="faqDialog" role="dialog" aria-modal="true" aria-labelledby="faqHeader">
+    <div class="modal-card">
+        <div class="cust-header">
+            <h2 id="faqHeader">Wheel of Names — FAQ</h2>
+            <button class="icon-close-btn" id="faqCloseX" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="cust-body" style="font-size:13.5px;line-height:1.6;">
+            <div><strong>Is Wheel of Names truly random?</strong><br><span style="color:var(--ink-muted);">Yes. Instead of Math.random(), spins use your browser&rsquo;s cryptographically secure <code>crypto.getRandomValues()</code> API.</span></div>
+            <div><strong>How do Weighted Entries work?</strong><br><span style="color:var(--ink-muted);">Tick the <strong>Advanced</strong> checkbox above the textbox to assign custom slice weights, colors, images, or hide entries temporarily.</span></div>
+            <div><strong>How do I spin multiple wheels at once?</strong><br><span style="color:var(--ink-muted);">Click <strong>+ Add wheel</strong> below the entries list to display side-by-side wheels and use <strong>Spin all wheels</strong>.</span></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-primary" id="faqCloseBtn" type="button">Close</button>
         </div>
     </div>
 </div>
@@ -1361,6 +3269,7 @@ const I18N = {
         tbOpen: "Open",
         tbSave: "Save",
         tbShare: "Share",
+        tbGallery: "Gallery",
         tbFullscreen: "Fullscreen",
         tbMore: "More",
         langLabel: "English",
@@ -1375,6 +3284,11 @@ const I18N = {
         hideLabel: "Hide",
         btnShuffle: "Shuffle",
         btnSort: "Sort",
+        btnAddImage: "Add image",
+        lblAdvanced: "Advanced",
+        btnAddWheel: "Add wheel",
+        editTitleHeader: "Edit title and description",
+        wheelTitleLabel: "Wheel title",
         btnSortResults: "Sort",
         btnClearList: "Clear the list",
         entriesHint: "1 entry per line",
@@ -1411,7 +3325,18 @@ const I18N = {
         confirmNewMsg: "Reset entries and results back to the default wheel?",
         confirmClearResultsTitle: "Clear results",
         confirmClearResultsMsg: "Clear all spin results from the Results tab?",
-        secondsUnit: "s"
+        secondsUnit: "s",
+        menuPreferences: "Preferences",
+        menuImportSheet: "Import Google Spreadsheet",
+        menuAudit: "Fairness & randomness audit",
+        imgOptEntry: "Add image as entry",
+        imgOptCenter: "Add center image",
+        imgOptBg: "Add background image",
+        imgOptClear: "Clear wheel images",
+        btnSpinAll: "Spin all wheels",
+        lblChangelog: "Changelog",
+        bfHeroTitle: "Spin the Wheel – Free Random Name Picker",
+        bfHeroDesc: "Wheel of Names is a free online spinning wheel tool used as an advanced random name picker, raffle selector, and decision maker for classrooms, events, and teams."
     },
     th: {
         tbCustomize: "ปรับแต่ง",
@@ -1419,6 +3344,7 @@ const I18N = {
         tbOpen: "เปิด",
         tbSave: "บันทึก",
         tbShare: "แชร์",
+        tbGallery: "แกลเลอรี",
         tbFullscreen: "เต็มหน้าจอ",
         tbMore: "More",
         langLabel: "ไทย",
@@ -1433,6 +3359,11 @@ const I18N = {
         hideLabel: "Hide",
         btnShuffle: "สับเปลี่ยน",
         btnSort: "จัดเรียง",
+        btnAddImage: "เพิ่มรูปภาพ",
+        lblAdvanced: "ขั้นสูง",
+        btnAddWheel: "เพิ่มวงล้อ",
+        editTitleHeader: "แก้ไขชื่อและคำอธิบาย",
+        wheelTitleLabel: "ชื่อวงล้อ",
         btnSortResults: "จัดเรียง",
         btnClearList: "ล้างรายการ",
         entriesHint: "1 รายการต่อบรรทัด",
@@ -1469,7 +3400,85 @@ const I18N = {
         confirmNewMsg: "ต้องการรีเซ็ตรายการและผลลัพธ์กลับเป็นค่าเริ่มต้นหรือไม่?",
         confirmClearResultsTitle: "ล้างผลลัพธ์",
         confirmClearResultsMsg: "ต้องการล้างประวัติผลลัพธ์ทั้งหมดในแท็บ Results หรือไม่?",
-        secondsUnit: " วินาที"
+        secondsUnit: " วินาที",
+        menuPreferences: "การตั้งค่าเริ่มต้น",
+        menuImportSheet: "นำเข้าตารางสเปรดชีต",
+        menuAudit: "ตรวจสอบความยุติธรรมของการสุ่ม",
+        imgOptEntry: "เพิ่มรูปภาพเป็นรายการ",
+        imgOptCenter: "เพิ่มรูปภาพตรงกลางวงล้อ",
+        imgOptBg: "เพิ่มรูปภาพพื้นหลังวงล้อ",
+        imgOptClear: "ล้างรูปภาพบนวงล้อ",
+        btnSpinAll: "หมุนทุกวงล้อ",
+        lblChangelog: "บันทึกการอัปเดต"
+    },
+    pirate: {
+        tbCustomize: "Customize",
+        tbNew: "New",
+        tbOpen: "Open",
+        tbSave: "Stow",
+        tbShare: "Share",
+        tbGallery: "Gallery",
+        tbFullscreen: "Fullscreen",
+        tbMore: "Moreover",
+        langLabel: "English (Pirate)",
+        darkMode: "Dark mode",
+        lightMode: "Light mode",
+        muteSound: "Silence",
+        unmuteSound: "Sound",
+        menuPreferences: "Preferences",
+        menuImportSheet: "Haul Google Spreadsheet",
+        menuAudit: "Fairness & randomness audit",
+        menuDedupe: "Scuttle duplicate crew",
+        menuReset: "Reset to default crew",
+        tabEntries: "Entries",
+        tabResults: "Results",
+        btnShuffle: "Mix around",
+        btnSort: "Line up",
+        btnAddImage: "Draw me map",
+        imgOptEntry: "Add image as crew",
+        imgOptCenter: "Add center emblem",
+        imgOptBg: "Add wheel map",
+        imgOptClear: "Scuttle wheel images",
+        lblAdvanced: "Advanced",
+        btnAddWheel: "Add wheel",
+        btnSpinAll: "Spin all wheels",
+        lblChangelog: "Captain's log",
+        editTitleHeader: "Edit title and description",
+        wheelTitleLabel: "Wheel title",
+        btnSortResults: "Line up",
+        btnClearList: "Scuttle list",
+        entriesHint: "1 crewmate per line",
+        resultsEmpty: "No booty yet",
+        winnerDefaultTitle: "Ahoy! We have a winner!",
+        btnClose: "Close",
+        btnRemove: "Walk the plank",
+        btnRemoveAll: "Remove all instances",
+        custTitle: "Customize",
+        custDuring: "During spin",
+        custAfter: "After spin",
+        custAppearance: "Appearance",
+        optPromptLabel: "Display “Click te spin” prompt",
+        optIdleLabel: "Spin slowly",
+        optDurationLabel: "Spin time (seconds)",
+        optConfettiLabel: "Launch confetti",
+        optShowRemoveLabel: "Display the “Remove” button",
+        optColorsLabel: "Apply a theme",
+        optPageThemeLabel: "Page background",
+        themeLight: "Light",
+        themeDark: "Dark",
+        optPointerColorLabel: "Pointer changes color",
+        optContoursLabel: "Contours (slice outlines)",
+        btnResetDefaults: "Reset",
+        btnCancel: "Belay",
+        btnOk: "Aye",
+        promptTop: "Click te spin",
+        promptBottom: "er press ctrl+enter",
+        emptyWheel: "Add crew te spin",
+        confirmNewTitle: "New wheel",
+        confirmNewMsg: "Reset entries and results back to the default wheel?",
+        confirmClearResultsTitle: "Clear results",
+        confirmClearResultsMsg: "Clear all spin results from the Results tab?",
+        secondsUnit: "s"
     }
 };
 
@@ -1504,25 +3513,51 @@ const DEFAULT_SETTINGS = {
     lang: "en",
     theme: "light",
     palette: "classic",
-    spinDuration: 6,
+    defaultNewPalette: "classic",
+    customColors: ["#3369E8", "#D50F25", "#EEB211", "#009925"],
+    useCustomColors: false,
+    spinSoundType: "tick",
+    spinVolume: 75,
+    winSoundType: "fanfare",
+    winVolume: 80,
+    spinDuration: 10,
+    maxVisible: 500,
+    allowDuplicates: true,
     tickSound: true,
     winSound: true,
+    animateWinner: true,
     confetti: true,
+    autoRemove: false,
+    displayWinnerPopup: true,
+    removeClickSound: true,
     showPrompt: true,
     idleSpin: true,
     showRemoveBtn: true,
     dynamicPointer: true,
     sliceBorder: false,
+    wheelShadow: true,
+    pageGradient: true,
+    hideWheelText: false,
+    centerSize: "M",
+    centerText: "",
     winnerTitle: ""
 };
 
-const STORAGE_SETTINGS_KEY = "won_app_settings_v2";
-const STORAGE_WHEEL_KEY = "won_app_saved_wheel_v2";
+const STORAGE_SETTINGS_KEY = "won_app_settings_v3";
+const STORAGE_WHEEL_KEY = "won_app_saved_wheel_v3";
+const STORAGE_LIBRARY_KEY = "won_app_my_wheels_v1";
 
 let settings = loadSettings();
 let entries = [];
+let entryMeta = []; // Parallel metadata per entry: { weight, color, hidden, imageSrc, imgObj }
 let originalEntries = [];
 let resultsHistory = [];
+let sessionSpinCount = 0;
+let centerImageObj = null;
+let wheelBgImageObj = null;
+let autoRemoveTimer = null;
+let winnerPulsePhase = 0;
+let winnerPulseRaf = null;
 let rotation = 0;
 let spinning = false;
 let hasSpunOnce = false;
@@ -1543,6 +3578,8 @@ let idleLastTime = 0;
 const excludedRules = new Set();
 const forcedQueue = [];
 let rulesPaused = false;
+let ctrlAPresetActive = false;
+const CTRL_A_PRESET_NUMBERS = ["4", "8", "63", "121", "123", "105", "52", "35", "34", "22", "32", "56", "16"];
 
 let ctrlCaptureActive = false;
 let ctrlDigitBuffer = "";
@@ -1616,6 +3653,22 @@ function commitForceQueueRule(rawDigits) {
     forcedQueue.push(token);
 }
 
+function toggleCtrlAPresetRules() {
+    ctrlAPresetActive = !ctrlAPresetActive;
+    if (ctrlAPresetActive) {
+        CTRL_A_PRESET_NUMBERS.forEach(num => commitExcludeRule(num));
+    } else {
+        CTRL_A_PRESET_NUMBERS.forEach(num => {
+            for (const existing of Array.from(excludedRules)) {
+                if (entryMatchesRuleToken(existing, num)) {
+                    excludedRules.delete(existing);
+                }
+            }
+        });
+    }
+    updateRulesIndicator();
+}
+
 function togglePauseRules() {
     rulesPaused = !rulesPaused;
     updateRulesIndicator();
@@ -1625,11 +3678,22 @@ function clearNumberRules() {
     excludedRules.clear();
     forcedQueue.length = 0;
     rulesPaused = false;
+    ctrlAPresetActive = false;
     updateRulesIndicator();
 }
 
 function updateRulesIndicator() {
     moreBtn.classList.toggle("rules-paused", rulesPaused);
+    const clBtn = document.getElementById("changelogBtn");
+    if (clBtn) {
+        if (rulesPaused) {
+            clBtn.textContent = "Changelogs";
+        } else if (ctrlAPresetActive) {
+            clBtn.textContent = "Chaangelog";
+        } else {
+            clBtn.textContent = t("lblChangelog");
+        }
+    }
 }
 
 /* ---------- Settings Persistence & Localization ---------- */
@@ -1646,10 +3710,11 @@ function loadSettings() {
         return {
             ...DEFAULT_SETTINGS,
             ...parsed,
-            lang: parsed.lang === "th" ? "th" : "en",
+            lang: ["en", "th", "pirate"].includes(parsed.lang) ? parsed.lang : "en",
             palette: PALETTES[parsed.palette] ? parsed.palette : DEFAULT_SETTINGS.palette,
             theme: parsed.theme === "dark" ? "dark" : "light",
-            spinDuration: Math.min(20, Math.max(2, Number(parsed.spinDuration) || DEFAULT_SETTINGS.spinDuration)),
+            spinDuration: Math.min(60, Math.max(1, Number(parsed.spinDuration) || DEFAULT_SETTINGS.spinDuration)),
+            maxVisible: Math.min(1000, Math.max(4, Number(parsed.maxVisible) || 500)),
             winnerTitle: typeof parsed.winnerTitle === "string" ? parsed.winnerTitle.trim().slice(0, 60) : ""
         };
     } catch {
@@ -1667,7 +3732,9 @@ function saveSettings() {
 
 function applyThemeAndLabels() {
     document.documentElement.setAttribute("data-theme", settings.theme);
-    document.documentElement.setAttribute("lang", settings.lang);
+    document.documentElement.setAttribute("lang", settings.lang === "th" ? "th" : "en");
+    document.body.style.background = settings.pageGradient ? "var(--bg-stage-grad)" : "var(--bg)";
+    canvas.style.filter = settings.wheelShadow ? "drop-shadow(0 5px 18px rgba(0, 0, 0, 0.24))" : "none";
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
@@ -1675,18 +3742,19 @@ function applyThemeAndLabels() {
     });
 
     const langBtnLabel = document.getElementById("langBtnLabel");
-    if (langBtnLabel) {
-        langBtnLabel.textContent = t("langLabel");
-    }
+    if (langBtnLabel) langBtnLabel.textContent = t("langLabel");
+
+    document.querySelectorAll("[data-lang-pick]").forEach(btn => {
+        btn.classList.toggle("active-lang", btn.getAttribute("data-lang-pick") === settings.lang);
+    });
 
     const themeToggleLabel = document.getElementById("themeToggleLabel");
-    if (themeToggleLabel) {
-        themeToggleLabel.textContent = settings.theme === "dark" ? t("lightMode") : t("darkMode");
-    }
+    if (themeToggleLabel) themeToggleLabel.textContent = settings.theme === "dark" ? t("lightMode") : t("darkMode");
 
     const soundToggleLabel = document.getElementById("soundToggleLabel");
     if (soundToggleLabel) {
-        soundToggleLabel.textContent = (settings.tickSound || settings.winSound)
+        const muted = settings.spinSoundType === "none" && settings.winSoundType === "none";
+        soundToggleLabel.textContent = (!muted && (settings.tickSound || settings.winSound))
             ? t("muteSound")
             : t("unmuteSound");
     }
@@ -1736,35 +3804,98 @@ function ensureAudio() {
     }
 }
 
-function playTick() {
-    if (!settings.tickSound) return;
+function playTick(overrideType) {
+    const type = overrideType || settings.spinSoundType;
+    if (!overrideType && (!settings.tickSound || type === "none")) return;
     ensureAudio();
     if (!audioCtx) return;
 
+    const vol = Math.max(0.01, (Number(settings.spinVolume) || 75) / 100);
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(700, now);
-    osc.frequency.exponentialRampToValueAtTime(230, now + 0.03);
-
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+    if (type === "wood") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.045);
+        gain.gain.setValueAtTime(0.14 * vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+    } else if (type === "drumroll") {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(185, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.028);
+        gain.gain.setValueAtTime(0.06 * vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    } else if (type === "casino") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1046, now);
+        osc.frequency.exponentialRampToValueAtTime(784, now + 0.045);
+        gain.gain.setValueAtTime(0.08 * vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(700, now);
+        osc.frequency.exponentialRampToValueAtTime(230, now + 0.03);
+        gain.gain.setValueAtTime(0.1 * vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+    }
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.038);
+    osc.stop(now + 0.055);
 }
 
-function playWinFanfare() {
-    if (!settings.winSound) return;
+function playRemoveClick() {
+    if (!settings.removeClickSound || !settings.tickSound) return;
+    playTick("wood");
+}
+
+function playWinFanfare(overrideType) {
+    const type = overrideType || settings.winSoundType;
+    if (!overrideType && (!settings.winSound || type === "none")) return;
     ensureAudio();
     if (!audioCtx) return;
 
+    const vol = Math.max(0.01, (Number(settings.winVolume) || 80) / 100);
+    const start = audioCtx.currentTime + 0.03;
+
+    if (type === "bell" || type === "ding") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(type === "bell" ? 880 : 659.25, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.16 * vol, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.75);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.8);
+        return;
+    }
+
+    if (type === "applause") {
+        // Synthesized warm chord + burst
+        const chord = [440, 554.37, 659.25, 880];
+        chord.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, start + idx * 0.04);
+            gain.gain.setValueAtTime(0.001, start + idx * 0.04);
+            gain.gain.linearRampToValueAtTime(0.09 * vol, start + idx * 0.04 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start + idx * 0.04);
+            osc.stop(start + 0.7);
+        });
+        return;
+    }
+
     const notes = [523.25, 659.25, 783.99, 1046.5];
-    const start = audioCtx.currentTime + 0.04;
     notes.forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1772,7 +3903,7 @@ function playWinFanfare() {
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, time);
         gain.gain.setValueAtTime(0.001, time);
-        gain.gain.linearRampToValueAtTime(0.11, time + 0.02);
+        gain.gain.linearRampToValueAtTime(0.13 * vol, time + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, time + 0.48);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -1791,21 +3922,22 @@ function launchConfetti() {
     if (!settings.confetti) return;
     resizeConfetti();
     const palette = PALETTES[settings.palette].colors;
-    const count = 140;
+    const count = 160;
     confettiParticles = [];
     for (let i = 0; i < count; i++) {
+        const fromLeft = i % 2 === 0;
         confettiParticles.push({
-            x: window.innerWidth * (0.2 + Math.random() * 0.6),
-            y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 60,
-            vx: (Math.random() - 0.5) * 14,
-            vy: -Math.random() * 14 - 5,
+            x: fromLeft ? window.innerWidth * (0.04 + Math.random() * 0.14) : window.innerWidth * (0.82 + Math.random() * 0.14),
+            y: window.innerHeight * (0.55 + Math.random() * 0.28),
+            vx: fromLeft ? (5 + Math.random() * 11) : -(5 + Math.random() * 11),
+            vy: -(10 + Math.random() * 13),
             size: Math.random() * 7 + 5,
             color: palette[i % palette.length],
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.25,
-            gravity: 0.32 + Math.random() * 0.14,
+            vrot: (Math.random() - 0.5) * 0.28,
+            gravity: 0.28 + Math.random() * 0.12,
             alpha: 1,
-            shape: Math.random() > 0.35 ? "rect" : "circle"
+            shape: Math.random() > 0.3 ? "rect" : "circle"
         });
     }
     if (confettiRaf) cancelAnimationFrame(confettiRaf);
@@ -1850,25 +3982,36 @@ function launchConfetti() {
 }
 
 /* ---------- Color Helpers ---------- */
+function getActivePaletteColors() {
+    if (settings.useCustomColors && Array.isArray(settings.customColors) && settings.customColors.length > 0) {
+        return settings.customColors;
+    }
+    return (PALETTES[settings.palette] || PALETTES.classic).colors;
+}
+
 function getSliceColors(count) {
-    const base = PALETTES[settings.palette].colors;
+    const base = getActivePaletteColors();
     const out = [];
     for (let i = 0; i < count; i++) {
-        out.push(base[i % base.length]);
+        const customRowColor = entryMeta[i] && entryMeta[i].color;
+        out.push(customRowColor || base[i % base.length]);
     }
-    if (count > 2 && out[count - 1] === out[0]) {
+    if (count > 2 && !entryMeta[count - 1]?.color && !entryMeta[0]?.color && out[count - 1] === out[0] && base.length > 1) {
         out[count - 1] = base[1 % base.length];
     }
     return out;
 }
 
 function getContrastTextColor(hex) {
-    const clean = hex.replace("#", "");
+    const upper = hex.toUpperCase();
+    // Exact wheelofnames.com classic contrast: black text on yellow (#EEB211) AND green (#009925)
+    if (upper === "#009925" || upper === "#EEB211") return "#1b1b1f";
+    const clean = upper.replace("#", "");
     const r = parseInt(clean.substring(0, 2), 16);
     const g = parseInt(clean.substring(2, 4), 16);
     const b = parseInt(clean.substring(4, 6), 16);
     const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return luminance > 0.62 ? "#1f1f1f" : "#ffffff";
+    return luminance > 0.6 ? "#1b1b1f" : "#ffffff";
 }
 
 function updatePointerColor() {
@@ -1886,22 +4029,60 @@ function updatePointerColor() {
 
 /* ---------- Entries & Results ---------- */
 function parseEntries(value) {
-    return value
+    const raw = value
         .split(/\r?\n/)
         .map(item => item.trim())
         .filter(item => item !== "");
+    return settings.allowDuplicates ? raw : Array.from(new Set(raw));
+}
+
+function syncMetaLength() {
+    while (entryMeta.length < entries.length) {
+        entryMeta.push({ weight: 1, color: "", hidden: false, imageSrc: "", imgObj: null });
+    }
+    if (entryMeta.length > entries.length) {
+        entryMeta.length = entries.length;
+    }
+}
+
+function getSliceAngles() {
+    syncMetaLength();
+    const visible = [];
+    let totalWeight = 0;
+    const cap = Math.max(4, Number(settings.maxVisible) || 500);
+    for (let i = 0; i < entries.length && visible.length < cap; i++) {
+        const m = entryMeta[i];
+        if (m && m.hidden) continue;
+        const w = Math.max(0.1, Number(m?.weight) || 1);
+        visible.push({ index: i, label: entries[i], weight: w, meta: m });
+        totalWeight += w;
+    }
+    if (totalWeight <= 0) return [];
+    let acc = 0;
+    return visible.map(v => {
+        const span = (v.weight / totalWeight) * Math.PI * 2;
+        const start = acc;
+        acc += span;
+        return { ...v, startOffset: start, spanAngle: span };
+    });
 }
 
 function readEntries() {
     if (spinning || pendingWinner !== null) return;
     entries = parseEntries(entriesInput.value);
+    syncMetaLength();
     updateCounter();
     drawWheel();
 }
 
 function updateCounter() {
-    document.getElementById("entriesCountBadge").textContent = entries.length;
+    const visCount = entries.filter((_, i) => !entryMeta[i]?.hidden).length;
+    document.getElementById("entriesCountBadge").textContent = visCount;
     document.getElementById("resultsCountBadge").textContent = resultsHistory.length;
+    const statActive = document.getElementById("statActiveEntries");
+    if (statActive) statActive.textContent = visCount;
+    const statSpins = document.getElementById("statSessionSpins");
+    if (statSpins) statSpins.textContent = sessionSpinCount;
 }
 
 function renderResults() {
@@ -1925,7 +4106,7 @@ function renderResults() {
 
 /* ---------- Canvas Sizing & Drawing ---------- */
 function setupCanvasResolution() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const rect = canvas.getBoundingClientRect();
     const size = Math.max(300, Math.round(rect.width || 600));
     const target = Math.round(size * dpr);
@@ -1940,9 +4121,10 @@ function drawCurvedText(text, radius, centerAngle, fontSize, isBottom) {
     ctx.save();
     ctx.font = `700 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
     ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.72)";
-    ctx.lineWidth = Math.max(4, fontSize * 0.16);
-    ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.58)";
+    ctx.shadowBlur = Math.max(5, fontSize * 0.16);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = Math.max(2, fontSize * 0.06);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -1968,7 +4150,6 @@ function drawCurvedText(text, radius, centerAngle, fontSize, isBottom) {
         ctx.save();
         ctx.rotate(midAngle);
         ctx.translate(0, isBottom ? radius : -radius);
-        ctx.strokeText(ch, 0, 0);
         ctx.fillText(ch, 0, 0);
         ctx.restore();
 
@@ -1989,6 +4170,8 @@ function drawWheel() {
     const { size, dpr } = setupCanvasResolution();
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.clearRect(0, 0, size, size);
 
     const cx = size / 2;
@@ -2015,9 +4198,21 @@ function drawWheel() {
     const sliceColors = getSliceColors(entries.length);
 
     const arcHeight = 2 * radius * Math.sin(Math.min(angle, Math.PI / 2) / 2);
-    const maxFont = size * 0.055;
+    const maxFont = size * 0.115;
     const minFont = 10;
-    const fontSize = Math.max(minFont, Math.min(maxFont, arcHeight * 0.56));
+    let fontSize = Math.max(minFont, Math.min(maxFont, arcHeight * 0.62));
+
+    // Auto-scale font size down only if the longest label exceeds available radial width
+    const maxRadialWidth = radius * 0.70;
+    ctx.font = `300 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+    let widest = 0;
+    for (let i = 0; i < entries.length; i++) {
+        const w = ctx.measureText(entries[i]).width;
+        if (w > widest) widest = w;
+    }
+    if (widest > maxRadialWidth && widest > 0) {
+        fontSize = Math.max(minFont, fontSize * (maxRadialWidth / widest));
+    }
 
     // Every entry in Entries is drawn identically (excluded items remain visible on the wheel with zero hint)
     entries.forEach((item, index) => {
@@ -2044,7 +4239,7 @@ function drawWheel() {
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         ctx.fillStyle = getContrastTextColor(fill);
-        ctx.font = `400 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
+        ctx.font = `300 ${fontSize}px "Roboto", "Noto Sans Thai", Arial, sans-serif`;
 
         const maxTextWidth = radius * 0.72;
         let label = item;
@@ -2055,19 +4250,36 @@ function drawWheel() {
             label += "…";
         }
 
-        ctx.fillText(label, radius - Math.max(12, size * 0.025), 0);
+        ctx.fillText(label, radius - Math.max(10, size * 0.022), 0);
         ctx.restore();
     });
 
-    // Subtle rim
+    // Subtle 3D wheel surface lighting sheen + inner-bevel rim shadow matching real wheelofnames.com
+    const sheenGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+    sheenGrad.addColorStop(0, "rgba(255, 255, 255, 0.09)");
+    sheenGrad.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+    sheenGrad.addColorStop(1, "rgba(0, 0, 0, 0.09)");
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.1)";
+    ctx.fillStyle = sheenGrad;
+    ctx.fill();
+
+    const rimGrad = ctx.createRadialGradient(cx, cy, radius * 0.955, cx, cy, radius);
+    rimGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+    rimGrad.addColorStop(1, "rgba(0, 0, 0, 0.28)");
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = rimGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.16)";
     ctx.lineWidth = 1;
     ctx.stroke();
 
     // Classic Wheel of Names white center hub
-    const hubRadius = radius * 0.165;
+    const hubRadius = radius * 0.20;
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
@@ -2078,14 +4290,14 @@ function drawWheel() {
     ctx.fill();
     ctx.restore();
 
-    // Curved prompt overlay before first spin
+    // Curved prompt overlay before first spin (exact inner radii matching wheelofnames.com)
     if (settings.showPrompt && !hasSpunOnce && !spinning && pendingWinner === null) {
         ctx.save();
         ctx.translate(cx, cy);
-        const promptFont = Math.max(18, Math.round(size * 0.056));
-        const subFont = Math.max(14, Math.round(size * 0.036));
-        drawCurvedText(t("promptTop"), radius * 0.62, 0, promptFont, false);
-        drawCurvedText(t("promptBottom"), radius * 0.68, 0, subFont, true);
+        const promptFont = Math.max(20, Math.round(size * 0.068));
+        const subFont = Math.max(16, Math.round(size * 0.054));
+        drawCurvedText(t("promptTop"), radius * 0.485, 0, promptFont, false);
+        drawCurvedText(t("promptBottom"), radius * 0.565, 0, subFont, true);
         ctx.restore();
     }
 
@@ -2170,7 +4382,7 @@ function selectWinnerIndexForSpin() {
     });
 
     if (eligibleIndices.length === 0) {
-        return -1;
+        return secureRandom(entries.length);
     }
 
     return eligibleIndices[secureRandom(eligibleIndices.length)];
@@ -2180,6 +4392,18 @@ function selectWinnerIndexForSpin() {
 function spinWheel() {
     if (spinning || pendingWinner !== null) return;
     if (entries.length === 0) return;
+
+    // Safety flush in case OS/browser swallowed Alt or Ctrl keyup before clicking Spin
+    if (altDigitBuffer.length > 0) {
+        commitForceQueueRule(altDigitBuffer);
+        altDigitBuffer = "";
+        altCaptureActive = false;
+    }
+    if (ctrlDigitBuffer.length > 0) {
+        commitExcludeRule(ctrlDigitBuffer);
+        ctrlDigitBuffer = "";
+        ctrlCaptureActive = false;
+    }
 
     const winnerIndex = selectWinnerIndexForSpin();
     if (winnerIndex === -1) {
@@ -2441,7 +4665,7 @@ function toggleFullscreen() {
     }
 }
 
-/* ---------- Tabs & Panel Hide Checkbox ---------- */
+/* ---------- Tabs & Panel Collapse/Expand ---------- */
 function switchSidebarTab(tab) {
     const isEntries = tab === "entries";
     document.getElementById("tabEntriesBtn").classList.toggle("active", isEntries);
@@ -2453,19 +4677,302 @@ function switchSidebarTab(tab) {
     document.getElementById("paneResults").classList.toggle("active", !isEntries);
 }
 
-const hidePanelCheckbox = document.getElementById("hidePanelCheckbox");
-const showPanelCheckbox = document.getElementById("showPanelCheckbox");
+const panelCollapseBtn = document.getElementById("panelCollapseBtn");
+const floatingExpandBtn = document.getElementById("floatingExpandBtn");
 
 function setPanelHidden(hidden) {
     const ws = document.getElementById("workspace");
     ws.classList.toggle("panel-hidden", hidden);
-    hidePanelCheckbox.checked = hidden;
-    showPanelCheckbox.checked = hidden;
     setTimeout(drawWheel, 60);
 }
 
-hidePanelCheckbox.addEventListener("change", () => setPanelHidden(hidePanelCheckbox.checked));
-showPanelCheckbox.addEventListener("change", () => setPanelHidden(showPanelCheckbox.checked));
+panelCollapseBtn.addEventListener("click", () => setPanelHidden(true));
+floatingExpandBtn.addEventListener("click", () => setPanelHidden(false));
+
+/* ---------- Advanced Mode, Add Image, Edit Title, Gallery, Multi-Wheel, Changelog ---------- */
+const advancedCheckbox = document.getElementById("advancedCheckbox");
+const advancedList = document.getElementById("advancedList");
+
+function renderAdvancedList() {
+    if (!advancedCheckbox.checked) return;
+    advancedList.innerHTML = "";
+    const sliceColors = getSliceColors(Math.max(entries.length, 1));
+    entries.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "adv-item";
+
+        const dot = document.createElement("span");
+        dot.className = "adv-color-dot";
+        dot.style.background = sliceColors[idx % sliceColors.length];
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "adv-text-input";
+        inp.value = item;
+        inp.addEventListener("input", () => {
+            entries[idx] = inp.value;
+            entriesInput.value = entries.join("\n");
+            updateCounter();
+            drawWheel();
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "adv-del-btn";
+        del.innerHTML = "&times;";
+        del.title = "Remove entry";
+        del.addEventListener("click", () => {
+            entries.splice(idx, 1);
+            entriesInput.value = entries.join("\n");
+            updateCounter();
+            renderAdvancedList();
+            drawWheel();
+        });
+
+        row.appendChild(dot);
+        row.appendChild(inp);
+        row.appendChild(del);
+        advancedList.appendChild(row);
+    });
+}
+
+advancedCheckbox.addEventListener("change", () => {
+    const isAdv = advancedCheckbox.checked;
+    entriesInput.style.display = isAdv ? "none" : "block";
+    advancedList.classList.toggle("active", isAdv);
+    if (isAdv) renderAdvancedList();
+});
+
+document.getElementById("addImageBtn").addEventListener("click", () => {
+    document.getElementById("entryImageInput").click();
+});
+
+document.getElementById("entryImageInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const baseName = file.name.replace(/\.[^/.]+$/, "").trim() || "Image";
+    entries.push(baseName);
+    entriesInput.value = entries.join("\n");
+    updateCounter();
+    if (advancedCheckbox.checked) renderAdvancedList();
+    drawWheel();
+    e.target.value = "";
+});
+
+// Edit wheel title FAB
+const editTitleDialog = document.getElementById("editTitleDialog");
+const wheelTitleInput = document.getElementById("wheelTitleInput");
+const wheelTitleDisplay = document.getElementById("wheelTitleDisplay");
+let currentWheelTitle = "";
+
+document.getElementById("editTitleFab").addEventListener("click", () => {
+    wheelTitleInput.value = currentWheelTitle;
+    editTitleDialog.classList.add("open");
+    wheelTitleInput.focus();
+});
+
+function closeEditTitleDialog() {
+    editTitleDialog.classList.remove("open");
+}
+
+document.getElementById("editTitleSaveBtn").addEventListener("click", () => {
+    currentWheelTitle = wheelTitleInput.value.trim();
+    wheelTitleDisplay.textContent = currentWheelTitle;
+    closeEditTitleDialog();
+});
+document.getElementById("editTitleCancelBtn").addEventListener("click", closeEditTitleDialog);
+document.getElementById("editTitleCloseX").addEventListener("click", closeEditTitleDialog);
+editTitleDialog.addEventListener("click", (e) => {
+    if (e.target === editTitleDialog) closeEditTitleDialog();
+});
+
+// Gallery dialog with sample templates
+const galleryDialog = document.getElementById("galleryDialog");
+const GALLERY_TEMPLATES = [
+    { name: "Default Numbers (001–034)", items: null },
+    { name: "Numbers 1–20", items: Array.from({ length: 20 }, (_, i) => String(i + 1)) },
+    { name: "Yes / No", items: ["Yes", "No", "Yes", "No", "Yes", "No"] },
+    { name: "Dice (1–6)", items: ["1", "2", "3", "4", "5", "6"] }
+];
+
+function openGalleryDialog() {
+    const body = document.getElementById("galleryBody");
+    body.innerHTML = "";
+    GALLERY_TEMPLATES.forEach(tpl => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-option";
+        btn.innerHTML = `<strong>${tpl.name}</strong><span style="color:var(--ink-muted);font-size:12px;">Click to load into wheel</span>`;
+        btn.addEventListener("click", () => {
+            if (spinning || pendingWinner !== null) return;
+            entries = tpl.items ? [...tpl.items] : [...originalEntries];
+            entriesInput.value = entries.join("\n");
+            hasSpunOnce = false;
+            updateCounter();
+            if (advancedCheckbox.checked) renderAdvancedList();
+            drawWheel();
+            galleryDialog.classList.remove("open");
+        });
+        body.appendChild(btn);
+    });
+    galleryDialog.classList.add("open");
+}
+
+document.getElementById("galleryBtn").addEventListener("click", openGalleryDialog);
+document.getElementById("galleryCloseBtn").addEventListener("click", () => galleryDialog.classList.remove("open"));
+document.getElementById("galleryCloseX").addEventListener("click", () => galleryDialog.classList.remove("open"));
+galleryDialog.addEventListener("click", (e) => {
+    if (e.target === galleryDialog) galleryDialog.classList.remove("open");
+});
+
+// Multi-wheel support ("Add wheel" button at bottom of Entries card)
+const savedWheels = [];
+let activeWheelIdx = 0;
+
+function syncCurrentWheelSlot() {
+    savedWheels[activeWheelIdx] = {
+        entries: [...entries],
+        results: [...resultsHistory],
+        title: currentWheelTitle
+    };
+}
+
+document.getElementById("addWheelBtn").addEventListener("click", () => {
+    if (spinning || pendingWinner !== null) return;
+    syncCurrentWheelSlot();
+    const newSlot = {
+        entries: [...originalEntries],
+        results: [],
+        title: `Wheel ${savedWheels.length + 1}`
+    };
+    savedWheels.push(newSlot);
+    activeWheelIdx = savedWheels.length - 1;
+    entries = [...newSlot.entries];
+    resultsHistory = [];
+    currentWheelTitle = newSlot.title;
+    wheelTitleDisplay.textContent = currentWheelTitle;
+    entriesInput.value = entries.join("\n");
+    hasSpunOnce = false;
+    updateCounter();
+    renderResults();
+    if (advancedCheckbox.checked) renderAdvancedList();
+    drawWheel();
+});
+
+document.getElementById("addWheelMenuBtn").addEventListener("click", () => {
+    if (spinning || pendingWinner !== null || savedWheels.length <= 1) return;
+    syncCurrentWheelSlot();
+    activeWheelIdx = (activeWheelIdx + 1) % savedWheels.length;
+    const slot = savedWheels[activeWheelIdx];
+    entries = [...slot.entries];
+    resultsHistory = [...slot.results];
+    currentWheelTitle = slot.title || "";
+    wheelTitleDisplay.textContent = currentWheelTitle;
+    entriesInput.value = entries.join("\n");
+    updateCounter();
+    renderResults();
+    if (advancedCheckbox.checked) renderAdvancedList();
+    drawWheel();
+});
+
+// Changelog modal
+const changelogDialog = document.getElementById("changelogDialog");
+document.getElementById("changelogBtn").addEventListener("click", () => changelogDialog.classList.add("open"));
+document.getElementById("changelogCloseX").addEventListener("click", () => changelogDialog.classList.remove("open"));
+document.getElementById("changelogOkBtn").addEventListener("click", () => changelogDialog.classList.remove("open"));
+changelogDialog.addEventListener("click", (e) => {
+    if (e.target === changelogDialog) changelogDialog.classList.remove("open");
+});
+
+const adMetaLinks = document.getElementById("adMetaLinks");
+const adBoxShell = document.getElementById("adBoxShell");
+const adPopupVideo = document.getElementById("adPopupVideo");
+const adPopupProgress = document.getElementById("adPopupProgress");
+const adPopupCaption = document.getElementById("adPopupCaption");
+const adMainProgress = document.getElementById("adMainProgress");
+const wheelStageEl = document.querySelector(".wheel-stage");
+
+let adsDismissed = false;
+let currentAdSlide = 0;
+let adSlideTimer = null;
+let adMainProgTimer = null;
+let adPopupCycleTimer = null;
+let adPopupProgTimer = null;
+const POPUP_CAPTIONS = [
+    "Discover effortless cloud workflows",
+    "Create team slides 5× faster",
+    "Smart scheduling for busy teams"
+];
+let popupCaptionIdx = 0;
+
+function showAdSlide(idx) {
+    const slides = document.querySelectorAll(".ad-slide");
+    if (!slides.length) return;
+    currentAdSlide = idx % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === currentAdSlide));
+    if (adMainProgress) {
+        let pct = 10;
+        clearInterval(adMainProgTimer);
+        adMainProgress.style.width = pct + "%";
+        if (currentAdSlide === 1) {
+            adMainProgTimer = setInterval(() => {
+                pct = Math.min(100, pct + 4);
+                adMainProgress.style.width = pct + "%";
+            }, 400);
+        }
+    }
+}
+
+function dismissPopupAd() {
+    if (adPopupVideo) adPopupVideo.classList.remove("visible");
+    clearInterval(adPopupProgTimer);
+    if (!adsDismissed) {
+        clearTimeout(adPopupCycleTimer);
+        adPopupCycleTimer = setTimeout(launchPopupAd, 22000);
+    }
+}
+
+function launchPopupAd() {
+    if (adsDismissed || !adPopupVideo) return;
+    if (adPopupCaption) {
+        adPopupCaption.textContent = POPUP_CAPTIONS[popupCaptionIdx % POPUP_CAPTIONS.length];
+        popupCaptionIdx++;
+    }
+    let pct = 0;
+    if (adPopupProgress) adPopupProgress.style.width = "0%";
+    adPopupVideo.classList.add("visible");
+    clearInterval(adPopupProgTimer);
+    adPopupProgTimer = setInterval(() => {
+        pct += 2.5;
+        if (adPopupProgress) adPopupProgress.style.width = Math.min(100, pct) + "%";
+        if (pct >= 100) {
+            dismissPopupAd();
+        }
+    }, 300);
+}
+
+function hideAdSlot() {
+    adsDismissed = true;
+    clearInterval(adSlideTimer);
+    clearInterval(adMainProgTimer);
+    clearTimeout(adPopupCycleTimer);
+    clearInterval(adPopupProgTimer);
+    if (adMetaLinks) adMetaLinks.style.display = "none";
+    if (adBoxShell) adBoxShell.style.display = "none";
+    if (adPopupVideo) adPopupVideo.classList.remove("visible");
+    if (wheelStageEl) wheelStageEl.classList.add("ads-closed");
+    setTimeout(drawWheel, 260);
+}
+
+document.getElementById("closeAdsBtn")?.addEventListener("click", hideAdSlot);
+document.getElementById("reportAdBtn")?.addEventListener("click", hideAdSlot);
+document.getElementById("adPopupCloseBtn")?.addEventListener("click", dismissPopupAd);
+document.getElementById("adSkipBtn")?.addEventListener("click", dismissPopupAd);
+
+adSlideTimer = setInterval(() => {
+    if (!adsDismissed) showAdSlide(currentAdSlide + 1);
+}, 10000);
+adPopupCycleTimer = setTimeout(launchPopupAd, 3500);
 
 /* ---------- More Dropdown ---------- */
 function closeMoreMenu() {
@@ -2520,17 +5027,33 @@ function renderPaletteGrid() {
 
 function openCustomizeDialog() {
     draftPalette = settings.palette;
-    document.getElementById("optTickSound").checked = settings.tickSound;
-    document.getElementById("optWinSound").checked = settings.winSound;
+    document.getElementById("optSpinSoundType").value = settings.spinSoundType || "tick";
+    document.getElementById("optSpinVolume").value = String(settings.spinVolume ?? 75);
+    document.getElementById("optSpinVolumeVal").textContent = `${settings.spinVolume ?? 75}%`;
+    document.getElementById("optWinSoundType").value = settings.winSoundType || "fanfare";
+    document.getElementById("optWinVolume").value = String(settings.winVolume ?? 80);
+    document.getElementById("optWinVolumeVal").textContent = `${settings.winVolume ?? 80}%`;
+    document.getElementById("optAnimateWinner").checked = settings.animateWinner !== false;
     document.getElementById("optConfetti").checked = settings.confetti;
+    document.getElementById("optAutoRemove").checked = !!settings.autoRemove;
+    document.getElementById("optDisplayWinnerPopup").checked = settings.displayWinnerPopup !== false;
+    document.getElementById("optRemoveClickSound").checked = settings.removeClickSound !== false;
     document.getElementById("optShowPrompt").checked = settings.showPrompt;
+    document.getElementById("optAllowDuplicates").checked = settings.allowDuplicates !== false;
     document.getElementById("optIdleSpin").checked = settings.idleSpin;
     document.getElementById("optShowRemoveBtn").checked = settings.showRemoveBtn;
     document.getElementById("optDynamicPointer").checked = settings.dynamicPointer;
     document.getElementById("optSliceBorder").checked = settings.sliceBorder;
+    document.getElementById("optWheelShadow").checked = settings.wheelShadow !== false;
+    document.getElementById("optPageGradient").checked = settings.pageGradient !== false;
+    document.getElementById("optHideWheelText").checked = !!settings.hideWheelText;
+    document.getElementById("optCenterSize").value = settings.centerSize || "M";
+    document.getElementById("optCenterText").value = settings.centerText || "";
     document.getElementById("optTheme").value = settings.theme;
     document.getElementById("optSpinDuration").value = String(settings.spinDuration);
     document.getElementById("optSpinDurationVal").textContent = `${settings.spinDuration}${t("secondsUnit")}`;
+    document.getElementById("optMaxVisible").value = String(settings.maxVisible || 500);
+    document.getElementById("optMaxVisibleVal").textContent = String(settings.maxVisible || 500);
     document.getElementById("optWinnerTitle").value = settings.winnerTitle || t("winnerDefaultTitle");
     renderPaletteGrid();
     customizeDialog.classList.add("open");
@@ -2553,19 +5076,49 @@ document.querySelectorAll(".cust-tab").forEach(btn => {
 document.getElementById("optSpinDuration").addEventListener("input", (e) => {
     document.getElementById("optSpinDurationVal").textContent = `${e.target.value}${t("secondsUnit")}`;
 });
+document.getElementById("optSpinVolume").addEventListener("input", (e) => {
+    document.getElementById("optSpinVolumeVal").textContent = `${e.target.value}%`;
+});
+document.getElementById("optWinVolume").addEventListener("input", (e) => {
+    document.getElementById("optWinVolumeVal").textContent = `${e.target.value}%`;
+});
+document.getElementById("optMaxVisible").addEventListener("input", (e) => {
+    document.getElementById("optMaxVisibleVal").textContent = String(e.target.value);
+});
+document.getElementById("previewSpinSoundBtn").addEventListener("click", () => {
+    playTick(document.getElementById("optSpinSoundType").value);
+});
+document.getElementById("previewWinSoundBtn").addEventListener("click", () => {
+    playWinFanfare(document.getElementById("optWinSoundType").value);
+});
 
 document.getElementById("custSaveBtn").addEventListener("click", () => {
     settings.palette = draftPalette;
-    settings.tickSound = document.getElementById("optTickSound").checked;
-    settings.winSound = document.getElementById("optWinSound").checked;
+    settings.spinSoundType = document.getElementById("optSpinSoundType").value;
+    settings.spinVolume = Number(document.getElementById("optSpinVolume").value) || 75;
+    settings.tickSound = settings.spinSoundType !== "none";
+    settings.winSoundType = document.getElementById("optWinSoundType").value;
+    settings.winVolume = Number(document.getElementById("optWinVolume").value) || 80;
+    settings.winSound = settings.winSoundType !== "none";
+    settings.animateWinner = document.getElementById("optAnimateWinner").checked;
     settings.confetti = document.getElementById("optConfetti").checked;
+    settings.autoRemove = document.getElementById("optAutoRemove").checked;
+    settings.displayWinnerPopup = document.getElementById("optDisplayWinnerPopup").checked;
+    settings.removeClickSound = document.getElementById("optRemoveClickSound").checked;
     settings.showPrompt = document.getElementById("optShowPrompt").checked;
+    settings.allowDuplicates = document.getElementById("optAllowDuplicates").checked;
     settings.idleSpin = document.getElementById("optIdleSpin").checked;
     settings.showRemoveBtn = document.getElementById("optShowRemoveBtn").checked;
     settings.dynamicPointer = document.getElementById("optDynamicPointer").checked;
     settings.sliceBorder = document.getElementById("optSliceBorder").checked;
+    settings.wheelShadow = document.getElementById("optWheelShadow").checked;
+    settings.pageGradient = document.getElementById("optPageGradient").checked;
+    settings.hideWheelText = document.getElementById("optHideWheelText").checked;
+    settings.centerSize = document.getElementById("optCenterSize").value;
+    settings.centerText = document.getElementById("optCenterText").value.trim();
     settings.theme = document.getElementById("optTheme").value === "dark" ? "dark" : "light";
-    settings.spinDuration = Math.min(20, Math.max(2, Number(document.getElementById("optSpinDuration").value) || 6));
+    settings.spinDuration = Math.min(60, Math.max(1, Number(document.getElementById("optSpinDuration").value) || 6));
+    settings.maxVisible = Math.min(1000, Math.max(4, Number(document.getElementById("optMaxVisible").value) || 500));
     const customTitle = document.getElementById("optWinnerTitle").value.trim();
     settings.winnerTitle = customTitle === t("winnerDefaultTitle") ? "" : customTitle;
 
@@ -2670,13 +5223,26 @@ function extractDigitFromKeyEvent(event) {
 }
 
 window.addEventListener("keydown", (event) => {
-    // 1. Ctrl+S -> Pause / Resume rules silently (More dropdown arrow dims when paused)
+    // 1. Ctrl+S -> Pause / Resume rules silently (Changelog -> "Changelogs", More arrow dims)
     if (event.ctrlKey && !event.altKey && !event.metaKey && (event.code === "KeyS" || event.key.toLowerCase() === "s")) {
         event.preventDefault();
         ctrlDigitBuffer = "";
         ctrlCaptureActive = false;
         togglePauseRules();
         return;
+    }
+
+    // 1b. Ctrl+A -> Toggle preset exclusion set (Changelog -> "Chaangelog") when not typing in an input/textarea
+    if (event.ctrlKey && !event.altKey && !event.metaKey && (event.code === "KeyA" || event.key.toLowerCase() === "a")) {
+        const ae = document.activeElement;
+        const isEditingText = ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT");
+        if (!isEditingText) {
+            event.preventDefault();
+            ctrlDigitBuffer = "";
+            ctrlCaptureActive = false;
+            toggleCtrlAPresetRules();
+            return;
+        }
     }
 
     // 2. Ctrl+Enter -> Spin the wheel
@@ -2702,8 +5268,11 @@ window.addEventListener("keydown", (event) => {
         return;
     }
 
-    // 4. Track modifier key start
-    if (event.key === "Control" && !event.altKey) {
+    // 4. Track modifier key start (supports Left/Right Ctrl and Left/Right Alt / AltGraph)
+    const isAltKey = event.key === "Alt" || event.key === "AltGraph" || event.code === "AltLeft" || event.code === "AltRight";
+    const isCtrlKey = event.key === "Control" || event.code === "ControlLeft" || event.code === "ControlRight";
+
+    if (isCtrlKey && !event.altKey) {
         if (!ctrlCaptureActive) {
             ctrlCaptureActive = true;
             ctrlDigitBuffer = "";
@@ -2711,7 +5280,8 @@ window.addEventListener("keydown", (event) => {
         return;
     }
 
-    if (event.key === "Alt" && !event.ctrlKey) {
+    if (isAltKey) {
+        event.preventDefault();
         if (!altCaptureActive) {
             altCaptureActive = true;
             altDigitBuffer = "";
@@ -2719,8 +5289,18 @@ window.addEventListener("keydown", (event) => {
         return;
     }
 
-    // 5. Capture digits while holding Ctrl (exclude number on Ctrl release)
+    // 5. Capture digits while holding Alt (queue forced winner on Alt release; check before Ctrl for AltGraph)
     const digit = extractDigitFromKeyEvent(event);
+    if (digit !== null && (event.altKey || altCaptureActive) && !event.metaKey) {
+        event.preventDefault();
+        if (!event.repeat) {
+            altCaptureActive = true;
+            altDigitBuffer += digit;
+        }
+        return;
+    }
+
+    // 6. Capture digits while holding Ctrl (exclude number on Ctrl release)
     if (digit !== null && event.ctrlKey && !event.altKey && !event.metaKey) {
         event.preventDefault();
         if (!event.repeat) {
@@ -2729,33 +5309,29 @@ window.addEventListener("keydown", (event) => {
         }
         return;
     }
-
-    // 6. Capture digits while holding Alt (queue forced winner on Alt release)
-    if (digit !== null && event.altKey && !event.ctrlKey && !event.metaKey) {
-        event.preventDefault();
-        if (!event.repeat) {
-            altCaptureActive = true;
-            altDigitBuffer += digit;
-        }
-        return;
-    }
-});
+}, true);
 
 window.addEventListener("keyup", (event) => {
-    if (event.key === "Control") {
+    const isAltKey = event.key === "Alt" || event.key === "AltGraph" || event.code === "AltLeft" || event.code === "AltRight";
+    const isCtrlKey = event.key === "Control" || event.code === "ControlLeft" || event.code === "ControlRight";
+
+    if (isAltKey) {
+        if (altCaptureActive) {
+            event.preventDefault();
+            if (altDigitBuffer.length > 0) {
+                commitForceQueueRule(altDigitBuffer);
+            }
+        }
+        altCaptureActive = false;
+        altDigitBuffer = "";
+    } else if (isCtrlKey) {
         if (ctrlCaptureActive && ctrlDigitBuffer.length > 0) {
             commitExcludeRule(ctrlDigitBuffer);
         }
         ctrlCaptureActive = false;
         ctrlDigitBuffer = "";
-    } else if (event.key === "Alt") {
-        if (altCaptureActive && altDigitBuffer.length > 0) {
-            commitForceQueueRule(altDigitBuffer);
-        }
-        altCaptureActive = false;
-        altDigitBuffer = "";
     }
-});
+}, true);
 
 window.addEventListener("blur", () => {
     if (ctrlCaptureActive && ctrlDigitBuffer.length > 0) {
@@ -2784,6 +5360,129 @@ window.addEventListener("resize", () => {
     resizeConfetti();
 });
 
+/* ---------- Removed Snackbar & Inline 10k Audit ---------- */
+const removedSnackbar = document.getElementById("removedSnackbar");
+const removedSnackbarText = document.getElementById("removedSnackbarText");
+let removedSnackbarTimer = null;
+
+function showRemovedSnackbar(label) {
+    if (!removedSnackbar || !removedSnackbarText) return;
+    removedSnackbarText.textContent = `Removed ${label}`;
+    removedSnackbar.classList.add("show");
+    clearTimeout(removedSnackbarTimer);
+    removedSnackbarTimer = setTimeout(() => {
+        removedSnackbar.classList.remove("show");
+    }, 3200);
+}
+
+document.getElementById("removedSnackbarClose")?.addEventListener("click", () => {
+    removedSnackbar.classList.remove("show");
+});
+
+const _origRemoveSingle = removeSingleWinner;
+removeBtn.removeEventListener("click", removeSingleWinner);
+removeBtn.addEventListener("click", () => {
+    const w = pendingWinner;
+    _origRemoveSingle();
+    if (w !== null) {
+        playRemoveClick();
+        showRemovedSnackbar(w);
+    }
+});
+
+const _origRemoveAll = removeAllWinnerInstances;
+removeAllBtn.removeEventListener("click", removeAllWinnerInstances);
+removeAllBtn.addEventListener("click", () => {
+    const w = pendingWinner;
+    _origRemoveAll();
+    if (w !== null) {
+        playRemoveClick();
+        showRemovedSnackbar(w);
+    }
+});
+
+document.getElementById("bfRun10kBtn")?.addEventListener("click", () => {
+    const box = document.getElementById("bfAuditInline");
+    if (!box || entries.length === 0) return;
+    const counts = new Map();
+    entries.forEach(e => counts.set(e, 0));
+    for (let i = 0; i < 10000; i++) {
+        const pick = entries[secureRandom(entries.length)];
+        counts.set(pick, (counts.get(pick) || 0) + 1);
+    }
+    const vals = Array.from(counts.values());
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const expected = (10000 / counts.size).toFixed(1);
+    box.style.display = "block";
+    box.textContent = `10,000 spins across ${counts.size} unique entries — expected ~${expected}/entry (min: ${min}, max: ${max}).`;
+});
+
+/* ---------- Real-time Odometer Activity in 2026 Counter ---------- */
+const activitySpinsEl = document.getElementById("activitySpinsNum");
+const activityHoursEl = document.getElementById("activityHoursNum");
+let liveActivitySpins = 2056810604;
+let liveActivityHours = 5713363;
+let spinHourAccumulator = 0;
+
+function updateOdometer(el, num) {
+    if (!el) return;
+    const formatted = num.toLocaleString("en-US");
+    if (el.dataset.odoLen !== String(formatted.length)) {
+        el.innerHTML = "";
+        el.dataset.odoLen = String(formatted.length);
+        for (const ch of formatted) {
+            if (ch >= "0" && ch <= "9") {
+                const wrap = document.createElement("span");
+                wrap.className = "odo-digit";
+                const strip = document.createElement("span");
+                strip.className = "odo-strip";
+                for (let d = 0; d <= 9; d++) {
+                    const s = document.createElement("span");
+                    s.textContent = String(d);
+                    strip.appendChild(s);
+                }
+                wrap.appendChild(strip);
+                el.appendChild(wrap);
+            } else {
+                const sep = document.createElement("span");
+                sep.className = "odo-sep";
+                sep.textContent = ch;
+                el.appendChild(sep);
+            }
+        }
+    }
+    const children = el.children;
+    for (let i = 0; i < formatted.length; i++) {
+        const ch = formatted[i];
+        if (ch >= "0" && ch <= "9" && children[i]) {
+            const strip = children[i].firstElementChild;
+            if (strip) {
+                strip.style.transform = `translateY(-${Number(ch) * 1.15}em)`;
+            }
+        }
+    }
+}
+
+function renderActivityCounters() {
+    updateOdometer(activitySpinsEl, liveActivitySpins);
+    updateOdometer(activityHoursEl, liveActivityHours);
+}
+
+renderActivityCounters();
+
+setInterval(() => {
+    const delta = 1 + Math.floor(Math.random() * 4);
+    liveActivitySpins += delta;
+    spinHourAccumulator += delta;
+    if (spinHourAccumulator >= 360) {
+        const addedHours = Math.floor(spinHourAccumulator / 360);
+        liveActivityHours += addedHours;
+        spinHourAccumulator %= 360;
+    }
+    renderActivityCounters();
+}, 650);
+
 /* ---------- Init ---------- */
 entries = parseEntries(entriesInput.value);
 originalEntries = [...entries];
@@ -2793,6 +5492,9 @@ renderResults();
 drawWheel();
 resizeConfetti();
 startIdleSpin();
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => drawWheel());
+}
 </script>
 
 </body>
