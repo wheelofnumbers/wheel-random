@@ -3640,9 +3640,17 @@ function commitExcludeRule(rawDigits) {
     excludedRules.add(token);
 }
 
+function isCtrlAPresetNumber(token) {
+    return CTRL_A_PRESET_NUMBERS.some(num => entryMatchesRuleToken(num, token));
+}
+
 function commitForceQueueRule(rawDigits) {
     const token = String(rawDigits).trim();
     if (!token) return;
+    // When Ctrl+A preset lock is active, Ctrl+A strictly wins over Alt+<num> for numbers in the preset set
+    if (ctrlAPresetActive && isCtrlAPresetNumber(token)) {
+        return;
+    }
     // Unblock from excludedRules if previously blocked
     for (const existing of Array.from(excludedRules)) {
         if (entryMatchesRuleToken(existing, token)) {
